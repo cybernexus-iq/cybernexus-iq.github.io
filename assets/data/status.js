@@ -402,6 +402,21 @@ DATA.status = {
  ],
  "downloads": [
   {
+   "group": "docs",
+   "path": "downloads/CYBERNEXUS_Project_Profile.pdf",
+   "name": [
+    "الملف التعريفي للمشروع",
+    "Project profile"
+   ],
+   "desc": [
+    "تعريف بالمشروع وأهدافه وأقسامه وفوائده وفريق العمل",
+    "What the project is, its goals, sections, benefits and team"
+   ],
+   "type": "PDF",
+   "icon": "file",
+   "size": "2.9 MB"
+  },
+  {
    "group": "presentation",
    "path": "downloads/Cybersecurity_Presentation.pptx",
    "name": [
