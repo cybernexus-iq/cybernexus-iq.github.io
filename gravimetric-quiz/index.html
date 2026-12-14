@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravimetric analysis quiz</title>
+<meta name="claude:search" content="An interactive bilingual (English and Arabic) multiple-choice quiz on the scope and applications of gravimetric analysis: inorganic and organic precipitating agents, 8-hydroxyquinoline, dimethylglyoxime and its isomers, nickel dimethylglyoxime, sodium tetraphenyl boron, benzidine and arsonic acids. The student answers 25 questions one at a time, sees instant feedback with an Arabic explanation, then gets a score and a review of mistakes. A study quiz or exam practice test with a navy header and white question card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1428);--ink:light-dark(#111827,#e8edf7);--navy:#0B3C8C;--red:light-dark(#C00000,#ff6b6b);--soft:light-dark(#D9E6F8,#16264a);--line:light-dark(#c9d5ea,#2b3d63);--card:light-dark(#ffffff,#101d38);--mute:light-dark(#4b5568,#a9b4c8);--ok:light-dark(#0f7a3d,#4ade80);--okbg:light-dark(#e3f5ea,#0f2e1e);--bad:light-dark(#b00020,#ff8a8a);--badbg:light-dark(#fde8ea,#3a1520)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans","IBM Plex Sans Arabic",Arial,sans-serif;overflow-x:clip}
+.ar{direction:rtl;text-align:right;font-family:"IBM Plex Sans Arabic","IBM Plex Sans",Arial,sans-serif}
+sub,sup{font-size:70%;line-height:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--navy);color:#fff;padding:28px max(5vw,16px) 92px}
+header .in{max-width:820px;margin:0 auto;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-end}
+header h1{margin:0;font-size:clamp(30px,5vw,44px);line-height:1.05;font-weight:700}
+header p{margin:6px 0 0;color:#d7e3f7}
+header .ar{font-size:20px;font-weight:700;margin:0}
+</style>
+<header>
+ <div class="in">
+  <div><h1>Gravimetric analysis quiz</h1><p>The Scope and Applications of Gravimetric Analysis · 25 questions</p></div>
+  <p class="ar">اختبر نفسك في التحليل الوزني والعوامل المرسِّبة</p>
+ </div>
+</header>
+
+<style>
+main{max-width:820px;margin:-70px auto 40px;padding:0 16px}
+.card{background:var(--card);border:2px solid var(--navy);border-radius:10px;padding:clamp(18px,3vw,30px);box-shadow:0 10px 30px rgba(11,60,140,.18)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600;color:var(--mute);font-size:15px}
+.top .sc{color:var(--navy)}
+:root[data-theme=dark] .top .sc{color:#9cbcf5}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .top .sc{color:#9cbcf5}}
+.bar{height:8px;background:var(--soft);border-radius:8px;margin:10px 0 18px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red);width:0;transition:width .3s}
+.tag{display:inline-block;background:var(--soft);color:var(--ink);font-size:13px;font-weight:600;border-radius:20px;padding:2px 10px;margin-bottom:8px}
+.q{font-size:clamp(19px,2.6vw,23px);font-weight:700;line-height:1.35;margin:0}
+.qa{font-size:17px;color:var(--mute);margin:6px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;min-height:52px;width:100%;padding:10px 14px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:17px}
+.opt b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-size:15px}
+.opt:hover:not(:disabled){border-color:var(--navy)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ok b{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt.bad b{background:var(--bad);color:#fff}
+.fb{margin-top:16px;border-radius:8px;padding:12px 16px;background:var(--soft);display:none}
+.fb.show{display:block}
+.fb .v{font-weight:700;margin:0 0 4px}
+.fb .v.ok{color:var(--ok)}.fb .v.bad{color:var(--bad)}
+.fb .ar{margin:4px 0 0;font-size:16.5px}
+.fb .en{margin:6px 0 0;font-size:15px;color:var(--mute)}
+.nav{display:flex;justify-content:flex-end;margin-top:18px}
+.btn{min-height:46px;padding:10px 22px;border-radius:8px;border:0;background:var(--navy);color:#fff;font-weight:700;font-size:16px}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+</style>
+<main>
+ <section class="card" id="quiz">
+  <div class="top"><span id="count">Question 1 / 25</span><span class="sc" id="score">Score: 0</span></div>
+  <div class="bar"><i id="prog"></i></div>
+  <span class="tag" id="topic">Basics</span>
+  <p class="q" id="q">Loading questions…</p>
+  <p class="qa ar" id="qa"></p>
+  <div class="opts" id="opts"></div>
+  <div class="fb" id="fb"><p class="v" id="verdict"></p><p class="ar" id="exAr"></p><p class="en" id="exEn"></p></div>
+  <div class="nav"><button class="btn" id="next" disabled>Next →</button></div>
+ </section>
+
+<style>
+#result{display:none}
+.big{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-bottom:18px}
+.ring{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;flex:none}
+.ring div{width:118px;height:118px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center;line-height:1.1}
+.ring strong{font-size:38px;color:var(--navy)}
+:root[data-theme=dark] .ring strong{color:#9cbcf5}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ring strong{color:#9cbcf5}}
+.ring span{font-size:14px;color:var(--mute)}
+.big h2{margin:0;font-size:clamp(26px,4vw,34px);line-height:1.1}
+.big .ar{margin:6px 0 0;font-size:18px}
+.topics{display:grid;gap:8px;margin:8px 0 20px}
+.trow{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:15px}
+.trow .tb{height:12px;background:var(--soft);border-radius:8px;overflow:hidden}
+.trow .tb i{display:block;height:100%;background:var(--navy)}
+:root[data-theme=dark] .trow .tb i{background:#6f9be8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .trow .tb i{background:#6f9be8}}
+.trow em{font-style:normal;text-align:right;color:var(--mute)}
+h3{margin:18px 0 8px;font-size:19px}
+.miss{border-top:1px solid var(--line);padding:12px 0}
+.miss p{margin:0}
+.miss .mq{font-weight:600}
+.miss .ma{color:var(--ok);margin-top:4px}
+.miss .mu{color:var(--bad);font-size:15px}
+.miss .ar{margin-top:4px;font-size:16px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.note{font-size:14px;color:var(--mute);margin-top:8px;min-height:1.4em}
+</style>
+ <section class="card" id="result">
+  <div class="big">
+   <div class="ring" id="ring"><div><strong id="pct">0%</strong><span id="frac">0 / 25</span></div></div>
+   <div><h2 id="rtitle">Well done</h2><p class="ar" id="rar"></p></div>
+  </div>
+  <h3>Score by topic <span class="ar" style="font-size:16px;font-weight:600">— النتيجة حسب الموضوع</span></h3>
+  <div class="topics" id="topics"></div>
+  <h3 id="mh">Review your mistakes <span class="ar" style="font-size:16px;font-weight:600">— راجع أخطاءك</span></h3>
+  <div id="misses"></div>
+  <div class="acts"><button class="btn" id="again">Try again (new order)</button><button class="btn alt" id="copy">Copy my result</button></div>
+  <p class="note" id="note"></p>
+ </section>
+</main>
+
+<style>
+footer{max-width:820px;margin:0 auto 32px;padding:0 16px;font-size:14px;color:var(--mute);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<footer><span>Based on the handout by Prof. Dr. Theia'a Al-Sabha</span><span>Analytical Chemistry · Gravimetric Analysis</span></footer>
+
+<script>
+{
+const Q=[
+{t:"Basics",q:"Gravimetric analysis finds the amount of a substance by…",a:"التحليل الوزني يعرف كمية المادة عن طريق…",o:["weighing a pure precipitate of known composition","measuring the colour of the solution","measuring the volume of a titrant","measuring the pressure of a gas"],c:0,x:"نحوّل المادة إلى راسب نقي معروف التركيب، ثم نزنه ونحسب منه الكمية.",e:"Convert to a pure precipitate, weigh it, calculate."},
+{t:"Basics",q:"In the handout, “ppt” means…",a:"ماذا يعني الاختصار ppt في الملزمة؟",o:["precipitate","parts per thousand","positive test","potassium phosphate"],c:0,x:"ppt = precipitate (راسب)، و ppting = precipitating (مُرسِّب).",e:"ppt = precipitate; ppting = precipitating."},
+{t:"Inorganic agents",q:"Inorganic ppting agents form ___ with the species being determined.",a:"العوامل اللاعضوية تكوّن مع المادة المراد تقديرها…",o:["slightly soluble salts or hydrous oxides","only nonionic complexes","only gases","only coloured complexes"],c:0,x:"العوامل اللاعضوية تكوّن أملاحاً شحيحة الذوبان أو أكاسيد مائية.",e:"Slightly soluble salts or hydrous oxides."},
+{t:"Inorganic agents",q:"Several metal ions can be isolated in elemental form by…",a:"كيف تُعزل أيونات الفلزات بهيئة العنصر الحر؟",o:["electrochemical reduction or a chemical reducing agent","oxidation with a strong acid","adding sodium chloride","heating in air"],c:0,x:"بالاختزال الكهروكيميائي أو بعامل مختزل كيميائي مناسب، فيتحول الأيون إلى فلز حر.",e:"Reduction turns the metal ion into the free metal."},
+{t:"Inorganic agents",q:"Which ppting agent is used for chloride, Cl<sup>−</sup>?",a:"أي عامل مرسِّب يُستخدم لتقدير الكلوريد؟",o:["AgNO<sub>3</sub>","BaCl<sub>2</sub>","NH<sub>3</sub> (aq)","H<sub>2</sub>C<sub>2</sub>O<sub>4</sub>"],c:0,x:"نترات الفضة: Ag<sup>+</sup> + Cl<sup>−</sup> → AgCl↓ راسب أبيض.",e:"Ag⁺ + Cl⁻ → AgCl(s)"},
+{t:"Inorganic agents",q:"BaCl<sub>2</sub> is used to precipitate…",a:"كلوريد الباريوم يُستخدم لترسيب…",o:["sulfate, SO<sub>4</sub><sup>−2</sup> (as BaSO<sub>4</sub>)","chloride (as AgCl)","calcium (as CaO)","iron (as Fe<sub>2</sub>O<sub>3</sub>)"],c:0,x:"Ba<sup>+2</sup> + SO<sub>4</sub><sup>−2</sup> → BaSO<sub>4</sub>↓ ملح أبيض شحيح الذوبان.",e:"Ba²⁺ + SO₄²⁻ → BaSO₄(s)"},
+{t:"Inorganic agents",q:"Iron precipitated by NH<sub>3</sub> (aq) is finally weighed as…",a:"الحديد المرسَّب بالأمونيا يوزن في النهاية بصورة…",o:["Fe<sub>2</sub>O<sub>3</sub>","Fe(OH)<sub>2</sub>","FeCl<sub>3</sub>","Fe metal"],c:0,x:"يترسب كأكسيد مائي Fe<sub>2</sub>O<sub>3</sub>·xH<sub>2</sub>O، ثم يُحرق إلى Fe<sub>2</sub>O<sub>3</sub> ويوزن.",e:"Table: Fe (Fe₂O₃)."},
+{t:"Inorganic agents",q:"Why is a hydrous oxide ignited before weighing?",a:"لماذا يُحرق الأكسيد المائي قبل وزنه؟",o:["It holds a variable amount of water; ignition gives a fixed composition","To make it dissolve","To change its colour","To add more oxygen to the metal"],c:0,x:"كمية الماء فيه غير ثابتة، والحرق يطرد الماء فيعطي صيغة ثابتة يمكن وزنها بدقة.",e:"Variable water → ignite → fixed formula."},
+{t:"Inorganic agents",q:"H<sub>2</sub>C<sub>2</sub>O<sub>4</sub> is used for Ca<sup>+2</sup>. In the table, Ca is weighed as…",a:"حامض الأوكزاليك يُستخدم للكالسيوم. بأي صورة يوزن في الجدول؟",o:["CaO","CaCl<sub>2</sub>","CaSO<sub>4</sub>","Ca metal"],c:0,x:"يترسب كأوكزالات الكالسيوم CaC<sub>2</sub>O<sub>4</sub>، وبالحرق يتحول إلى CaO.",e:"CaC₂O₄ → (heat) → CaO"},
+{t:"Organic agents",q:"Organic ppting agents involve the formation of…",a:"العوامل العضوية تعمل بتكوين…",o:["slightly soluble nonionic complexes or slightly soluble salts","hydrous oxides only","free metals only","soluble gases"],c:0,x:"(أ) معقدات غير أيونية شحيحة الذوبان، أو (ب) أملاح شحيحة الذوبان.",e:"(a) nonionic complexes, (b) salts."},
+{t:"Organic agents",q:"Nonionic complexes are also known as…",a:"المعقدات غير الأيونية تُعرف أيضاً باسم…",o:["coordination compounds","ionic salts","hydrous oxides","reducing agents"],c:0,x:"تُسمى مركبات تناسقية: الليكند يعطي زوج إلكترونات للفلز، وشحنتها الكلية صفر.",e:"Coordination compounds; total charge 0."},
+{t:"Organic agents",q:"Why does a nonionic complex precipitate?",a:"لماذا يترسب المعقد غير الأيوني؟",o:["Its total charge is zero, so it is not attracted by water","It is a gas","It is strongly charged","It reacts with the glass"],c:0,x:"شحنات الليكندات تعادل شحنة الفلز، فيصبح جزيئاً متعادلاً كبيراً لا ينجذب إلى الماء.",e:"Neutral, large, organic surface → insoluble."},
+{t:"8-hydroxyquinoline",q:"8-hydroxyquinoline is used for…",a:"يُستخدم 8-هيدروكسي كينولين لتقدير…",o:["Mg","Ni","SO<sub>4</sub><sup>−2</sup>","K<sup>+</sup>"],c:0,x:"الملزمة: 8-hydroxyquinoline: used for Mg، ويعطي معقداً ملوّناً.",e:"Used for Mg → coloured complex."},
+{t:"8-hydroxyquinoline",q:"How many 8-hydroxyquinoline molecules react with one Mg<sup>+2</sup> ion?",a:"كم جزيئاً من الكاشف يتفاعل مع أيون مغنيسيوم واحد؟",o:["2","1","3","4"],c:0,x:"كل جزيء يفقد H<sup>+</sup> فيصبح بشحنة −1، والمغنيسيوم +2 يحتاج جزيئين ليتعادل.",e:"(+2) + 2 × (−1) = 0"},
+{t:"8-hydroxyquinoline",q:"In the Mg complex drawing, the small arrow N → Mg means…",a:"السهم الصغير N ← Mg في رسم المعقد يعني…",o:["a coordinate bond: N donates a lone pair","a hydrogen bond","the reaction direction","a double bond"],c:0,x:"رابطة تناسقية: ذرة N تعطي زوج إلكترونات للمغنيسيوم.",e:"Arrow = coordinate bond."},
+{t:"DMG",q:"DMG precipitates nickel (Ni<sup>+2</sup>) from…",a:"يرسّب DMG أيون النيكل من…",o:["weakly basic solution","strong acid","boiling water only","concentrated ammonia with heat"],c:0,x:"النيكل يترسب من محلول ضعيف القاعدية، لأن الوسط القاعدي يستهلك H<sup>+</sup> المتحرر.",e:"Ni: weakly basic solution."},
+{t:"DMG",q:"DMG precipitates palladium (Pd) from…",a:"يرسّب DMG البلاديوم من…",o:["acid medium","weakly basic solution","neutral salt solution only","an organic solvent"],c:0,x:"البلاديوم يترسب من وسط حامضي لأنه يرتبط بـ DMG بقوة أكبر، وهذا يفصله عن النيكل.",e:"Pd: acid medium."},
+{t:"DMG",q:"Which geometric isomer of DMG has analytical uses?",a:"أي شكل هندسي لـ DMG له استخدامات تحليلية؟",o:["anti-","amphi-","syn-","all three"],c:0,x:"فقط الشكل anti، وفيه تتجه مجموعتا OH بعيداً عن بعضهما.",e:"Only the anti-form."},
+{t:"DMG",q:"According to the handout, why is the anti-form used?",a:"حسب الملزمة، لماذا يُستخدم الشكل anti؟",o:["its rather low solubility in water solutions of reagent","its red colour","it is a gas","its high solubility in water"],c:0,x:"بسبب ذوبانيته المنخفضة نوعاً ما في المحاليل المائية للكاشف.",e:"Rather low solubility."},
+{t:"DMG",q:"In the syn- isomer of DMG, the two OH groups point…",a:"في الشكل syn تتجه مجموعتا OH…",o:["toward each other","away from each other","the same way (one in, one out)","up out of the page"],c:0,x:"في syn نحو بعضهما، وفي anti بعيداً عن بعضهما، وفي amphi نحو الجهة نفسها.",e:"syn: toward each other."},
+{t:"Ni(DMG)₂",q:"What is the colour of the nickel dimethylglyoxime precipitate, Ni(DMG)<sub>2</sub>?",a:"ما لون راسب نيكل ثنائي مثيل كلايوكسيم؟",o:["red","white","yellow","blue"],c:0,x:"راسب أحمر (Red ppt)، وظهوره علامة واضحة على وجود النيكل.",e:"2 DMG + Ni²⁺ → Ni(DMG)₂, red ppt."},
+{t:"Ni(DMG)₂",q:"In the Ni(DMG)<sub>2</sub> structure, the dotted lines O···H–O are…",a:"الخطوط المنقطة O···H–O في رسم المعقد هي…",o:["hydrogen bonds","coordinate bonds","ionic bonds","C=N double bonds"],c:0,x:"روابط هيدروجينية تربط جزيئي DMG معاً، فتزيد ثبات المعقد وتقلل ذوبانيته.",e:"Hydrogen bonds join the two DMG units."},
+{t:"Salts (b)",q:"Sodium tetra phenyl boron, (C<sub>6</sub>H<sub>5</sub>)<sub>4</sub>B<sup>−</sup>Na<sup>+</sup>, is used for…",a:"يُستخدم رباعي فنيل البورون الصوديوم لتقدير…",o:["potassium and ammonium salts","sulfate","magnesium","nickel and palladium"],c:0,x:"أيونه السالب الكبير يكوّن مع K<sup>+</sup> و NH<sub>4</sub><sup>+</sup> أملاحاً شحيحة الذوبان.",e:"K⁺ and NH₄⁺ salts."},
+{t:"Salts (b)",q:"Benzidine is used for the determination of…",a:"يُستخدم البنزيدين لتقدير…",o:["sulfate, SO<sub>4</sub><sup>−2</sup>","potassium","magnesium","chloride"],c:0,x:"في الوسط الحامضي يصبح أيوناً موجباً (+2) يتحد مع الكبريتات كملح شحيح الذوبان.",e:"Benzidine sulfate precipitates."},
+{t:"Salts (b)",q:"Substituted arsonic acid, R–AsO(OH)<sub>2</sub>, is used for…",a:"حامض الأرسونيك المُعوَّض يُستخدم لتقدير…",o:["Sn, Ti and Th","Ni and Pd","K and NH<sub>4</sub>","Cl and SO<sub>4</sub>"],c:0,x:"القصدير Sn والتيتانيوم Ti والثوريوم Th، و R = فنيل C<sub>6</sub>H<sub>5</sub>− أو بروبيل CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>−.",e:"Sn, Ti and Th."}
+];
+const L="ABCD";
+const $=id=>document.getElementById(id);
+let order=[],i=0,score=0,answers=[];
+const shuf=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+
+function start(saved){
+ if(saved&&Array.isArray(saved.order)&&saved.order.length===Q.length){order=saved.order;i=saved.i||0;score=saved.score||0;answers=saved.answers||[]}
+ else{order=shuf(Q.map((_,k)=>({k,p:shuf([0,1,2,3])})));i=0;score=0;answers=[]}
+ $('quiz').style.display='';$('result').style.display='none';
+ if(i>=Q.length)return finish();
+ show();
+}
+function show(){
+ const it=order[i],d=Q[it.k];
+ $('count').textContent=`Question ${i+1} / ${Q.length}`;
+ $('score').textContent=`Score: ${score}`;
+ $('prog').style.width=(i/Q.length*100)+'%';
+ $('topic').textContent=d.t;
+ $('q').innerHTML=d.q;$('qa').textContent=d.a;
+ $('opts').innerHTML=it.p.map((o,n)=>`<button class="opt" id="o${n}" data-o="${o}"><b>${L[n]}</b><span>${d.o[o]}</span></button>`).join('');
+ $('fb').className='fb';$('next').disabled=true;
+ $('next').textContent=i===Q.length-1?'See result →':'Next →';
+ const prev=answers[i];
+ if(prev!==undefined)mark(prev,false);
+}
+function mark(pick,count){
+ const it=order[i],d=Q[it.k],ok=pick===d.c;
+ if(count){answers[i]=pick;if(ok)score++}
+ for(const b of $('opts').children){b.disabled=true;const o=+b.dataset.o;if(o===d.c)b.classList.add('ok');else if(o===pick)b.classList.add('bad')}
+ $('verdict').className='v '+(ok?'ok':'bad');
+ $('verdict').textContent=ok?'Correct ✓  —  إجابة صحيحة':'Not quite ✗  —  الإجابة الصحيحة مظللة بالأخضر';
+ $('exAr').innerHTML=d.x;$('exEn').textContent=d.e;
+ $('fb').className='fb show';$('score').textContent=`Score: ${score}`;
+ $('next').disabled=false;$('next').focus();
+}
+$('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;mark(+b.dataset.o,true)});
+$('next').addEventListener('click',()=>{i++;if(i>=Q.length)finish();else show();window.scrollTo({top:0,behavior:'smooth'})});
+document.addEventListener('keydown',e=>{if($('quiz').style.display==='none')return;const n="abcd1234".indexOf(e.key.toLowerCase())%4;if(n>=0&&e.key.length===1&&!$('o0').disabled){$('o'+n).click()}else if(e.key==='Enter'&&!$('next').disabled&&document.activeElement!==$('next')){$('next').click()}});
+
+function finish(){
+ i=Q.length;
+ $('quiz').style.display='none';$('result').style.display='block';
+ const pct=Math.round(score/Q.length*100);
+ $('pct').textContent=pct+'%';$('frac').textContent=`${score} / ${Q.length}`;
+ $('ring').style.background=`conic-gradient(var(--red) ${pct}%, var(--soft) 0)`;
+ const lv=pct>=90?['Excellent!','ممتاز! أنت جاهز للامتحان.']:pct>=70?['Very good','جيد جداً، راجع الأسئلة القليلة التي أخطأت فيها.']:pct>=50?['Good start','بداية جيدة، راجع الأخطاء أدناه ثم أعد المحاولة.']:['Keep studying','راجع الملزمة ثم أعد المحاولة؛ الشرح موجود تحت كل خطأ.'];
+ $('rtitle').textContent=lv[0];$('rar').textContent=lv[1];
+ const tp={};order.forEach((it,n)=>{const t=Q[it.k].t;tp[t]=tp[t]||[0,0];tp[t][1]++;if(answers[n]===Q[it.k].c)tp[t][0]++});
+ $('topics').innerHTML=[...new Set(Q.map(d=>d.t))].filter(t=>tp[t]).map(t=>`<div class="trow"><span>${t}</span><div class="tb"><i style="width:${tp[t][0]/tp[t][1]*100}%"></i></div><em>${tp[t][0]}/${tp[t][1]}</em></div>`).join('');
+ const ms=order.map((it,n)=>({d:Q[it.k],a:answers[n]})).filter(m=>m.a!==m.d.c);
+ $('mh').style.display=ms.length?'':'none';
+ $('misses').innerHTML=ms.length?ms.map(m=>`<div class="miss"><p class="mq">${m.d.q}</p><p class="mu">Your answer: ${m.a===undefined?'—':m.d.o[m.a]}</p><p class="ma">Correct: ${m.d.o[m.d.c]}</p><p class="ar">${m.d.x}</p></div>`).join(''):'';
+ $('note').textContent='';
+}
+$('again').addEventListener('click',()=>{start(null);window.scrollTo({top:0,behavior:'smooth'})});
+$('copy').addEventListener('click',()=>{const t=`Gravimetric analysis quiz: ${score}/${Q.length} (${Math.round(score/Q.length*100)}%)`;navigator.clipboard.writeText(t).then(()=>{$('note').textContent='Copied: '+t},()=>{$('note').textContent=t})});
+
+window.claude?.hot?.snapshot?.(()=>({order,i,score,answers}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
+}
+</script>
+</body>
+</html>
