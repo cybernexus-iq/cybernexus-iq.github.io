@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قاعدة الكف اليمنى</title>
+<meta name="claude:search" content="مختبر فيزياء تعليمي ثلاثي الأبعاد باللغة العربية لقاعدة الكف اليمنى في الحث الكهرومغناطيسي. فيه درس تفاعلي من الصفر داخل المشهد، وعرض متحرك يفتح أصابع يد بشرية واقعية ويشرح وظيفة السبابة والإبهام والوسطى، وتجربة حرة يبني فيها الطالب التجربة بمغانط وملفات وموصلات، ووضع تحدٍّ يقارن إجابته بالمحاكاة. لوحة نتائج تعرض القانون وخطوات التعويض، مع تراجع وإعادة وحفظ للتجارب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0f1c;--bg2:#0f1628;--card:#141d33;--line:#24304c;--ink:#e8edf7;--mute:#93a0ba;--B:#34d399;--V:#f472b6;--I:#fbbf24;--N:#ef4444;--S:#3b82f6;--acc:#38bdf8}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.5 "IBM Plex Sans Arabic",Tahoma,system-ui,sans-serif;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100dvh}
+.btn{min-height:38px;padding:5px 12px;border-radius:9px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.btn:hover{border-color:#3d4d74}
+.btn[aria-pressed=true]{background:#0f2a3d;border-color:var(--acc);color:#d8f1ff}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#03121f}
+.btn.warn{border-color:#7f2d3a;color:#fecdd3}
+.btn:disabled{opacity:.4;cursor:default}
+.btn svg{width:16px;height:16px;flex:none}
+.ic{min-width:32px;min-height:32px;padding:3px 6px}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--bg2);border-bottom:1px solid var(--line);overflow-x:auto}
+.top h1{font-size:17px;margin:0;line-height:1.15;white-space:nowrap}
+.top h1 small{display:block;font-size:12px;color:var(--mute);font-weight:500}
+.grp{display:flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:11px;background:#0c1324;flex:none}
+.grp .btn{border-color:transparent;background:transparent;min-height:34px;padding:4px 10px}
+.grp .btn[aria-pressed=true]{background:#0f2a3d;border-color:var(--acc)}
+.sp{flex:1}
+.btn.disc{background:linear-gradient(90deg,#0e7490,#0369a1);border-color:#22d3ee;color:#fff}
+@media(max-width:760px){.top h1 small{display:none}.top h1{font-size:14px}.top .lbl{display:none}}
+</style>
+<header class="top">
+  <h1>مختبر قاعدة الكف اليمنى<small id="modeSub">التجربة الحرة · Free Experiment</small></h1>
+  <div class="grp" role="group" aria-label="وضع المختبر">
+    <button class="btn" data-app="guided">التعلم الموجّه</button>
+    <button class="btn" data-app="free" aria-pressed="true">التجربة الحرة</button>
+    <button class="btn" data-app="challenge">التحدي العلمي</button>
+  </div>
+  <div class="sp"></div>
+  <button class="btn disc" data-act="discover" id="discBtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 21c-2-2-4-6-3-9l2 1V5a1.5 1.5 0 0 1 3 0v6V3.5a1.5 1.5 0 0 1 3 0V11V4.5a1.5 1.5 0 0 1 3 0V12V7a1.5 1.5 0 0 1 3 0v8c0 4-2.5 6-6 6z"/></svg><span class="lbl">اكتشف قاعدة الكف اليمنى</span></button>
+  <button class="btn" data-act="teach" id="teachBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v6c3 2 9 2 12 0v-6"/></svg><span class="lbl">علّمني من الصفر</span></button>
+  <div class="grp" role="group" aria-label="التراجع والإعادة">
+    <button class="btn ic" data-act="undo" title="تراجع (Ctrl+Z)" aria-label="تراجع" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+    <button class="btn ic" data-act="redo" title="إعادة (Ctrl+Y)" aria-label="إعادة" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+  </div>
+  <button class="btn" data-act="tour" title="دليل الاستخدام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01"/></svg><span class="lbl">الدليل</span></button>
+  <button class="btn" data-act="exps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg><span class="lbl">التجارب</span></button>
+  <button class="btn ic" data-act="fs" title="ملء الشاشة" aria-label="ملء الشاشة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</header>
+
+<style>
+.main{display:grid;grid-template-columns:124px minmax(0,1fr) 340px;min-height:0}
+body.dockoff .main{grid-template-columns:124px minmax(0,1fr) 0}
+body.dockoff .dock{display:none}
+.tools{background:var(--bg2);border-inline-end:1px solid var(--line);overflow:auto;padding:8px;position:relative}
+.tools h2{font-size:13px;margin:2px 4px 8px;color:var(--mute)}
+.tool{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 4px;margin-bottom:6px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:grab;user-select:none;touch-action:pan-y;text-align:center;font-size:12px;font-weight:600;line-height:1.25;width:100%}
+.tool:hover{border-color:#3d4d74}
+.tool svg{width:36px;height:28px}
+.tool.wait{opacity:.5}
+.tools.off .tool{opacity:.35;pointer-events:none}
+.tools .offnote{display:none;font-size:12px;color:var(--mute);padding:4px}
+.tools.off .offnote{display:block}
+.ghost{position:fixed;z-index:60;pointer-events:none;padding:6px 10px;border-radius:9px;background:var(--acc);color:#03121f;font-weight:700;font-size:13px;transform:translate(-50%,-120%)}
+.center{display:flex;flex-direction:column;min-height:0;min-width:0}
+.stagebar{display:flex;gap:6px;padding:6px 8px;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto;flex:none}
+.stagebar button{flex:none;display:flex;align-items:center;gap:6px;padding:4px 10px 4px 8px;border-radius:999px;border:1px solid var(--line);background:#0c1324;font-size:12.5px;font-weight:600;color:var(--mute);min-height:32px}
+.stagebar b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);font-size:11px;color:var(--ink)}
+.stagebar .on{color:var(--ink);border-color:var(--acc);background:#0f2236}.stagebar .on b{background:var(--acc);color:#03121f;border-color:var(--acc)}
+.stagebar .done b{background:#0f3024;border-color:var(--B);color:var(--B)}
+.toolbar{display:flex;align-items:center;gap:6px;padding:5px 8px;background:var(--bg2);border-bottom:1px solid var(--line);overflow-x:auto;flex:none}
+.toolbar .btn{min-height:34px;padding:3px 9px;font-size:12.5px}
+.toolbar .sep{width:1px;align-self:stretch;background:var(--line);flex:none}
+.toolbar>*,.sim>*,.top>*{flex:none}
+.top .sp{flex:1}
+.stage{position:relative;flex:1;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#1a2747 0%,#0a0f1c 72%);touch-action:none}
+#view{position:absolute;inset:0}
+#view canvas{display:block;outline:none}
+.css2d{position:absolute;inset:0;pointer-events:none;direction:ltr}
+.lab{direction:rtl;font:600 12px/1.3 "IBM Plex Sans Arabic",Tahoma,sans-serif;color:#fff;background:rgba(8,13,26,.84);padding:2px 8px;border-radius:999px;border:1px solid #3a4766;white-space:nowrap;pointer-events:none}
+.lab.B{border-color:var(--B);color:#c6f6e2}.lab.V{border-color:var(--V);color:#fbd0e6}.lab.I{border-color:var(--I);color:#fde9b0}.lab.dim{opacity:.6}
+.lab.f{font-size:11px;border-color:#7a6455;color:#f5e2d5}
+.lab.focus{border-color:#fde047;color:#fef9c3;font-size:13px}
+.hint{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:2}
+.hint div{background:rgba(10,16,30,.85);border:1px dashed #3d4d74;border-radius:16px;padding:16px 20px;text-align:center;max-width:360px}
+.hint b{display:block;font-size:16px;margin-bottom:4px}
+.hint p{margin:0;color:var(--mute)}
+.toast{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:4;background:rgba(8,13,26,.94);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-weight:600;display:none;max-width:90%;text-align:center}
+</style>
+
+<style>
+.lesson{flex:none;background:#0d1a2e;border-bottom:1px solid #1f3a5a;padding:10px 12px;max-height:46%;overflow:auto}
+.lesson[hidden]{display:none}
+.lhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lhead b{font-size:16px}
+.lhead .k{font-size:12px;color:var(--acc);font-weight:700}
+.lhead .x{margin-inline-start:auto}
+.lgoal{margin:4px 0;font-size:12.5px;color:#9fd8f5}
+.ltext{margin:4px 0;max-width:80ch}
+.lctl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.lctl .btn{min-height:36px;font-size:12.5px}
+.lctl label{font-size:12px;color:var(--mute);display:flex;gap:6px;align-items:center}
+.fcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:8px 0;padding:8px 10px;border-radius:10px;background:#0b1424;border:1px solid var(--line)}
+.fcard .sw{width:14px;height:14px;border-radius:4px;margin-top:4px}
+.q{margin:8px 0;padding:8px 10px;border-radius:10px;background:#101b31;border:1px solid var(--line)}
+.q p{margin:0 0 6px;font-weight:600}
+.q .opts{display:flex;flex-wrap:wrap;gap:6px}
+.q .opts .btn{min-height:34px}
+.q .fb{margin:6px 0 0;font-size:13px}
+.dirpick{display:grid;grid-template-columns:88px repeat(7,minmax(0,1fr));gap:4px;align-items:center;margin:4px 0}
+.dirpick span{font-size:12.5px;font-weight:700}
+.dirpick .btn{min-height:34px;padding:2px;font-size:13px}
+@media(max-width:900px){.lesson{max-height:40%}.dirpick{grid-template-columns:repeat(4,minmax(0,1fr))}.dirpick span{grid-column:1/-1}}
+</style>
+
+<div class="main">
+<aside class="tools" id="tools" aria-label="أدوات المختبر">
+  <h2>أدوات المختبر</h2>
+  <p class="offnote">الأدوات متاحة في «التجربة الحرة».</p>
+  <div id="toolList"></div>
+</aside>
+
+<section class="center">
+  <nav class="stagebar" id="stagebar" aria-label="مراحل التجربة"></nav>
+  <div class="toolbar" role="toolbar" aria-label="أدوات التحكم بالمشهد">
+    <div class="grp" role="group" aria-label="طريقة التحكم">
+      <button class="btn" data-mode="select" aria-pressed="true" title="تحديد وسحب (Q)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3l14 8-6 2 4 7-3 1-4-7-5 4z"/></svg>تحديد</button>
+      <button class="btn" data-mode="translate" title="تحريك بالمقابض (W)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20M12 2l-3 3M12 2l3 3M12 22l-3-3M12 22l3-3M2 12l3-3M2 12l3 3M22 12l-3-3M22 12l-3 3"/></svg>تحريك</button>
+      <button class="btn" data-mode="rotate" title="تدوير بالحلقات (E)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/></svg>تدوير</button>
+      <button class="btn" data-mode="scale" title="تغيير الحجم (R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="10" height="10"/><path d="M13 11l8-8M15 3h6v6"/></svg>الحجم</button>
+    </div>
+    <button class="btn" id="multiBtn" aria-pressed="false" title="تحديد أكثر من عنصر (أو Shift + نقر)">تحديد متعدد</button>
+    <span class="sep"></span>
+    <button class="btn" data-cam="front">أمام</button><button class="btn" data-cam="side">جانب</button><button class="btn" data-cam="top">أعلى</button><button class="btn" data-cam="under">أسفل</button><button class="btn" data-cam="home">الأصلية</button><button class="btn" data-cam="focus">تركيز</button>
+    <span class="sep"></span>
+    <button class="btn" data-act="showhand" title="ضع الكف في الوضعية الصحيحة للموصل المقاس">اعرض الكف</button>
+    <button class="btn" data-act="explain" title="شرح العنصر المحدد">اشرح لي هذا العنصر</button>
+    <button class="btn ic" data-act="dock" title="إظهار/إخفاء اللوحة الجانبية" aria-label="إظهار أو إخفاء اللوحة الجانبية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
+  </div>
+  <div class="lesson" id="lesson" hidden aria-live="polite"></div>
+  <div class="stage" id="stage" aria-label="مساحة المختبر ثلاثية الأبعاد">
+    <div id="view"></div>
+    <div class="hint" id="hint"><div><b>المختبر جاهز</b><p>اسحب أداة من «أدوات المختبر» إلى هنا، أو اضغط «علّمني من الصفر» لتبدأ درساً تفاعلياً.</p></div></div>
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+</section>
+
+<style>
+.dock{background:var(--bg2);border-inline-start:1px solid var(--line);overflow:auto;display:flex;flex-direction:column}
+.tabs{display:flex;gap:3px;padding:8px 6px 0;position:sticky;top:0;background:var(--bg2);z-index:2}
+.tabs button{flex:1;min-height:36px;border:1px solid var(--line);border-bottom:0;border-radius:9px 9px 0 0;background:#0c1324;font-weight:700;font-size:12.5px;padding:2px 4px}
+.tabs button[aria-selected=true]{background:var(--card);color:#fff}
+.pbody{padding:10px;border-top:1px solid var(--line)}
+.pbody[hidden]{display:none}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px}
+.sec h4{margin:0 0 6px;font-size:13.5px;display:flex;gap:6px;align-items:center}
+.sec h4 em{font-style:normal;margin-inline-start:auto;font-size:11px;color:var(--mute);font-weight:500}
+.f{display:grid;grid-template-columns:92px minmax(0,1fr) 52px;gap:6px;align-items:center;margin:4px 0}
+.f>span{font-size:12px;color:var(--mute)}
+.f output{font-size:12px;text-align:end;font-variant-numeric:tabular-nums;direction:ltr}
+.f.wide{grid-template-columns:92px minmax(0,1fr)}
+input[type=range]{direction:ltr;width:100%;accent-color:var(--acc);height:26px}
+input[type=number],input[type=text],select,textarea{background:#0c1324;border:1px solid var(--line);border-radius:7px;padding:5px 6px;font-size:16px;width:100%}
+.n3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;direction:ltr}
+.n3 input{font-size:13px;padding:4px}
+.segs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.segs .btn{min-height:34px;padding:3px;font-size:12px}
+.row{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.row .btn{min-height:34px;font-size:12px;padding:3px 9px}
+.chk{display:flex;align-items:center;gap:8px;font-size:13px;min-height:32px}
+.chk input{width:18px;height:18px;accent-color:var(--acc)}
+.note{font-size:12px;color:var(--mute);margin:4px 0}
+.ok{color:var(--B)}.bad{color:#fb7185}
+.empty{color:var(--mute);text-align:center;padding:22px 10px}
+.hier .it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;align-items:center;padding:5px 6px;border-radius:9px;border:1px solid transparent;margin-bottom:3px}
+.hier .it.sel{border-color:var(--acc);background:#0f2236}
+.hier .it.off .nm{opacity:.45}
+.hier .nm{text-align:start;background:none;border:0;min-height:32px;font-weight:600;padding:0}
+.hier .nm small{display:block;font-size:11px;color:var(--mute);font-weight:500}
+.hier .acts{display:flex;gap:2px}
+.hier .acts .btn{min-width:30px;min-height:30px;padding:2px}
+.hier .acts .btn svg{width:15px;height:15px}
+.hier .acts .btn[aria-pressed=true]{border-color:#f59e0b;color:#fde68a;background:#2b2210}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:700;font-size:12.5px}
+.badge.yes{background:#0f3024;color:#a7f3d0}.badge.no{background:#2a1f2c;color:#fbcfe8}.badge.na{background:#1d2740;color:var(--mute)}
+.rr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;font-size:13px;margin:0}
+.rr dt{color:var(--mute)}
+.rr dd{margin:0;font-weight:600;text-align:end;font-variant-numeric:tabular-nums}
+.dirs{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px;align-items:center;margin:8px 0}
+#mini{width:110px;height:110px;background:#0b1222;border:1px solid var(--line);border-radius:10px}
+.big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
+.big3 div{background:#0b1222;border:1px solid var(--line);border-radius:9px;padding:4px 6px}
+.big3 small{display:block;color:var(--mute);font-size:11px}
+.big3 b{display:block;direction:ltr;text-align:end;font-size:15px;font-variant-numeric:tabular-nums}
+#status{margin:6px 0;font-size:12.5px;font-weight:600;color:#cfe3ff}
+.law{font-size:13px;padding:6px 8px;border-radius:8px;background:#0b1222;border:1px solid var(--line)}
+.law code{direction:ltr;display:inline-block;font-family:inherit;font-weight:700;color:#fde68a}
+#steps ol{margin:6px 0;padding-inline-start:20px}
+#steps li{margin:4px 0}
+#steps .eq{direction:ltr;display:block;text-align:left;background:#0b1222;border-radius:6px;padding:3px 6px;margin:2px 0;font-variant-numeric:tabular-nums}
+#graph{width:100%;height:70px;display:block;margin-top:6px;background:#0b1222;border:1px solid var(--line);border-radius:8px}
+.help h5{margin:8px 0 4px;font-size:13px;color:#9fd8f5}
+.help p,.help li{font-size:13px}
+.help ul{margin:4px 0;padding-inline-start:18px}
+</style>
+<aside class="dock" id="dock">
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="p">الخصائص</button>
+    <button role="tab" aria-selected="false" data-tab="l">العناصر <span id="cnt"></span></button>
+    <button role="tab" aria-selected="false" data-tab="r">النتائج</button>
+    <button role="tab" aria-selected="false" data-tab="x">الشرح</button>
+    <button class="btn mtoggle" data-act="sheet" title="إغلاق" style="flex:none;min-height:36px">×</button>
+  </div>
+  <div class="pbody" id="pbody"></div>
+  <div class="pbody" id="resPane" hidden>
+    <div class="sec">
+      <h4>القياس على <select id="resTarget" aria-label="الموصل المقاس" style="margin-inline-start:auto;max-width:170px;font-size:13px;padding:3px"></select></h4>
+      <div><span class="badge na" id="indState">لا توجد تجربة بعد</span></div>
+      <div class="dirs"><svg id="mini" viewBox="-60 -60 120 120" aria-label="رسم الاتجاهات كما تراها الكاميرا"></svg><dl class="rr" id="rr"></dl></div>
+      <div class="big3"><div><small>الفيض Φ</small><b id="rPhi">—</b></div><div><small>القوة الدافعة ε</small><b id="rEmf">—</b></div><div><small>التيار I</small><b id="rI">—</b></div></div>
+      <p id="status">—</p>
+      <div class="law" id="law">—</div>
+      <div class="row"><button class="btn" id="explainBtn" aria-expanded="false">فسّر النتيجة</button></div>
+      <div id="steps" hidden></div>
+      <canvas id="graph" aria-label="الفيض والقوة الدافعة مع الزمن"></canvas>
+      <div style="font-size:11px;color:var(--mute);margin-top:3px"><span style="color:var(--B)">■</span> Φ &nbsp;<span style="color:var(--I)">■</span> ε &nbsp;· آخر 10 ثوانٍ</div>
+    </div>
+  </div>
+</aside>
+</div>
+
+<style>
+.sim{display:flex;align-items:center;gap:6px;padding:6px 10px;background:var(--bg2);border-top:1px solid var(--line);overflow-x:auto}
+.sim .btn{min-height:40px}
+.sim .ctl{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute);white-space:nowrap}
+.sim input[type=range]{width:100px}
+.sim input[type=number]{width:66px;font-size:14px}
+.clock{font-variant-numeric:tabular-nums;font-weight:700;direction:ltr;min-width:84px;text-align:center;padding:6px 8px;border-radius:8px;background:#0c1324;border:1px solid var(--line)}
+.state{font-size:12px;font-weight:700;padding:4px 8px;border-radius:999px;background:#1d2740;white-space:nowrap}
+.state.run{background:#0f3024;color:#a7f3d0}.state.pause{background:#3a2a0f;color:#fde68a}
+.mtoggle{display:none}
+@media(max-width:900px){
+  .main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+  body.dockoff .main{grid-template-columns:minmax(0,1fr)}
+  .tools{grid-row:2;border:0;border-top:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:6px;touch-action:pan-x}
+  .tools h2{display:none}
+  #toolList{display:flex;gap:6px}
+  .tool{width:76px;flex:none;margin:0;padding:5px 3px;font-size:11px;touch-action:pan-x}
+  .tool svg{width:28px;height:22px}
+  .dock{position:fixed;inset-inline:0;bottom:0;height:56dvh;z-index:20;border:0;border-top:2px solid var(--acc);border-radius:16px 16px 0 0;transform:translateY(105%);transition:transform .2s}
+  .dock.open{transform:none}
+  body.dockoff .dock{display:flex}
+  .mtoggle{display:inline-flex}
+  .sim .lbl2{display:none}
+  .tools.off{display:none}
+  .main{grid-template-rows:minmax(0,1fr) auto}
+}
+body.immersive .tools,body.immersive .dock,body.immersive .stagebar{display:none}
+body.immersive .main{grid-template-columns:minmax(0,1fr)}
+</style>
+<footer class="sim" aria-label="التحكم بالمحاكاة">
+  <span class="state" id="simState">متوقفة</span>
+  <button class="btn pri" data-sim="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>تشغيل</button>
+  <button class="btn" data-sim="pause"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>إيقاف مؤقت</button>
+  <button class="btn" data-sim="resume"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h3v16H4zM9 4l12 8-12 8z"/></svg>استكمال</button>
+  <button class="btn" data-sim="restart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>إعادة التشغيل</button>
+  <button class="btn" data-sim="reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l14 14M19 5L5 19"/></svg>إعادة الضبط</button>
+  <span class="ctl"><span class="lbl2">سرعة الحركة</span><input type="range" id="tscale" min="0.05" max="2" step="0.05" value="0.25" aria-label="سرعة المحاكاة"><b id="tsOut" style="direction:ltr">×0.25</b></span>
+  <span class="ctl"><span class="lbl2">زمن التجربة (ث، 0 = مفتوح)</span><input type="number" id="dur" min="0" max="600" step="1" value="0" aria-label="زمن التجربة بالثواني"></span>
+  <span class="clock" id="clock">t = 0.00 s</span>
+  <button class="btn mtoggle" data-act="sheet">اللوحة</button>
+</footer>
+
+<style>
+.modal{position:fixed;inset:0;z-index:40;background:rgba(3,7,15,.7);display:none;place-items:center;padding:12px}
+.modal.open{display:grid}
+.modal .box{width:min(560px,100%);max-height:90dvh;overflow:auto;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px}
+.modal h2{margin:0 0 8px;font-size:18px}
+.xl .it{display:flex;gap:6px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;background:var(--card)}
+.xl .it div{flex:1}
+.xl .it small{display:block;color:var(--mute)}
+.xl .it.cur{border-color:var(--acc)}
+.tour{position:fixed;inset:0;z-index:50;display:none}
+.tour.open{display:block}
+.tour .hole{position:fixed;border-radius:12px;box-shadow:0 0 0 9999px rgba(3,7,15,.72);border:2px solid var(--acc);transition:all .25s;pointer-events:none}
+.tour .card{position:fixed;width:min(340px,calc(100vw - 24px));background:var(--bg2);border:1px solid var(--acc);border-radius:14px;padding:12px 14px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.tour .card b{font-size:15px;display:block;margin-bottom:4px}
+.tour .card p{margin:0 0 8px}
+.tour .card .k{font-size:12px;color:var(--acc);font-weight:700}
+</style>
+<div class="modal" id="expModal" role="dialog" aria-modal="true" aria-labelledby="expT">
+  <div class="box">
+    <h2 id="expT">التجارب المحفوظة</h2>
+    <p class="note" id="storeNote">التخزين: هذا المتصفح</p>
+    <div class="f wide"><span>اسم التجربة</span><input type="text" id="expName" value="تجربة بدون اسم"></div>
+    <div class="row">
+      <button class="btn pri" data-x="save">حفظ التجربة الحالية</button>
+      <button class="btn" data-x="saveas">حفظ كنسخة جديدة</button>
+      <button class="btn" data-x="revert">استعادة الحالة المحفوظة</button>
+      <button class="btn" data-x="new">تجربة جديدة فارغة</button>
+    </div>
+    <div class="xl" id="expList"></div>
+    <details style="margin-top:8px"><summary class="note" style="cursor:pointer">نسخ التجربة كنص أو لصق تجربة</summary>
+      <textarea id="expJson" rows="4" style="font-size:12px;direction:ltr" placeholder="الصق نص تجربة هنا"></textarea>
+      <div class="row"><button class="btn" data-x="copy">نسخ التجربة الحالية</button><button class="btn" data-x="paste">فتح النص الملصق</button></div>
+    </details>
+    <div class="row" style="justify-content:flex-end"><button class="btn" data-x="close">إغلاق</button></div>
+  </div>
+</div>
+<div class="tour" id="tour" role="dialog" aria-modal="true" aria-label="دليل الاستخدام"><div class="hole" id="tourHole"></div><div class="card" id="tourCard"></div></div>
+
+<style>
+.overlay{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:var(--bg);text-align:center;padding:24px}
+.overlay h2{font-size:22px;margin:14px 0 6px}
+.overlay p{color:var(--mute);margin:0}
+.spin{width:50px;height:50px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--acc);margin:auto;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.overlay .btn{display:none;margin-top:14px}
+.overlay.err .spin{display:none}.overlay.err .btn{display:inline-flex}
+</style>
+<div class="overlay" id="loader" role="status"><div><div class="spin"></div><h2 id="ldT">جارٍ تجهيز المختبر…</h2><p id="ldM">تحميل محرك الرسوم ثلاثية الأبعاد</p><button class="btn pri" id="retry">إعادة المحاولة</button></div></div>
+
+<script>
+document.getElementById('retry').addEventListener('click',()=>location.reload());
+window.__labFail=(m)=>{const l=document.getElementById('loader');l.style.display='grid';l.classList.add('err');document.getElementById('ldT').textContent='تعذّر تشغيل المختبر';document.getElementById('ldM').textContent=m};
+setTimeout(()=>{if(!window.__labReady)window.__labFail('استغرق التحميل وقتاً طويلاً أو حدث خطأ. تحقق من الاتصال ثم أعد المحاولة.')},30000);
+</script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+window.addEventListener('error',e=>{if(!window.__labReady)window.__labFail('حدث خطأ أثناء التحميل: '+(e.message||''))});
+(async()=>{
+let THREE,OrbitControls,TransformControls,CSS2DRenderer,CSS2DObject,RoundedBoxGeometry,mergeGeometries,GLTFLoader,RoomEnvironment,SkeletonUtils;
+try{
+  const c=document.createElement('canvas');if(!(c.getContext('webgl2')||c.getContext('webgl')))throw new Error('webgl');
+}catch(e){window.__labFail('متصفحك لا يدعم WebGL اللازم للرسوم ثلاثية الأبعاد.');return}
+try{
+  THREE=await import('three');$('#ldM').textContent='تحميل أدوات التحكم';
+  ({OrbitControls}=await import('three/addons/controls/OrbitControls.js'));
+  ({TransformControls}=await import('three/addons/controls/TransformControls.js'));
+  ({CSS2DRenderer,CSS2DObject}=await import('three/addons/renderers/CSS2DRenderer.js'));
+  ({RoundedBoxGeometry}=await import('three/addons/geometries/RoundedBoxGeometry.js'));
+  ({mergeGeometries}=await import('three/addons/utils/BufferGeometryUtils.js'));
+  ({GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js'));
+  ({RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js'));
+  SkeletonUtils=await import('three/addons/utils/SkeletonUtils.js');
+}catch(e){window.__labFail('تعذّر تحميل مكتبة Three.js. تحقق من اتصال الإنترنت ثم أعد المحاولة.');return}
+try{start()}catch(e){console.error(e);window.__labFail('خطأ أثناء بناء المختبر: '+e.message)}
+
+function start(){
+/* ================= constants ================= */
+const U=0.1;                       // metres per scene unit
+const COL={B:0x34d399,V:0xf472b6,I:0xfbbf24};
+const V3=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z);
+const Yv=V3(0,1,0);
+const AX={'+x':[1,0,0],'-x':[-1,0,0],'+y':[0,1,0],'-y':[0,-1,0],'+z':[0,0,1],'-z':[0,0,-1]};
+const AXN={'+x':'→ +X','-x':'← −X','+y':'↑ +Y أعلى','-y':'↓ −Y أسفل','+z':'⊙ +Z نحوك','-z':'⊗ −Z بعيداً'};
+function dirName(v){if(!v||v.length()<1e-9)return 'لا يوجد';const u=v.clone().normalize();let best=null,bd=-2;
+  for(const k in AX){const d=u.x*AX[k][0]+u.y*AX[k][1]+u.z*AX[k][2];if(d>bd){bd=d;best=k}}
+  return bd>0.96?AXN[best]:`مائل (${u.x.toFixed(2)}, ${u.y.toFixed(2)}, ${u.z.toFixed(2)})`}
+const fmt=(x,d=2)=>Number.isFinite(x)?x.toFixed(d):'—';
+
+/* ================= renderer / scene ================= */
+const view=$('#view'),stageEl=$('#stage');
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+view.appendChild(renderer.domElement);
+const labelR=new CSS2DRenderer();labelR.domElement.className='css2d';view.appendChild(labelR.domElement);
+const scene=new THREE.Scene();
+const pmrem=new THREE.PMREMGenerator(renderer);scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
+const camera=new THREE.PerspectiveCamera(42,1,0.05,300);camera.position.set(11,9,15);
+scene.add(new THREE.HemisphereLight(0xcfe0ff,0x1b1510,0.35));
+const sun=new THREE.DirectionalLight(0xfff4e8,1.8);sun.position.set(8,16,10);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+Object.assign(sun.shadow.camera,{left:-16,right:16,top:16,bottom:-16,near:1,far:50});sun.shadow.bias=-0.0006;scene.add(sun);
+const fill=new THREE.DirectionalLight(0x9db8ff,0.45);fill.position.set(-10,6,-8);scene.add(fill);
+// lab bench
+const bench=new THREE.Mesh(new RoundedBoxGeometry(34,0.6,22,2,0.15),new THREE.MeshStandardMaterial({color:0x1c2538,roughness:.85,metalness:.05}));
+bench.position.y=-0.3;bench.receiveShadow=true;scene.add(bench);
+const grid=new THREE.GridHelper(34,34,0x2b3a5c,0x1f2a44);grid.position.y=0.005;grid.scale.z=22/34;scene.add(grid);
+const axes=new THREE.Group();[[1,0,0,0xef4444,'X'],[0,1,0,0x22c55e,'Y'],[0,0,1,0x3b82f6,'Z']].forEach(([x,y,z,c,n])=>{
+  const a=new THREE.ArrowHelper(V3(x,y,z),V3(-15.5,0.02,9.5),1.6,c,.35,.2);axes.add(a);const l=mkLabel(n,'');l.position.set(-15.5+x*2,y*2+.02,9.5+z*2);axes.add(l)});scene.add(axes);
+const orbit=new OrbitControls(camera,renderer.domElement);orbit.enableDamping=true;orbit.target.set(0,2,0);orbit.maxDistance=80;orbit.minDistance=1.5;orbit.maxPolarAngle=Math.PI;
+const tc=new TransformControls(camera,renderer.domElement);tc.setSize(matchMedia('(pointer:coarse)').matches?1.25:0.95);scene.add(tc);
+tc.addEventListener('dragging-changed',e=>{orbit.enabled=!e.value;if(e.value){History.push();beginGroupXform()}else{endGroupXform();renderPanel()}});
+tc.addEventListener('objectChange',onGroupXform);
+
+function mkLabel(text,cls){const d=document.createElement('div');d.className='lab '+(cls||'');d.textContent=text;const o=new CSS2DObject(d);o.userData.isLabel=true;o.userData.want=true;return o}
+function setEid(obj,id){obj.traverse(o=>{o.userData.eid=id})}
+// CSS2D labels nested inside a removed group stay in the DOM unless taken out explicitly
+function dropLabels(o){o.traverse(c=>{if(c.isCSS2DObject&&c.element&&c.element.parentNode)c.element.parentNode.removeChild(c.element)})}
+function shadows(obj){obj.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}})}
+function disposeTree(o){o.traverse(c=>{if(c.geometry)c.geometry.dispose()})}
+
+/* ================= Arrow3D ================= */
+class Arrow3D{
+  constructor(color,text,cls,r=.05){this.g=new THREE.Group();this.r=r;
+    this.mat=new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:.35,roughness:.35,metalness:.1,transparent:true});
+    this.shaft=new THREE.Mesh(new THREE.CylinderGeometry(1,1,1,14),this.mat);this.head=new THREE.Mesh(new THREE.ConeGeometry(1,1,18),this.mat);
+    this.g.add(this.shaft,this.head);if(text){this.label=mkLabel(text,cls);this.g.add(this.label)}this.set(V3(),Yv,1)}
+  set(o,d,len){const hl=Math.min(len*.35,this.r*6),hr=this.r*2.5,sl=Math.max(len-hl,.001);this.g.position.copy(o);
+    if(d.lengthSq()>1e-12)this.g.quaternion.setFromUnitVectors(Yv,d.clone().normalize());
+    this.shaft.scale.set(this.r,sl,this.r);this.shaft.position.y=sl/2;this.head.scale.set(hr,hl,hr);this.head.position.y=sl+hl/2;
+    if(this.label)this.label.position.set(0,len+this.r*5,0)}
+  op(a){this.mat.opacity=a;if(this.label)this.label.element.classList.toggle('dim',a<.9)}
+  text(t){if(this.label&&this.label.element.textContent!==t)this.label.element.textContent=t}
+}
+
+/* ================= state ================= */
+const S={ents:new Map(),sel:[],mode:'select',multi:false,run:'stopped',t:0,ts:.25,dur:0,snap:null,nextId:1,tab:'p',expId:null,handFinger:'index',appMode:'free',session:null,animSpeed:1,freeSnap:null,analyzed:false,qAns:{}};
+const conductors=()=>[...S.ents.values()].filter(e=>e.type==='coil'||e.type==='rod');
+const magnets=()=>[...S.ents.values()].filter(e=>e.type==='magnet'&&e.visible);
+
+/* ================= hand asset (realistic rigged right hand, CC0) ================= */
+const HAND={ready:false,src:null,info:null};
+const BN=f=>({thumb:['Thumb_Metacarpal_R','Thumb_Proximal_R','Thumb_Distal_R','Thumb_Tip_R'],index:['Index_Metacarpal_R','Index_Proximal_R','Index_Intermediate_R','Index_Distal_R','Index_Tip_R'],
+  middle:['Middle_Metacarpal_R','Middle_Proximal_R','Middle_Intermediate_R','Middle_Distal_R','Middle_Tip_R'],ring:['Ring_Metacarpal_R','Ring_Proximal_R','Ring_Intermediate_R','Ring_Distal_R','Ring_Tip_R'],
+  little:['Little_Metacarpal_R','Little_Proximal_R','Little_Intermediate_R','Little_Distal_R','Little_Tip_R']})[f];
+const FINGERS=['thumb','index','middle','ring','little'];
+const FNAME={thumb:'الإبهام',index:'السبابة',middle:'الوسطى',ring:'البنصر',little:'الخنصر'};
+// joint table: key -> [bone, kind]
+const JOINTS={
+  'thumb.cmcF':['Thumb_Metacarpal_R','tflex'],'thumb.cmcA':['Thumb_Metacarpal_R','tabd'],'thumb.cmcR':['Thumb_Metacarpal_R','twist'],'thumb.mcp':['Thumb_Proximal_R','tflex'],'thumb.ip':['Thumb_Distal_R','tflex'],
+  'wrist.flex':['Wrist_R','wflex'],'wrist.dev':['Wrist_R','wdev'],'wrist.twist':['Wrist_R','wtwist']};
+for(const f of ['index','middle','ring','little']){const b=BN(f);JOINTS[f+'.mcp']=[b[1],'flex'];JOINTS[f+'.spread']=[b[1],'abd'];JOINTS[f+'.pip']=[b[2],'flex'];JOINTS[f+'.dip']=[b[3],'flex']}
+const JLABEL={'thumb.cmcF':'ثني قاعدة الإبهام','thumb.cmcA':'تبعيد الإبهام','thumb.cmcR':'تدوير الإبهام','thumb.mcp':'ثني المفصل الأوسط','thumb.ip':'ثني المفصل الطرفي',
+  mcp:'ثني المفصل السُّلامي',pip:'ثني المفصل الأوسط',dip:'ثني المفصل الطرفي',spread:'تباعد الإصبع','wrist.flex':'ثني المعصم','wrist.dev':'انحراف المعصم','wrist.twist':'تدوير المعصم'};
+const JRANGE={tflex:[-30,90],tabd:[-40,60],twist:[-60,60],flex:[-20,110],abd:[-25,25],wflex:[-70,70],wdev:[-30,30],wtwist:[-90,90]};
+
+function analyzeHand(src){
+  src.updateMatrixWorld(true);const bones={};src.traverse(o=>{if(o.isBone)bones[o.name]=o});
+  const rootInv=src.matrixWorld.clone().invert();const P=n=>bones[n].getWorldPosition(V3()).applyMatrix4(rootInv);
+  const qRoot=src.getWorldQuaternion(new THREE.Quaternion()).invert();
+  const WQ=n=>qRoot.clone().multiply(bones[n].getWorldQuaternion(new THREE.Quaternion()));
+  const W=P('Wrist_R'),F=P('Middle_Proximal_R').sub(W).normalize();
+  let A=P('Index_Proximal_R').sub(P('Little_Proximal_R'));A.sub(F.clone().multiplyScalar(A.dot(F))).normalize();
+  const Nn=V3().crossVectors(A,F).normalize();
+  const info={F,A,N:Nn,bone:{}};
+  for(const n in bones){const b=bones[n];const ch=b.children.find(c=>c.isBone);const wq=WQ(n),iwq=wq.clone().invert();
+    const axisM=ch?P(ch.name).sub(P(n)).normalize():null;     // bone direction in model frame
+    const L=v=>v.clone().applyQuaternion(iwq).normalize();
+    const d={rest:b.quaternion.clone(),axisL:axisM?L(axisM):null,tipL:ch?ch.position.clone():null,axisM};
+    if(axisM){d.flexL=L(V3().crossVectors(axisM,Nn).normalize());d.abdL=L(Nn);d.twistL=L(axisM)}
+    if(n==='Wrist_R'){d.flexL=L(V3().crossVectors(F,Nn).normalize());d.abdL=L(Nn);d.twistL=L(F)}
+    info.bone[n]=d}
+  return info;
+}
+function loadHandModel(onLoad,onErr){const go=()=>{try{const s=window.__HAND_GLB;const bin=atob(s);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+    new GLTFLoader().parse(u.buffer,'',onLoad,onErr)}catch(err){onErr(err)}};
+  if(window.__HAND_GLB){go();return}const sc=document.createElement('script');sc.src='models/right-hand-glb.js';sc.onload=go;sc.onerror=onErr;document.head.appendChild(sc)}
+loadHandModel(g=>{
+  const src=g.scene;src.traverse(o=>{if(o.isMesh){o.frustumCulled=false;o.castShadow=true;o.receiveShadow=true;
+    const m=o.material;if(m){m.normalScale&&m.normalScale.set(.55,.55);m.envMapIntensity=.7;m.needsUpdate=true}}});
+  HAND.src=src;HAND.info=analyzeHand(src);HAND.ready=true;$$('.tool[data-t=hand]').forEach(t=>t.classList.remove('wait'));
+  for(const e of S.ents.values())if(e.type==='hand'&&!e.rig)buildHandRig(e);
+},err=>{console.error(err);toast('تعذّر تحميل نموذج اليد ثلاثي الأبعاد')});
+
+/* ================= entity types ================= */
+const DEF={
+  magnet:{name:'مغناطيس',y:2.6,props:{B:0.4,flip:false,gap:2.4,w:3.2,d:3.2,lines:true}},
+  coil:{name:'ملف نحاسي',y:2.6,props:{N:10,W:1.6,L:1.6,R:2,move:'+x',speed:0.5,travel:8,mode:'loop',motion:false,spin:'none',spinSpeed:90,triad:true}},
+  rod:{name:'موصل مستقيم',y:2.6,props:{len:4,R:1,move:'+x',speed:0.5,travel:8,mode:'loop',motion:false,triad:true}},
+  hand:{name:'كف يمنى',y:3,scale:12,props:{pose:{},locked:false,labels:false,arrows:true,bend:false,target:'auto'}},
+  arrowB:{name:'سهم المجال',y:3,props:{link:'probe',len:1.4}},
+  arrowV:{name:'سهم الحركة',y:3,props:{link:'auto',len:1.4}},
+  arrowI:{name:'سهم التيار',y:3,props:{link:'auto',len:1.4}},
+  field:{name:'خطوط المجال',y:2.6,props:{n:7,box:true}},
+  ammeter:{name:'جهاز قياس التيار',y:.6,props:{target:'auto'}},
+  voltmeter:{name:'جهاز قياس القوة الدافعة',y:.6,props:{target:'auto'}}
+};
+const TOOLS=[['magnet','مغناطيس','<rect x="4" y="3" width="30" height="8" rx="2" fill="#e5484d"/><rect x="4" y="21" width="30" height="8" rx="2" fill="#3b82f6"/><path d="M10 12v8M19 12v8M28 12v8" stroke="#34d399" stroke-width="2"/>'],
+ ['coil','ملف نحاسي','<g fill="none" stroke="#d98a4e" stroke-width="2.5"><rect x="6" y="8" width="26" height="10" rx="3"/><rect x="6" y="12" width="26" height="10" rx="3"/><rect x="6" y="16" width="26" height="10" rx="3"/></g>'],
+ ['rod','موصل مستقيم','<rect x="3" y="13" width="32" height="5" rx="2.5" fill="#d98a4e"/>'],
+ ['hand','كف يمنى ثلاثية الأبعاد','<path d="M12 28c-3-3-5-8-4-11l3 2V6a2 2 0 0 1 4 0v8V4a2 2 0 0 1 4 0v10V5a2 2 0 0 1 4 0v10V8a2 2 0 0 1 4 0v12c0 5-3 8-8 8z" fill="#e3a98a"/>'],
+ ['arrowB','أسهم اتجاه المجال','<path d="M19 3v20" stroke="#34d399" stroke-width="3"/><path d="M12 20l7 9 7-9z" fill="#34d399"/>'],
+ ['arrowV','أسهم اتجاه الحركة','<path d="M4 16h24" stroke="#f472b6" stroke-width="3"/><path d="M26 9l9 7-9 7z" fill="#f472b6"/>'],
+ ['arrowI','أسهم اتجاه التيار المستحث','<circle cx="19" cy="16" r="11" fill="none" stroke="#fbbf24" stroke-width="2.5"/><path d="M13 10l12 12M25 10L13 22" stroke="#fbbf24" stroke-width="2.5"/>'],
+ ['field','خطوط المجال المغناطيسي','<g stroke="#34d399" stroke-width="2" fill="none"><path d="M8 4c-4 8-4 16 0 24M19 4v24M30 4c4 8 4 16 0 24"/></g>'],
+ ['ammeter','جهاز قياس التيار','<rect x="5" y="4" width="28" height="24" rx="4" fill="#26324d" stroke="#94a1bb"/><path d="M10 20a9 9 0 0 1 18 0" stroke="#e8edf7" fill="none"/><path d="M19 20l5-7" stroke="#fbbf24" stroke-width="2"/><text x="19" y="27" fill="#fbbf24" font-size="7" text-anchor="middle">A</text>'],
+ ['voltmeter','جهاز قياس القوة الدافعة','<rect x="5" y="4" width="28" height="24" rx="4" fill="#26324d" stroke="#94a1bb"/><path d="M10 20a9 9 0 0 1 18 0" stroke="#e8edf7" fill="none"/><path d="M19 20l-4-7" stroke="#38bdf8" stroke-width="2"/><text x="19" y="27" fill="#38bdf8" font-size="7" text-anchor="middle">V</text>']];
+$('#toolList').innerHTML=TOOLS.map(([t,n,svg])=>`<button class="tool${t==='hand'?' wait':''}" data-t="${t}" title="اسحب إلى المختبر أو انقر للإضافة"><svg viewBox="0 0 38 32" aria-hidden="true">${svg}</svg>${n}${t==='hand'?'<small style="color:var(--mute);font-weight:500"></small>':''}</button>`).join('');
+
+function addEntity(type,o={}){
+  const d=DEF[type];const id=o.id||('e'+S.nextId++);
+  if(o.id){const n=+String(o.id).slice(1);if(n>=S.nextId)S.nextId=n+1}
+  const count=[...S.ents.values()].filter(x=>x.type===type).length+1;
+  const e={id,type,name:o.name||`${d.name} ${count}`,props:Object.assign(structuredClone(d.props),structuredClone(o.props||{})),visible:o.visible!==false,
+    root:new THREE.Group(),aux:new THREE.Group(),res:null,prevX:null,jump:true,dirSign:o.dirSign||1,trav:0,locked:!!(o.locked||(o.props&&o.props.locked))};
+  e.root.name=id;scene.add(e.root);scene.add(e.aux);
+  if(o.pos)e.root.position.fromArray(o.pos);else e.root.position.set(0,d.y,0);
+  if(o.quat)e.root.quaternion.fromArray(o.quat);
+  if(o.scale)e.root.scale.fromArray(o.scale);else if(d.scale)e.root.scale.setScalar(d.scale);
+  e.home=o.home?structuredClone(o.home):{pos:e.root.position.toArray(),quat:e.root.quaternion.toArray(),scale:e.root.scale.toArray()};
+  S.ents.set(id,e);build(e);e.root.visible=e.aux.visible=e.visible;
+  $('#hint').style.display='none';refreshTargets();return e;
+}
+function build(e){
+  const keep=e.type==='hand'&&e.rig;
+  if(!keep){for(const c of [...e.root.children]){dropLabels(c);e.root.remove(c);disposeTree(c)}}
+  for(const c of [...e.aux.children]){dropLabels(c);e.aux.remove(c);disposeTree(c)}
+  BUILD[e.type](e);setEid(e.root,e.id);
+}
+function removeEntity(id){const e=S.ents.get(id);if(!e)return;dropLabels(e.root);dropLabels(e.aux);scene.remove(e.root);scene.remove(e.aux);disposeTree(e.root);disposeTree(e.aux);
+  S.ents.delete(id);S.sel=S.sel.filter(x=>x!==id);attachGizmo();refreshTargets();renderPanel();if(!S.ents.size)$('#hint').style.display=''}
+
+/* ---------- builders ---------- */
+const poleTex={};
+function poleMats(L){if(poleTex[L])return poleTex[L];const col=L==='N'?['#f05a5f','#b91c1c',0xdc2626]:['#5b9bff','#1d4ed8',0x2563eb];
+  const c=document.createElement('canvas');c.width=512;c.height=144;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,0,144);g.addColorStop(0,col[0]);g.addColorStop(1,col[1]);
+  x.fillStyle=g;x.fillRect(0,0,512,144);x.fillStyle='#fff';x.font='bold 104px Arial';x.textAlign='center';x.textBaseline='middle';x.fillText(L,256,78);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;
+  const s=new THREE.MeshStandardMaterial({map:t,roughness:.38,metalness:.25}),p=new THREE.MeshStandardMaterial({color:col[2],roughness:.38,metalness:.25});
+  return poleTex[L]=[s,s,p,p,s,s]}
+const copper=new THREE.MeshStandardMaterial({color:0xc8743a,metalness:.9,roughness:.28});
+const BUILD={
+magnet(e){const p=e.props,W=p.w,D=p.d,G=p.gap,T=.9;
+  const geo=new RoundedBoxGeometry(W,T,D,3,.08);
+  const top=new THREE.Mesh(geo,poleMats(p.flip?'S':'N')),bot=new THREE.Mesh(geo,poleMats(p.flip?'N':'S'));top.position.y=G/2+T/2;bot.position.y=-G/2-T/2;
+  const yoke=new THREE.Mesh(new RoundedBoxGeometry(W*.55,G+2*T,.7,2,.08),new THREE.MeshStandardMaterial({color:0x5b6475,metalness:.7,roughness:.35}));yoke.position.z=-D/2-.35;
+  e.root.add(top,bot,yoke);shadows(e.root);
+  // field lines N -> S (local -y when not flipped)
+  const fg=new THREE.Group();fg.name='lines';const mat=new THREE.MeshStandardMaterial({color:COL.B,emissive:COL.B,emissiveIntensity:.5,transparent:true,opacity:.55});
+  const geos=[],curves=[];const cone=(pt,t)=>{const g=new THREE.ConeGeometry(.07,.2,10);g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(Yv,t));g.translate(pt.x,pt.y,pt.z);geos.push(g)};
+  const A=W/2,C=D/2;
+  const trace=p0=>{const pts=[p0.clone()];let p=p0.clone();const f=q=>{const b=shape(q.x,q.y,q.z,A,C,G);const l=Math.hypot(...b)||1;return V3(b[0]/l,b[1]/l,b[2]/l)};
+    for(let k=0;k<500;k++){const k1=f(p),mid=p.clone().addScaledVector(k1,.025),k2=f(mid);p=p.clone().addScaledVector(k2,.05);
+      if(Math.abs(p.x)<A&&Math.abs(p.z)<C&&p.y<=-G/2){p.y=-G/2;pts.push(p);break}
+      if(p.length()>Math.max(A,C,G)*4)break;if(k%3===0)pts.push(p.clone())}
+    return pts.length>3&&pts[pts.length-1].y<=-G/2+.01?pts:null};
+  const nx=Math.max(2,Math.round(W/1)),nz=Math.max(2,Math.round(D/1)),starts=[];
+  for(let i=0;i<nx;i++)for(let k=0;k<nz;k++)starts.push(V3((-A+W*(i+.5)/nx)*.92,G/2-.01,(-C+D*(k+.5)/nz)*.92));
+  for(const z of [-.45,0,.45])for(const sx of [-1,1])starts.push(V3(sx*A*.99,G/2-.01,z*C),V3(sx*(A+.12),G/2-.02,z*C));
+  for(const x of [-.45,.45])starts.push(V3(x*A,G/2-.01,C*.99),V3(x*A,G/2-.02,C+.12));
+  for(const st of starts){const pts=trace(st);if(!pts)continue;const c=new THREE.CatmullRomCurve3(pts);curves.push(c);
+    geos.push(new THREE.TubeGeometry(c,Math.max(8,pts.length),.013,5,false));cone(c.getPointAt(.5),c.getTangentAt(.5))}
+  fg.add(new THREE.Mesh(mergeGeometries(geos),mat));
+  const dots=new THREE.InstancedMesh(new THREE.SphereGeometry(.05,8,6),new THREE.MeshBasicMaterial({color:0xb6ffe0}),curves.length*2);fg.add(dots);
+  fg.rotation.z=p.flip?Math.PI:0;fg.visible=p.lines;e.root.add(fg);e.lines={fg,dots,curves,t:0};
+},
+coil(e){const p=e.props,a=p.W/2,b=p.L/2,r=Math.min(.16,a*.4,b*.4);
+  // loop in local XZ plane, order c0(-a,+b) c1(+a,+b) c2(+a,-b) c3(-a,-b): right-handed about +Y (the coil normal)
+  const curve=new THREE.CatmullRomCurve3(roundRect(a,b,r),true,'centripetal');
+  const N=Math.min(p.N,24),gap=Math.min(.05,.6/N);const geos=[];
+  for(let i=0;i<N;i++){const g=new THREE.TubeGeometry(curve,96,.032,7,true);g.translate(0,(i-(N-1)/2)*gap,0);geos.push(g)}
+  const turns=new THREE.Mesh(mergeGeometries(geos),copper);e.root.add(turns);
+  const top=(N-1)/2*gap+.06;
+  // leads to a small terminal block
+  const lead=new THREE.Mesh(new THREE.BoxGeometry(.36,.22,.5),new THREE.MeshStandardMaterial({color:0x2a2f3a,roughness:.6}));lead.position.set(-a-.2,0,b-.25);e.root.add(lead);
+  const area=new THREE.Mesh(new THREE.PlaneGeometry(2*a-.06,2*b-.06),new THREE.MeshBasicMaterial({color:COL.B,transparent:true,opacity:.08,side:THREE.DoubleSide,depthWrite:false}));
+  area.rotation.x=-Math.PI/2;area.name='area';e.root.add(area);
+  const beads=new THREE.InstancedMesh(new THREE.SphereGeometry(.055,8,6),new THREE.MeshStandardMaterial({color:COL.I,emissive:COL.I,emissiveIntensity:1}),18);beads.visible=false;e.root.add(beads);
+  const cones=[0,1,2,3].map(()=>{const m=new THREE.Mesh(new THREE.ConeGeometry(.1,.28,14),beads.material);m.visible=false;e.root.add(m);return m});
+  shadows(e.root);area.castShadow=false;
+  e.loop={curve:new THREE.CatmullRomCurve3(roundRect(a,b,r),true,'centripetal'),beads,cones,top,area,u:0,a,b};
+  e.samples=sampleLoop(a,b,20);triad(e);
+},
+rod(e){const p=e.props,L=p.len;
+  const m=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,L,20),copper);m.rotation.z=Math.PI/2;e.root.add(m);
+  for(const s of [-1,1]){const c=new THREE.Mesh(new THREE.SphereGeometry(.11,14,10),new THREE.MeshStandardMaterial({color:0x2a2f3a,roughness:.5}));c.position.x=s*L/2;e.root.add(c)}
+  const beads=new THREE.InstancedMesh(new THREE.SphereGeometry(.05,8,6),new THREE.MeshStandardMaterial({color:COL.I,emissive:COL.I,emissiveIntensity:1}),10);beads.visible=false;e.root.add(beads);
+  shadows(e.root);e.loop={beads,u:0};
+  const K=40,smp=[];for(let k=0;k<K;k++){smp.push({p:V3(-L/2+(k+.5)*L/K,0,0),dl:V3(L/K,0,0),side:0})}e.samples=smp;triad(e);
+},
+hand(e){if(HAND.ready&&!e.rig)buildHandRig(e)},
+arrowB(e){e.arrow=new Arrow3D(COL.B,'B','B',.06);e.root.add(e.arrow.g);const s=new THREE.Mesh(new THREE.SphereGeometry(.12,12,8),new THREE.MeshStandardMaterial({color:0x9aa6bf}));e.root.add(s)},
+arrowV(e){e.arrow=new Arrow3D(COL.V,'v','V',.06);e.root.add(e.arrow.g);const s=new THREE.Mesh(new THREE.SphereGeometry(.12,12,8),new THREE.MeshStandardMaterial({color:0x9aa6bf}));e.root.add(s)},
+arrowI(e){e.arrow=new Arrow3D(COL.I,'I','I',.06);e.root.add(e.arrow.g);const s=new THREE.Mesh(new THREE.SphereGeometry(.12,12,8),new THREE.MeshStandardMaterial({color:0x9aa6bf}));e.root.add(s)},
+field(e){const n=e.props.n,ny=Math.max(3,n-2),cnt=n*ny*n;
+  const im=new THREE.InstancedMesh(new THREE.ConeGeometry(.07,.32,8),new THREE.MeshStandardMaterial({color:COL.B,emissive:COL.B,emissiveIntensity:.4}),cnt);im.frustumCulled=false;e.root.add(im);
+  const pick=new THREE.Mesh(new THREE.BoxGeometry(6,4,6),new THREE.MeshBasicMaterial({visible:false}));e.root.add(pick);
+  const box=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(6,4,6)),new THREE.LineBasicMaterial({color:0x34d399,transparent:true,opacity:.35}));box.visible=e.props.box;e.root.add(box);
+  const pts=[];for(let i=0;i<n;i++)for(let j=0;j<ny;j++)for(let k=0;k<n;k++)pts.push(V3(-3+6*(i+.5)/n,-2+4*(j+.5)/ny,-3+6*(k+.5)/n));e.viz={im,pts,t:0};
+},
+ammeter(e){meter(e,'A')},voltmeter(e){meter(e,'V')}
+};
+function roundRect(a,b,r){const pts=[];const arc=(cx,cz,a0)=>{for(let i=0;i<=8;i++){const t=a0-i/8*Math.PI/2;pts.push(V3(cx+r*Math.cos(t),0,cz+r*Math.sin(t)))}};
+  // traverse c0(-a,+b) -> c1(+a,+b) -> c2(+a,-b) -> c3(-a,-b): along +x at z=+b, then -z at x=+a, ...
+  arc(a-r,b-r,Math.PI/2);arc(a-r,-b+r,0);arc(-a+r,-b+r,-Math.PI/2);arc(-a+r,b-r,Math.PI);
+  return pts}
+function sampleLoop(a,b,K){const c=[V3(-a,0,b),V3(a,0,b),V3(a,0,-b),V3(-a,0,-b)],s=[];
+  for(let i=0;i<4;i++){const p0=c[i],p1=c[(i+1)%4],d=p1.clone().sub(p0);for(let k=0;k<K;k++)s.push({p:p0.clone().addScaledVector(d,(k+.5)/K),dl:d.clone().divideScalar(K),side:i})}
+  s.corners=c;return s}
+function triad(e){e.tri={B:new Arrow3D(COL.B,'B (السبابة)','B',.05),V:new Arrow3D(COL.V,'v (الإبهام)','V',.05),I:new Arrow3D(COL.I,'I (الوسطى)','I',.05)};
+  e.aux.add(e.tri.B.g,e.tri.V.g,e.tri.I.g)}
+function meter(e,kind){
+  const body=new THREE.Mesh(new RoundedBoxGeometry(1.8,1.3,.6,3,.1),new THREE.MeshStandardMaterial({color:0x26324d,roughness:.5,metalness:.2}));e.root.add(body);
+  const c=document.createElement('canvas');c.width=360;c.height=260;const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;
+  const face=new THREE.Mesh(new THREE.PlaneGeometry(1.6,1.1),new THREE.MeshBasicMaterial({map:tex,toneMapped:false}));face.position.z=.31;e.root.add(face);
+  for(const s of [-1,1]){const t=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,.2,12),new THREE.MeshStandardMaterial({color:s<0?0xdc2626:0x111827}));t.position.set(s*.55,.75,0);e.root.add(t)}
+  shadows(e.root);const wire=new THREE.Line(new THREE.BufferGeometry().setFromPoints(new Array(26).fill(0).map(()=>V3())),new THREE.LineBasicMaterial({color:kind==='A'?0xfbbf24:0x38bdf8,transparent:true,opacity:.7}));
+  wire.frustumCulled=false;e.aux.add(wire);e.meter={kind,c,ctx:c.getContext('2d'),tex,wire,val:0,shown:null};drawMeter(e,0,'—');
+}
+function drawMeter(e,frac,txt){const {ctx,c,kind}=e.meter;ctx.fillStyle='#eef2f8';ctx.fillRect(0,0,c.width,c.height);
+  ctx.strokeStyle='#1f2937';ctx.lineWidth=3;ctx.beginPath();ctx.arc(180,200,130,Math.PI*1.15,Math.PI*1.85);ctx.stroke();
+  for(let i=-5;i<=5;i++){const a=-Math.PI/2+i*.11;ctx.beginPath();ctx.moveTo(180+Math.cos(a)*120,200+Math.sin(a)*120);ctx.lineTo(180+Math.cos(a)*(i%5?110:100),200+Math.sin(a)*(i%5?110:100));ctx.stroke()}
+  ctx.fillStyle='#111827';ctx.font='bold 30px Arial';ctx.textAlign='center';ctx.fillText(kind,180,150);ctx.font='bold 22px Arial';ctx.fillText('0',180,58);ctx.fillText('−',42,120);ctx.fillText('+',318,120);
+  const a=-Math.PI/2+Math.max(-1,Math.min(1,frac))*.55;ctx.strokeStyle=kind==='A'?'#d97706':'#0284c7';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(180,200);ctx.lineTo(180+Math.cos(a)*125,200+Math.sin(a)*125);ctx.stroke();
+  ctx.fillStyle='#111827';ctx.beginPath();ctx.arc(180,200,10,0,7);ctx.fill();ctx.fillStyle='#0f172a';ctx.fillRect(70,218,220,38);ctx.fillStyle='#a7f3d0';ctx.font='bold 26px monospace';ctx.fillText(txt,180,246);e.meter.tex.needsUpdate=true}
+
+/* ---------- realistic hand rig ---------- */
+function buildHandRig(e){
+  const model=SkeletonUtils.clone(HAND.src);e.root.add(model);const bones={};let mesh=null;
+  model.traverse(o=>{if(o.isBone)bones[o.name]=o;if(o.isSkinnedMesh){mesh=o;o.material=o.material.clone()}});
+  e.rig={model,bones,mesh};
+  // lab-coat cuff over the cut end of the wrist (stays with the forearm when the wrist bends)
+  {const i=HAND.info,w=bones['Wrist_R'].getWorldPosition(V3());model.updateMatrixWorld(true);const wl=model.worldToLocal(w.clone());
+   const cuff=new THREE.Mesh(new THREE.CylinderGeometry(.037,.04,.09,32,1,false),new THREE.MeshStandardMaterial({color:0xe9edf3,roughness:.85,side:THREE.DoubleSide}));
+   cuff.quaternion.setFromUnitVectors(Yv,i.F.clone().negate());cuff.scale.set(1,1,.82);cuff.position.copy(wl).addScaledVector(i.F,-.037);
+   const rim=new THREE.Mesh(new THREE.TorusGeometry(.038,.004,10,40),cuff.material);rim.quaternion.setFromUnitVectors(V3(0,0,1),i.F);rim.scale.set(1,.82,1);rim.position.copy(wl).addScaledVector(i.F,.006);
+   cuff.castShadow=rim.castShadow=true;model.add(cuff,rim)}
+  const mk=(bn,col,txt,cls)=>{const a=new Arrow3D(col,txt,cls,.0035);const d=HAND.info.bone[bn];
+    const L=d.tipL?d.tipL.length():.02;a.set(d.tipL?d.tipL.clone().add(d.axisL.clone().multiplyScalar(.004)):V3(),d.axisL||Yv,.085);bones[bn].add(a.g);return a};
+  e.rig.aI=mk('Index_Distal_R',COL.B,'السبابة ← المجال B','B');e.rig.aT=mk('Thumb_Distal_R',COL.V,'الإبهام ← الحركة v','V');e.rig.aM=mk('Middle_Distal_R',COL.I,'الوسطى ← التيار I','I');
+  e.rig.labels=[];const lab=(bn,t)=>{const l=mkLabel(t,'f');l.userData.part=true;const d=HAND.info.bone[bn];l.position.copy(d.tipL?d.tipL.clone().multiplyScalar(.5):V3());bones[bn].add(l);e.rig.labels.push(l)};
+  lab('Ring_Intermediate_R','البنصر');lab('Little_Intermediate_R','الخنصر');lab('Index_Intermediate_R','السبابة');lab('Middle_Intermediate_R','الوسطى');lab('Thumb_Proximal_R','الإبهام');
+  const wl=mkLabel('المعصم','f');wl.userData.part=true;bones['Wrist_R'].add(wl);e.rig.labels.push(wl);
+  setEid(e.root,e.id);installHighlight(e);applyPose(e);
+}
+function applyPose(e){if(!e.rig)return;const P=e.props.pose,info=HAND.info.bone,b=e.rig.bones,q=new THREE.Quaternion(),D=Math.PI/180;
+  const acc={};for(const k in JOINTS){const [bn,kind]=JOINTS[k];(acc[bn]=acc[bn]||[]).push([kind,(P[k]||0)*D])}
+  for(const bn in info){if(!b[bn])continue;b[bn].quaternion.copy(info[bn].rest)}
+  for(const bn in acc){const d=info[bn],bo=b[bn];for(const [kind,ang] of acc[bn]){if(!ang)continue;
+    const ax=kind==='flex'||kind==='tflex'||kind==='wflex'?d.flexL:kind==='abd'||kind==='tabd'||kind==='wdev'?d.abdL:d.twistL;
+    if(ax)bo.quaternion.multiply(q.setFromAxisAngle(ax,ang))}}
+  // aimed overrides from presets (exact directions for the rule pose)
+  if(P._aim)for(const bn in P._aim){const qa=P._aim[bn];b[bn].quaternion.fromArray(qa)}
+}
+// exact palm-rule pose: index along F (B), thumb along A (v), middle along palm normal N (I). thumb x index = middle (right hand).
+function rulePose(e){
+  const P={};for(const f of ['ring','little']){P[f+'.mcp']=88;P[f+'.pip']=95;P[f+'.dip']=60}
+  e.props.pose=P;applyPose(e);e.rig.model.updateMatrixWorld(true);
+  const info=HAND.info,b=e.rig.bones,mq=e.rig.model.getWorldQuaternion(new THREE.Quaternion());
+  const W=v=>v.clone().applyQuaternion(mq);const aim={};
+  const aimBone=(bn,dirM)=>{const bo=b[bn],d=info.bone[bn];bo.parent.updateMatrixWorld(true);
+    const pq=bo.parent.getWorldQuaternion(new THREE.Quaternion());const want=W(dirM).normalize();
+    // local quaternion so that bone axis points along want: newWorld = delta * restWorld
+    bo.quaternion.copy(d.rest);bo.updateMatrixWorld(true);const cur=d.axisL.clone().applyQuaternion(bo.getWorldQuaternion(new THREE.Quaternion())).normalize();
+    const delta=new THREE.Quaternion().setFromUnitVectors(cur,want);const nw=delta.multiply(bo.getWorldQuaternion(new THREE.Quaternion()));
+    bo.quaternion.copy(pq.invert().multiply(nw));bo.updateMatrixWorld(true);aim[bn]=bo.quaternion.toArray()};
+  for(const bn of ['Index_Proximal_R','Index_Intermediate_R','Index_Distal_R'])aimBone(bn,info.F);
+  for(const bn of ['Middle_Proximal_R','Middle_Intermediate_R','Middle_Distal_R'])aimBone(bn,info.N);
+  const tm=info.bone['Thumb_Metacarpal_R'].axisM.clone().lerp(info.A,.45).normalize();
+  aimBone('Thumb_Metacarpal_R',tm);aimBone('Thumb_Proximal_R',info.A);aimBone('Thumb_Distal_R',info.A);
+  P._aim=aim;e.props.pose=P;
+}
+function presetPose(e,name){if(!e.rig)return;if(name==='rule'){rulePose(e);return}e.props.pose=presetProps(name);applyPose(e)}
+function handAxesWorld(e){const b=e.rig.bones,info=HAND.info.bone;const g=bn=>info[bn].axisL.clone().applyQuaternion(b[bn].getWorldQuaternion(new THREE.Quaternion())).normalize();
+  return {index:g('Index_Distal_R'),thumb:g('Thumb_Distal_R'),middle:g('Middle_Distal_R')}}
+function alignHand(e,target){if(!e.rig||!target)return false;const a=computeAlign(e,target);if(a.err){toast(a.err);return false}rulePose(e);e.root.quaternion.copy(a.q);e.root.position.copy(a.pos);e.props.target=target.id;e.props.guides=true;e.jump=true;return true}
+
+/* ================= physics ================= */
+function magnetB(m){const p=m.props;const q=m.root.getWorldQuaternion(new THREE.Quaternion());
+  return {dir:V3(0,p.flip?1:-1,0).applyQuaternion(q),B:p.B,q}}
+function nearestMagnet(pt){let best=null,bd=1e9;for(const m of magnets()){const d=m.root.position.distanceTo(pt);if(d<bd){bd=d;best=m}}return best}
+function moveVec(e){return V3(...AX[e.props.move]).multiplyScalar(e.dirSign)}
+const _m=new THREE.Matrix4(),_v=V3(),_w=V3();
+// Pole-face model: N face (+sigma) and S face (-sigma). Outside the faces the field is curl- and divergence-free:
+// uniform between the poles, fringing and fading outside them. Scaled so that the field at the gap centre equals B.
+function plate(px,py,pz,y0,a,c,o){let Y=py-y0;if(Math.abs(Y)<1e-9)Y=1e-9;let ex=0,ey=0,ez=0;
+  for(let i=0;i<2;i++){const X=px-(i?a:-a);for(let j=0;j<2;j++){const Z=pz-(j?c:-c);const s=(i?1:-1)*(j?1:-1);
+    const R=Math.sqrt(X*X+Y*Y+Z*Z);ex-=s*Math.log(Math.max(Z+R,1e-12));ez-=s*Math.log(Math.max(X+R,1e-12));ey+=s*Math.atan(X*Z/(Y*R))}}
+  o[0]+=ex;o[1]+=ey;o[2]+=ez;return o}
+function shape(px,py,pz,a,c,g){const o=plate(px,py,pz,g/2,a,c,[0,0,0]),t=plate(px,py,pz,-g/2,a,c,[0,0,0]);return [o[0]-t[0],o[1]-t[1],o[2]-t[2]]}
+const normCache=new Map();function shapeNorm(a,c,g){const k=a.toFixed(3)+'|'+c.toFixed(3)+'|'+g.toFixed(3);let v=normCache.get(k);if(!v){v=Math.abs(shape(0,0,0,a,c,g)[1]);normCache.set(k,v)}return v}
+function Bloc(ph,l){const r2=l.x*l.x+l.y*l.y+l.z*l.z;if(r2>ph.far2)return V3();const f=shape(l.x,l.y,l.z,ph.a,ph.c,ph.g);return V3(f[0]*ph.k,f[1]*ph.k,f[2]*ph.k)}
+function updateMagnetRigs(){for(const m of magnets()){const sc=m.root.getWorldScale(V3());const pos=m.root.getWorldPosition(V3()),q=m.root.getWorldQuaternion(new THREE.Quaternion());
+  const rig=new THREE.Matrix4().compose(pos,q,V3(1,1,1));const inv=rig.clone().invert();
+  const a=m.props.w/2*sc.x,c=m.props.d/2*sc.z,g=m.props.gap*sc.y;const k=(m.props.flip?-1:1)*m.props.B/shapeNorm(a,c,g);
+  const keep=m.phys&&!m.jump;
+  m.phys={inv,prevInv:keep?m.phys.inv:inv,q,iq:q.clone().invert(),a,c,g,k,prevK:keep?m.phys.k:k,far2:Math.pow(14*Math.max(a,c,g),2),Bref:m.props.B,
+    half:V3(a,g/2,c)};m.jump=false}}
+function Bat(pt){const B=V3();for(const m of magnets()){const ph=m.phys;if(!ph)continue;B.add(Bloc(ph,pt.clone().applyMatrix4(ph.inv)).applyQuaternion(ph.q))}return B}
+function computeConductor(e,dtp){
+  const M=e.root.matrixWorld,lin=new THREE.Matrix3().setFromMatrix4(M),smp=e.samples,n=smp.length;
+  const X=smp.map(s=>s.p.clone().applyMatrix4(M)),DL=smp.map(s=>s.dl.clone().applyMatrix3(lin));
+  const N=e.type==='coil'?e.props.N:1;const mags=magnets();
+  const valid=e.prevX&&!e.jump&&dtp>1e-5&&e.prevX.length===n;
+  const sides=[0,0,0,0],Bs=X.map(()=>V3()),vW=X.map(()=>V3()),wS=new Array(n).fill(0);let emf=0,Bref=0;
+  for(const m of mags){const ph=m.phys;Bref=Math.max(Bref,ph.Bref);
+    for(let i=0;i<n;i++){const ln=X[i].clone().applyMatrix4(ph.inv);const Bl=Bloc(ph,ln);const bm=Bl.length();if(bm===0)continue;
+      Bs[i].add(Bl.clone().applyQuaternion(ph.q));
+      if(!valid)continue;
+      const lp=e.prevX[i].clone().applyMatrix4(ph.prevInv);const v=ln.clone().sub(lp).multiplyScalar(U/dtp);  // m/s, relative to this magnet
+      const dl=DL[i].clone().applyQuaternion(ph.iq).multiplyScalar(U);                                         // m, in the magnet frame
+      const c=_v.crossVectors(v,Bl).dot(dl);sides[smp[i].side]+=c;emf+=c;vW[i].addScaledVector(v.applyQuaternion(ph.q),bm);wS[i]+=bm}}
+  let maxB=0;for(const b of Bs)maxB=Math.max(maxB,b.length());
+  // flux through one turn (coils): sum of B . n dA over the coil area; transformer term when a magnet's strength changes
+  let phi=0,cover=0,trans=0,angle=null;
+  if(e.type==='coil'){const G=28,a=e.loop.a,b=e.loop.b;const ex=V3(1,0,0).applyMatrix3(lin),ez=V3(0,0,1).applyMatrix3(lin);
+    const nrm=V3().crossVectors(ez,ex);const dA=nrm.length()*(2*a/G)*(2*b/G)*U*U;nrm.normalize();let strong=0;
+    const P=[];for(let i=0;i<G;i++)for(let k=0;k<G;k++)P.push(V3(-a+(i+.5)*2*a/G,0,-b+(k+.5)*2*b/G).applyMatrix4(M));
+    for(const m of mags){const ph=m.phys;const nl=nrm.clone().applyQuaternion(ph.iq);let pm=0;
+      for(const p of P){const Bl=Bloc(ph,p.clone().applyMatrix4(ph.inv));pm+=Bl.dot(nl)*dA;if(Bl.length()>.5*ph.Bref)strong++}
+      phi+=pm;if(valid&&ph.k!==ph.prevK&&ph.k!==0)trans+=-N*pm*(1-ph.prevK/ph.k)/dtp}
+    cover=strong/(G*G);const Bc=Bat(e.root.getWorldPosition(V3()));
+    if(Bc.length()>1e-6)angle=Math.acos(Math.min(1,Math.abs(nrm.dot(Bc.clone().normalize()))))*180/Math.PI;e.normalW=nrm}
+  emf=N*emf+trans;
+  let ds=0;for(let i=1;i<4;i++)if(Math.abs(sides[i])>Math.abs(sides[ds]))ds=i;
+  let mid=V3(),wsum=0,vrel=V3(),vw=0;for(let i=0;i<n;i++){if(smp[i].side!==ds)continue;const w=Bs[i].length();mid.addScaledVector(X[i],w);wsum+=w;vrel.add(vW[i]);vw+=wS[i]}
+  if(wsum>1e-9)mid.divideScalar(wsum);else{mid=V3();let c=0;for(let i=0;i<n;i++)if(smp[i].side===ds){mid.add(X[i]);c++}mid.divideScalar(Math.max(1,c))}
+  const vAbs=valid?X[0].clone().sub(e.prevX[0]).multiplyScalar(U/dtp):V3();
+  vrel=valid&&vw>1e-12?vrel.divideScalar(vw):vAbs.clone();
+  const Bw=Bat(mid);
+  const sideDir=DL[e.type==='coil'?ds*(n/4):0].clone().normalize();
+  const I=emf/e.props.R;const vxB=V3().crossVectors(vrel,Bw);
+  const Idir=Math.abs(emf)>1e-6?sideDir.clone().multiplyScalar(Math.sign(emf)):null;
+  let inC=0,bS=0;for(let i=0;i<n;i++){if(e.type==='coil'&&smp[i].side!==ds)continue;const b=Bs[i].length();if(b>.5*Math.max(Bref,.01)){inC++;bS+=b}}
+  const Lin=inC*DL[0].length()*U,Bavg=inC?bS/inC:0;
+  const prev=e.res;let far=prev?prev.far:0;
+  if(valid&&e.type==='coil'&&prev){const f=-N*(phi-prev.phi)/dtp;far+=(f-far)*.15}
+  e.res={emf,I,phi,cover,maxB,Bref,Lin,Bavg,inAny:maxB>.02*Math.max(Bref,.01),mid,Bw,vrel,vAbs,Idir,vxB,sideDir,N,angle,far,dAbsPhi:Math.abs(phi)-(prev?Math.abs(prev.phi):Math.abs(phi)),side:ds,sides};
+  e.prevX=X;e.jump=false;
+}
+function statusOf(e){const r=e.res;if(!r)return '—';
+  if(!magnets().length)return 'أضف مغناطيساً إلى المختبر لتوليد مجال.';
+  if(!r.inAny)return 'الموصل بعيد عن المغناطيس ⇒ المجال عنده ضعيف جداً ⇒ لا تيار يُذكر.';
+  const v=r.vrel.length();if(v<1e-4)return 'لا حركة نسبية بين الموصل والمغناطيس ⇒ الفيض ثابت ⇒ لا تيار.';
+  if(r.Bw.length()>1e-6&&r.vxB.length()<.02*v*r.Bw.length())return 'الحركة موازية للمجال ⇒ v × B ≈ 0 ⇒ لا تيار يُذكر.';
+  if(e.type==='coil'){if(r.angle!==null&&r.angle>89.5)return 'مستوى الملف موازٍ للمجال ⇒ الفيض عبره صفر ⇒ لا تيار.';
+    if(Math.abs(r.emf)<1e-3)return r.cover>.9?'الملف داخل المجال المنتظم بين القطبين ⇒ الفيض شبه ثابت ⇒ تيار ضئيل جداً.':'الفيض لا يتغير تقريباً ⇒ تيار ضئيل جداً.';
+    return r.dAbsPhi>0?'الفيض عبر الملف يزداد (يقترب من المجال) ⇒ تيار مستحث يعاكس الزيادة.':'الفيض عبر الملف يتناقص (يبتعد عن المجال) ⇒ ينعكس التيار حول الملف.'}
+  return Math.abs(r.emf)>1e-4?'الموصل يقطع خطوط المجال ⇒ قوة دافعة مستحثة على طرفيه.':'القوة الدافعة ضئيلة جداً.'}
+
+/* ================= simulation (user-controlled) ================= */
+function snapshot(){return serialize()}
+function simPlay(){S.snap=snapshot();S.t=0;S.run='running';for(const e of conductors()){e.trav=0;e.leg=e.root.position.clone();e.legQ=e.root.quaternion.clone()}graph.length=0;updSim()}
+function simPause(){if(S.run==='running'){S.run='paused';updSim()}}
+function simResume(){if(S.run==='paused'){S.run='running';for(const e of conductors()){e.trav=0;e.leg=e.root.position.clone()}updSim()}else if(S.run==='stopped')simPlay()}
+function simReset(){if(S.snap){load(S.snap,true)}S.run='stopped';S.t=0;graph.length=0;updSim()}
+function simRestart(){if(S.snap){const s=S.snap;load(s,true);S.snap=s}S.run='stopped';simPlay()}
+function updSim(){const st=$('#simState');st.textContent=S.run==='running'?'تعمل':S.run==='paused'?'متوقفة مؤقتاً':'متوقفة';st.className='state '+(S.run==='running'?'run':S.run==='paused'?'pause':'')}
+function stepMotion(dtp){for(const e of conductors()){const p=e.props;if(!p.motion||!e.visible)continue;
+  if(p.speed>0){const d=moveVec(e).multiplyScalar(p.speed/U*dtp);e.root.position.add(d);e.trav+=d.length();
+    if(e.trav>=p.travel){if(p.mode==='loop'){e.root.position.copy(e.leg||e.root.position);e.trav=0;e.jump=true}
+      else if(p.mode==='pingpong'){e.dirSign*=-1;e.trav=0;e.leg=e.root.position.clone()}else{p.motion=false;renderPanel()}}}
+  if(e.type==='coil'&&p.spin!=='none'&&p.spinSpeed){const ax=V3(...AX['+'+p.spin]);e.root.rotateOnAxis(ax,p.spinSpeed*Math.PI/180*dtp)}}}
+
+/* ================= serialization ================= */
+function serialize(){return {v:1,ents:[...S.ents.values()].map(e=>({id:e.id,type:e.type,name:e.name,pos:e.root.position.toArray(),quat:e.root.quaternion.toArray(),scale:e.root.scale.toArray(),props:structuredClone(e.props),visible:e.visible,dirSign:e.dirSign,locked:e.locked,home:e.home})),
+  cam:{p:camera.position.toArray(),t:orbit.target.toArray()},ts:S.ts,dur:S.dur}}
+function load(data,keepCam){for(const id of [...S.ents.keys()])removeEntity(id);S.sel=[];
+  for(const o of data.ents||[])if(DEF[o.type])addEntity(o.type,o);
+  if(!keepCam&&data.cam){camera.position.fromArray(data.cam.p);orbit.target.fromArray(data.cam.t)}
+  if(data.ts){S.ts=data.ts;$('#tscale').value=S.ts;$('#tsOut').textContent='×'+S.ts}if(data.dur!==undefined){S.dur=data.dur;$('#dur').value=S.dur}
+  for(const e of S.ents.values())e.jump=true;attachGizmo();renderPanel();if(!S.ents.size)$('#hint').style.display=''}
+
+/* ================= selection & gizmo ================= */
+const pivot=new THREE.Object3D();scene.add(pivot);
+let groupStart=null;
+function selected(){return S.sel.map(id=>S.ents.get(id)).filter(Boolean)}
+function isLocked(e){return !!e.locked||((e.type==='arrowV'||e.type==='arrowI')&&e.props.link!=='free')}
+function attachGizmo(){const s=selected().filter(e=>e.visible&&!isLocked(e));tc.detach();if(S.mode==='select'||!s.length)return;tc.setMode(S.mode);
+  if(s.length===1){tc.attach(s[0].root);return}
+  const c=V3();s.forEach(e=>c.add(e.root.position));pivot.position.copy(c.divideScalar(s.length));pivot.quaternion.identity();pivot.scale.set(1,1,1);pivot.updateMatrixWorld();tc.attach(pivot)}
+function beginGroupXform(){if(tc.object!==pivot)return;pivot.updateMatrixWorld();groupStart={inv:pivot.matrixWorld.clone().invert(),m:selected().map(e=>[e,e.root.matrixWorld.clone()])}}
+function onGroupXform(){for(const e of selected())e.jump=e.jump||false;
+  if(tc.object===pivot&&groupStart){pivot.updateMatrixWorld();const d=pivot.matrixWorld.clone().multiply(groupStart.inv);
+    for(const [e,m0] of groupStart.m){const m=d.clone().multiply(m0);m.decompose(e.root.position,e.root.quaternion,e.root.scale)}}}
+function endGroupXform(){groupStart=null}
+function select(id,add){if(id==null){S.sel=[]}else if(add){S.sel=S.sel.includes(id)?S.sel.filter(x=>x!==id):[...S.sel,id]}else S.sel=[id];
+  attachGizmo();renderPanel();refreshTargets();if(S.sel.length&&!S.session&&matchMedia('(max-width:900px)').matches)$('#dock').classList.add('open')}
+const boxes=new Map();
+function syncBoxes(){const want=new Set(S.sel);for(const [id,b] of boxes)if(!want.has(id)||!S.ents.get(id)){scene.remove(b);boxes.delete(id)}
+  for(const id of want){const e=S.ents.get(id);if(!e)continue;let b=boxes.get(id);if(!b){b=new THREE.BoxHelper(e.root,0x38bdf8);b.material.depthTest=false;b.renderOrder=5;scene.add(b);boxes.set(id,b)}b.visible=e.visible;b.setFromObject(e.root)}}
+
+/* ================= pointer: pick, direct drag, finger bending ================= */
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
+function setNdc(ev){const r=renderer.domElement.getBoundingClientRect();ndc.set((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,camera)}
+function pickEntity(){const objs=[];for(const e of S.ents.values())if(e.visible)objs.push(e.root);
+  const hits=ray.intersectObjects(objs,true).filter(h=>h.object.visible!==false&&!(h.object.isLine)&&!(h.object.isLineSegments));
+  for(const h of hits){let o=h.object;while(o&&!o.userData.eid)o=o.parent;if(o){const e=S.ents.get(o.userData.eid);if(e)return {e,h}}}return null}
+function hitGizmo(){if(!tc.object||!tc.visible)return false;try{const p=tc._gizmo.picker[tc.mode];return ray.intersectObject(p,true).length>0}catch(_){return false}}
+let drag=null,down=null;
+renderer.domElement.addEventListener('pointerdown',ev=>{
+  if(ev.button>0)return;setNdc(ev);down={x:ev.clientX,y:ev.clientY,t:performance.now()};
+  if(hitGizmo())return;const pk=pickEntity();if(!pk)return;const e=pk.e;
+  const add=ev.shiftKey||ev.ctrlKey||ev.metaKey||S.multi;
+  if(e.type==='hand'&&e.props.bend&&e.rig&&!e.props.locked&&pk.h.object.isSkinnedMesh){
+    const bn=boneFromHit(e,pk.h);if(bn){if(!S.sel.includes(e.id))select(e.id,false);History.push();drag={kind:'bend',e,bn,y:ev.clientY,start:structuredClone(e.props.pose)};orbit.enabled=false;renderer.domElement.setPointerCapture(ev.pointerId);return}}
+  if(!S.sel.includes(e.id)||add)select(e.id,add);
+  if((S.mode==='select'||S.mode==='translate')&&!isLocked(e)&&!add){
+    const y=e.root.position.y;const plane=new THREE.Plane(V3(0,1,0),-y);const p=ray.ray.intersectPlane(plane,V3());if(!p)return;
+    History.push();drag={kind:'move',plane,p0:p,starts:selected().filter(x=>!isLocked(x)).map(x=>[x,x.root.position.clone()])};orbit.enabled=false;renderer.domElement.setPointerCapture(ev.pointerId)}
+},{capture:true});
+renderer.domElement.addEventListener('pointermove',ev=>{if(!drag)return;setNdc(ev);
+  if(drag.kind==='move'){const p=ray.ray.intersectPlane(drag.plane,V3());if(!p)return;const d=p.sub(drag.p0);for(const [x,s] of drag.starts){x.root.position.copy(s).add(d)}}
+  if(drag.kind==='bend'){const dy=(ev.clientY-drag.y)*.6;setFingerFromBone(drag.e,drag.bn,dy,drag.start)}});
+const endDrag=ev=>{if(drag){drag=null;orbit.enabled=true;renderPanel()}
+  else if(down&&ev.type==='pointerup'&&Math.hypot(ev.clientX-down.x,ev.clientY-down.y)<5&&performance.now()-down.t<450){setNdc(ev);if(!hitGizmo()&&!pickEntity()&&!(ev.shiftKey||S.multi))select(null)}down=null};
+renderer.domElement.addEventListener('pointerup',endDrag);renderer.domElement.addEventListener('pointercancel',endDrag);
+function boneFromHit(e,h){const m=h.object,g=m.geometry,si=g.attributes.skinIndex,sw=g.attributes.skinWeight;if(!si||!h.face)return null;let best=-1,bw=0;
+  const gc=(a,i,k)=>[a.getX,a.getY,a.getZ,a.getW][k].call(a,i);for(const vi of [h.face.a,h.face.b,h.face.c])for(let k=0;k<4;k++){const w=gc(sw,vi,k);if(w>bw){bw=w;best=gc(si,vi,k)}}
+  const bone=m.skeleton.bones[best];return bone?bone.name:null}
+function setFingerFromBone(e,bn,dy,start){const P=e.props.pose=structuredClone(start);delete P._aim;
+  let key=null;for(const k in JOINTS)if(JOINTS[k][0]===bn&&/(mcp|pip|dip|ip|cmcF)$/.test(k)){key=k;break}
+  if(!key&&/Metacarpal/.test(bn)){const f=FINGERS.find(f=>bn.toLowerCase().startsWith(f));if(f&&f!=='thumb')key=f+'.mcp'}
+  if(!key)return;const [,kind]=JOINTS[key];const rg=JRANGE[kind];P[key]=Math.max(rg[0],Math.min(rg[1],(start[key]||0)+dy));
+  const f=key.split('.')[0];if(f!==S.handFinger&&FINGERS.includes(f)){S.handFinger=f}applyPose(e);if(performance.now()-(setFingerFromBone.t||0)>120){setFingerFromBone.t=performance.now();refreshValues()}}
+
+/* ================= toolbox drag & drop ================= */
+let tdrag=null;const ghost=document.createElement('div');ghost.className='ghost';ghost.style.display='none';document.body.appendChild(ghost);
+$('#toolList').addEventListener('pointerdown',ev=>{const t=ev.target.closest('.tool');if(!t)return;tdrag={t:t.dataset.t,x:ev.clientX,y:ev.clientY,active:false,id:ev.pointerId,name:t.textContent.trim()}});
+window.addEventListener('pointermove',ev=>{if(!tdrag||ev.pointerId!==tdrag.id)return;const dx=ev.clientX-tdrag.x,dy=ev.clientY-tdrag.y;
+  if(!tdrag.active&&Math.hypot(dx,dy)>8){const coarse=ev.pointerType==='touch';const mobileStrip=matchMedia('(max-width:900px)').matches;
+    if(coarse&&mobileStrip&&Math.abs(dx)>Math.abs(dy))return; // let the strip scroll sideways
+    tdrag.active=true;ghost.textContent='+ '+tdrag.name;ghost.style.display='block'}
+  if(tdrag.active){ghost.style.left=ev.clientX+'px';ghost.style.top=ev.clientY+'px';ev.preventDefault()}},{passive:false});
+window.addEventListener('pointerup',ev=>{if(!tdrag||ev.pointerId!==tdrag.id)return;const td=tdrag;tdrag=null;ghost.style.display='none';
+  const r=stageEl.getBoundingClientRect();
+  if(td.active){if(ev.clientX>=r.left&&ev.clientX<=r.right&&ev.clientY>=r.top&&ev.clientY<=r.bottom){setNdc(ev);const p=ray.ray.intersectPlane(new THREE.Plane(V3(0,1,0),0),V3());dropTool(td.t,p)}}
+  else dropTool(td.t,null)});
+window.addEventListener('pointercancel',ev=>{if(tdrag&&ev.pointerId===tdrag.id&&!tdrag.active){tdrag=null}});
+function dropTool(t,p){if(S.appMode!=='free'||S.session){toast('تُضاف الأدوات في «التجربة الحرة». أنهِ العرض الحالي أولاً.');return}if(t==='hand'&&!HAND.ready){toast('نموذج اليد ما زال يُحمّل…');return}if(!canAdd(t))return;History.push();
+  if(!p){p=orbit.target.clone();p.y=0;const taken=q=>[...S.ents.values()].some(x=>Math.hypot(x.root.position.x-q.x,x.root.position.z-q.z)<3.6);
+    for(let i=0;i<24&&taken(p);i++){const ang=i*2.4,rad=3.8+i*.6;p=orbit.target.clone().add(V3(Math.cos(ang)*rad,0,Math.sin(ang)*rad));p.y=0}}p.x=Math.max(-16,Math.min(16,p.x));p.z=Math.max(-10.5,Math.min(10.5,p.z));
+  const e=addEntity(t,{pos:[p.x,DEF[t].y,p.z]});
+  if(t==='hand'){presetPose(e,'rule')}
+  if(t==='ammeter'||t==='voltmeter'){e.root.quaternion.setFromUnitVectors(V3(0,0,1),V3(camera.position.x-p.x,0,camera.position.z-p.z).normalize())}
+  select(e.id,false);if(S.tab!=='r')showTab('p');toast('أُضيف: '+e.name)}
+
+/* ================= UI helpers (properties panel) ================= */
+let binds=[];
+const h=(tag,attrs={},html='')=>{const el=document.createElement(tag);for(const k in attrs){if(k==='class')el.className=attrs[k];else el.setAttribute(k,attrs[k])}if(html)el.innerHTML=html;return el};
+function sec(title,em){const s=h('div',{class:'sec'});s.append(h('h4',{},esc(title)+(em?`<em>${esc(em)}</em>`:'')));return s}
+function range(parent,label,min,max,step,get,set,unit=''){const f=h('div',{class:'f'});const inp=h('input',{type:'range',min,max,step,'aria-label':label});const out=h('output');
+  f.append(h('span',{},esc(label)),inp,out);inp.value=get();out.textContent=(+get()).toFixed(step<1?2:0)+unit;
+  inp.addEventListener('input',()=>{History.touch();set(+inp.value);out.textContent=(+inp.value).toFixed(step<1?2:0)+unit});
+  binds.push(()=>{if(document.activeElement!==inp){inp.value=get();out.textContent=(+get()).toFixed(step<1?2:0)+unit}});parent.append(f);return inp}
+function n3(parent,label,get,set,step=.1){const f=h('div',{class:'f wide'});const w=h('div',{class:'n3'});const ins=[0,1,2].map(i=>{const x=h('input',{type:'number',step,'aria-label':label+' '+'XYZ'[i]});x.addEventListener('change',()=>{History.push();const v=get();v[i]=+x.value;set(v)});w.append(x);return x});
+  f.append(h('span',{},esc(label)+' <small style="opacity:.7">X Y Z</small>'),w);const upd=()=>{const v=get();ins.forEach((x,i)=>{if(document.activeElement!==x)x.value=(+v[i]).toFixed(2)})};upd();binds.push(upd);parent.append(f)}
+function seg(parent,opts,get,set,cols=3){const s=h('div',{class:'segs'});s.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;
+  const bs=opts.map(([v,t])=>{const b=h('button',{class:'btn'},esc(t));b.addEventListener('click',()=>{History.push();set(v);upd()});s.append(b);return [v,b]});
+  const upd=()=>bs.forEach(([v,b])=>b.setAttribute('aria-pressed',String(get()===v)));upd();binds.push(upd);parent.append(s)}
+function btns(parent,list,noHist){const r=h('div',{class:'row'});for(const [t,fn,cls] of list){const b=h('button',{class:'btn '+(cls||'')},esc(t));b.addEventListener('click',()=>{if(!noHist)History.push();fn()});r.append(b)}parent.append(r);return r}
+function check(parent,label,get,set){const l=h('label',{class:'chk'});const c=h('input',{type:'checkbox'});c.checked=get();c.addEventListener('change',()=>{History.push();set(c.checked)});l.append(c,document.createTextNode(label));binds.push(()=>c.checked=get());parent.append(l)}
+function sel(parent,label,opts,get,set){const f=h('div',{class:'f wide'});const s=h('select',{'aria-label':label});s.innerHTML=opts.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('');s.value=get();
+  s.addEventListener('change',()=>{History.push();set(s.value)});f.append(h('span',{},esc(label)),s);binds.push(()=>{if(document.activeElement!==s)s.value=get()});parent.append(f)}
+function note(parent,html,id){const p=h('p',{class:'note'},html);if(id)p.id=id;parent.append(p);return p}
+const condOpts=()=>[['auto','تلقائي: الأقرب'],...conductors().map(c=>[c.id,c.name])];
+function resolveTarget(e,key='target'){const v=e.props[key];if(v&&v!=='auto'&&v!=='probe'&&v!=='free'&&S.ents.get(v))return S.ents.get(v);
+  let best=null,bd=1e9;for(const c of conductors()){const d=c.root.position.distanceTo(e.root.position);if(d<bd){bd=d;best=c}}return best}
+
+/* ---------- panel ---------- */
+function renderPanel(){const body=$('#pbody');
+  $$('.tabs [data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===S.tab)));$('#cnt').textContent=S.ents.size?`(${S.ents.size})`:'';
+  $('#pbody').hidden=S.tab==='r';$('#resPane').hidden=S.tab!=='r';
+  if(S.tab==='r')return;
+  body.innerHTML='';binds=[];
+  if(S.tab==='x'){renderHelp(true);return}
+  if(S.tab==='l'){hierarchyPanel(body);return}
+  const s=selected();
+  if(!s.length){body.append(h('div',{class:'empty'},'<b>لا يوجد عنصر محدد</b><br>انقر أي مجسم في المختبر لتحديده، أو اسحب أداة من «أدوات المختبر».<br><br>اختصارات: Q تحديد · W تحريك · E تدوير · R حجم · Delete حذف · Ctrl+Z تراجع · Shift + نقر تحديد متعدد'));return}
+  if(s.length>1){const c=sec(`${s.length} عناصر محددة`);note(c,'اسحب أي عنصر منها لتحريكها معاً، أو استخدم مقابض التحريك والتدوير والحجم حولها.');
+    btns(c,[['إخفاء',()=>userVis(s,false)],['إظهار',()=>userVis(s,true)],['تكرار',()=>dup(s)],['حذف',()=>userRemove(s),'warn']],true);body.append(c);return}
+  const e=s[0];const c=sec(e.name,DEF[e.type].name+(e.locked?' · مقفل':''));
+  const nm=h('input',{type:'text','aria-label':'الاسم'});nm.value=e.name;nm.addEventListener('change',()=>{History.push();e.name=nm.value||e.name;refreshTargets()});c.append(nm);
+  btns(c,[[e.visible?'إخفاء':'إظهار',()=>{userVis([e]);renderPanel()}],[e.locked?'فتح القفل':'قفل',()=>toggleLock(e)],['تكرار',()=>dup([e])],['إعادة الضبط',()=>resetEntity(e)],['حذف',()=>userRemove([e]),'warn']],true);
+  if(e.locked)note(c,'العنصر مقفل: افتح القفل لتحريكه أو تدويره.');
+  n3(c,'الموضع',()=>e.root.position.toArray(),v=>{if(e.locked)return;e.root.position.fromArray(v);e.jump=true});
+  n3(c,'الدوران°',()=>{const r=new THREE.Euler().setFromQuaternion(e.root.quaternion);return [r.x,r.y,r.z].map(x=>x*180/Math.PI)},v=>{if(e.locked)return;e.root.quaternion.setFromEuler(new THREE.Euler(...v.map(x=>x*Math.PI/180)));e.jump=true},5);
+  const base=DEF[e.type].scale||1;range(c,'الحجم',.3,3,.05,()=>e.root.scale.x/base,v=>{if(!e.locked)e.root.scale.setScalar(v*base)},'×');
+  body.append(c);(PANEL[e.type]||(()=>{}))(e,body);
+}
+function setVis(e,v){e.visible=v;e.root.visible=e.aux.visible=v;e.jump=true;attachGizmo();renderList()}
+function dup(list){History.push();const out=[];for(const e of list){if(!canAdd(e.type))break;const o=serialize().ents.find(x=>x.id===e.id);delete o.id;o.name=e.name+' (نسخة)';o.pos[0]+=1.5;o.pos[2]+=1.5;const n=addEntity(e.type,o);if(n.type==='hand'&&e.props.pose._aim&&n.rig)applyPose(n);out.push(n.id)}S.sel=out;attachGizmo();renderPanel()}
+function listPanel(body){if(!S.ents.size){body.append(h('div',{class:'empty'},'لا عناصر في المختبر بعد.'));return}
+  const l=h('div',{class:'list'});for(const e of S.ents.values()){const it=h('div',{class:'it'+(S.sel.includes(e.id)?' sel':'')+(e.visible?'':' off')});
+    const nm=h('button',{class:'nm'},esc(e.name));nm.addEventListener('click',ev=>{select(e.id,ev.shiftKey||S.multi);S.tab='l';renderPanel()});
+    const vb=h('button',{class:'btn',title:e.visible?'إخفاء':'إظهار'},e.visible?'إخفاء':'إظهار');vb.addEventListener('click',()=>{setVis(e,!e.visible);renderPanel()});
+    const db=h('button',{class:'btn warn',title:'حذف'},'حذف');db.addEventListener('click',()=>{removeEntity(e.id);S.tab='l';renderPanel()});it.append(nm,vb,db);l.append(it)}
+  body.append(l);btns(body,[['حذف كل العناصر',()=>{if(S.confirmClear){for(const id of [...S.ents.keys()])removeEntity(id);S.confirmClear=false;renderPanel()}else{S.confirmClear=true;toast('اضغط مرة أخرى لتأكيد حذف كل العناصر')}},'warn']])}
+function renderList(){if(S.tab==='l')renderPanel()}
+function refreshValues(){for(const b of binds)b()}
+
+const PANEL={
+magnet(e,body){const c=sec('المجال المغناطيسي',`${e.props.B.toFixed(2)} T`);
+  range(c,'شدة المجال B',.05,1,.05,()=>e.props.B,v=>e.props.B=v,' T');
+  btns(c,[['عكس القطبية N ⇄ S',()=>{e.props.flip=!e.props.flip;build(e)},'pri']]);
+  check(c,'إظهار خطوط المجال',()=>e.props.lines,v=>{e.props.lines=v;e.lines.fg.visible=v});
+  note(c,'وجّه المجال (من N إلى S) نحو:');
+  seg(c,Object.keys(AX).map(k=>[k,AXN[k]]),()=>{const d=magnetB(e).dir;for(const k in AX)if(d.dot(V3(...AX[k]))>.99)return k;return null},
+    k=>{const want=V3(...AX[k]);const local=V3(0,e.props.flip?1:-1,0);e.root.quaternion.setFromUnitVectors(local,want);e.jump=true});
+  range(c,'فجوة القطبين',1.2,5,.1,()=>e.props.gap,v=>{e.props.gap=v;build(e)});
+  range(c,'عرض القطب',1.5,6,.1,()=>e.props.w,v=>{e.props.w=v;build(e)});
+  const t=resolveTarget(e);if(t){range(c,'المسافة إلى '+t.name,0,14,.1,()=>e.root.position.distanceTo(t.root.position),v=>{const d=e.root.position.clone().sub(t.root.position);if(d.length()<1e-6)d.set(1,0,0);e.root.position.copy(t.root.position).add(d.normalize().multiplyScalar(v));e.jump=true})}
+  body.append(c)},
+coil(e,body){const p=e.props;const c=sec('الملف');
+  range(c,'عدد اللفات N',1,50,1,()=>p.N,v=>{p.N=v;build(e)});range(c,'الطول',.6,4,.1,()=>p.L,v=>{p.L=v;build(e)},' و');range(c,'العرض',.6,4,.1,()=>p.W,v=>{p.W=v;build(e)},' و');
+  range(c,'المقاومة R',.5,20,.5,()=>p.R,v=>p.R=v,' Ω');check(c,'إظهار أسهم القاعدة على الملف',()=>p.triad,v=>p.triad=v);
+  btns(c,[['ضعه بين قطبي أقرب مغناطيس',()=>placeBetween(e)]]);note(c,'الوحدة في المشهد (و) = 10 سم.');body.append(c);motionPanel(e,body,true)},
+rod(e,body){const p=e.props;const c=sec('الموصل المستقيم');range(c,'الطول',1,8,.1,()=>p.len,v=>{p.len=v;build(e)},' و');range(c,'مقاومة الدائرة',.5,20,.5,()=>p.R,v=>p.R=v,' Ω');
+  check(c,'إظهار أسهم القاعدة',()=>p.triad,v=>p.triad=v);btns(c,[['ضعه بين قطبي أقرب مغناطيس',()=>placeBetween(e)]]);body.append(c);motionPanel(e,body,false)},
+hand:handPanel,
+arrowB(e,body){const c=sec('سهم المجال');sel(c,'الربط',[['probe','يقيس B في موضعه'],['free','حر (أوجّهه بنفسي)']],()=>e.props.link,v=>{e.props.link=v;attachGizmo()});
+  range(c,'الطول',.5,4,.1,()=>e.props.len,v=>e.props.len=v);note(c,'اسحب السهم بين القطبين ليشير إلى اتجاه المجال هناك.');body.append(c)},
+arrowV(e,body){arrowPanel(e,body,'الحركة')},arrowI(e,body){arrowPanel(e,body,'التيار')},
+field(e,body){const c=sec('خطوط المجال (عيّنة حجمية)');range(c,'الكثافة',3,11,1,()=>e.props.n,v=>{e.props.n=v;build(e)});check(c,'إظهار حدود الصندوق',()=>e.props.box,v=>{e.props.box=v;build(e)});
+  note(c,'تعرض الأسهم المجال الكلي لكل المغانط داخل الصندوق. غيّر حجم الصندوق بأداة الحجم.');body.append(c)},
+ammeter(e,body){meterPanel(e,body)},voltmeter(e,body){meterPanel(e,body)}
+};
+function arrowPanel(e,body,what){const c=sec('سهم '+what);sel(c,'مرتبط بـ',[['auto','أقرب موصل'],...conductors().map(x=>[x.id,x.name]),['free','حر (أوجّهه بنفسي)']],()=>e.props.link,v=>{e.props.link=v;attachGizmo()});
+  range(c,'الطول',.5,4,.1,()=>e.props.len,v=>e.props.len=v);note(c,'السهم المرتبط يتبع الموصل ويُحسب اتجاهه من المحاكاة؛ اختر «حر» لتحريكه وتدويره يدوياً.');body.append(c)}
+function meterPanel(e,body){const c=sec(e.type==='ammeter'?'جهاز قياس التيار':'جهاز قياس القوة الدافعة');sel(c,'موصول بـ',condOpts(),()=>e.props.target,v=>e.props.target=v);body.append(c)}
+function motionPanel(e,body,isCoil){const p=e.props;const c=sec('الحركة',p.motion?'مفعّلة':'متوقفة');
+  note(c,'اتجاه الحركة:');seg(c,Object.keys(AX).map(k=>[k,AXN[k]]),()=>p.move,v=>{p.move=v;e.dirSign=1});
+  btns(c,[[p.motion?'إيقاف الحركة':'تشغيل الحركة',()=>{p.motion=!p.motion;e.trav=0;e.leg=e.root.position.clone();if(p.motion&&S.run!=='running')toast('الحركة مفعّلة؛ اضغط «تشغيل» في الشريط السفلي لبدء المحاكاة');renderPanel()},p.motion?'':'pri'],
+    ['عكس اتجاه الحركة',()=>{p.move=p.move[0]==='+'?'-'+p.move[1]:'+'+p.move[1];e.dirSign=1;e.trav=0;e.leg=e.root.position.clone();renderPanel()}]]);
+  range(c,'السرعة',0,2,.05,()=>p.speed,v=>p.speed=v,' م/ث');range(c,'مسافة الحركة',1,20,.5,()=>p.travel,v=>p.travel=v,' و');
+  sel(c,'عند نهاية المسافة',[['loop','العودة للبداية والتكرار'],['pingpong','ذهاب وإياب'],['once','التوقف']],()=>p.mode,v=>p.mode=v);
+  if(isCoil){sel(c,'محور الدوران الذاتي',[['none','بدون دوران'],['x','محور الملف X'],['y','محور الملف Y (العمودي)'],['z','محور الملف Z']],()=>p.spin,v=>p.spin=v);
+    range(c,'سرعة الدوران',-360,360,5,()=>p.spinSpeed,v=>p.spinSpeed=v,'°/ث')}
+  note(c,'يمكنك أيضاً سحب الموصل بالماوس أو بالإصبع: تُحسب القوة الدافعة من حركتك الفعلية.');body.append(c)}
+function placeBetween(e){const m=nearestMagnet(e.root.position);if(!m){toast('لا يوجد مغناطيس في المختبر');return}
+  m.root.updateMatrixWorld();e.root.position.copy(m.root.getWorldPosition(V3()));e.root.quaternion.copy(m.root.getWorldQuaternion(new THREE.Quaternion()));
+  if(e.type==='coil'){const off=V3(1,0,0).applyQuaternion(e.root.quaternion).multiplyScalar(-(m.props.w/2+e.props.W/2+.6));e.root.position.add(off)}
+  e.jump=true;renderPanel()}
+function handPanel(e,body){const p=e.props;
+  const c=sec('الكف اليمنى',p.locked?'مثبّتة':'');
+  if(!e.rig){note(c,'جارٍ تحميل النموذج…');body.append(c);return}
+  check(c,'تثبيت اليد (قفل)',()=>!!e.locked,v=>{e.locked=v;attachGizmo();renderPanel()});
+  const anim=n=>()=>{if(e.locked){toast('اليد مقفلة');return}FingerAnim.to(e,x=>presetPose(x,n),{dur:1,stagger:.12});setTimeout(refreshValues,1300)};
+  btns(c,[['وضعية القاعدة',anim('rule'),'pri'],['فتح الأصابع',anim('open')],['مسترخية',anim('relaxed')],['إغلاق الأصابع',anim('fist')],['الوضع الأصلي',()=>{if(e.locked){toast('اليد مقفلة');return}FingerAnim.to(e,x=>presetPose(x,'open'));const h0=e.home;FingerAnim.rootTo(e,new THREE.Quaternion().fromArray(h0.quat),new THREE.Vector3().fromArray(h0.pos),1);e.root.scale.fromArray(h0.scale)}]]);
+  check(c,'إظهار أسماء الأصابع',()=>p.labels,v=>p.labels=v);check(c,'إظهار أسهم المجال والحركة والتيار على الأصابع',()=>p.arrows,v=>p.arrows=v);
+  check(c,'ثني الأصابع بالسحب عليها مباشرة',()=>p.bend,v=>p.bend=v);check(c,'خطوط الربط بالتجربة',()=>!!p.guides,v=>p.guides=v);
+  body.append(c);
+  const f=sec('الأصابع والمفاصل','بالدرجات');
+  seg(f,FINGERS.map(k=>[k,FNAME[k]]),()=>S.handFinger,v=>{S.handFinger=v;renderPanel()},5);
+  const dis=!!e.locked;const fk=S.handFinger;
+  const keys=fk==='thumb'?['thumb.cmcF','thumb.cmcA','thumb.cmcR','thumb.mcp','thumb.ip']:[fk+'.mcp',fk+'.pip',fk+'.dip',fk+'.spread'];
+  if(fk!=='thumb'){const inp=range(f,'ثني الإصبع كله',-10,100,1,()=>p.pose[fk+'.pip']||0,v=>{const P=p.pose;delete P._aim;P[fk+'.mcp']=v*.9;P[fk+'.pip']=v;P[fk+'.dip']=v*.7;applyPose(e);refreshValues()},'°');inp.disabled=dis}
+  for(const k of keys){const kind=JOINTS[k][1];const rg=JRANGE[kind];const lab=JLABEL[k]||JLABEL[k.split('.')[1]];
+    const inp=range(f,lab,rg[0],rg[1],1,()=>p.pose[k]||0,v=>{const P=p.pose;if(P._aim){const keep=P._aim;delete P._aim;freezeAim(e,keep)}P[k]=v;applyPose(e)},'°');inp.disabled=dis}
+  note(f,'وضعية القاعدة تُضبط بدقة: السبابة والإبهام والوسطى متعامدة. تحريك أي مفصل بعدها يحوّلها إلى وضعية يدوية.');
+  body.append(f);
+  const w=sec('المعصم');for(const k of ['wrist.flex','wrist.dev','wrist.twist']){const rg=JRANGE[JOINTS[k][1]];const inp=range(w,JLABEL[k],rg[0],rg[1],1,()=>p.pose[k]||0,v=>{p.pose[k]=v;applyPose(e)},'°');inp.disabled=dis}body.append(w);
+  const r=sec('مطابقة القاعدة');sel(r,'مع الموصل',condOpts(),()=>p.target,v=>{p.target=v});
+  btns(r,[['وجّه الكف وفق القاعدة',()=>{const t=resolveTarget(e);if(!t){toast('أضف ملفاً أو موصلاً أولاً');return}if(showHandFor(e,t)){toast('الإبهام مع الحركة، السبابة مع المجال، والوسطى تشير إلى التيار')}},'pri']]);
+  note(r,'—','handCheck');body.append(r);note(body,'نموذج اليد التشريحي: DigitalN8m4r3 (Godot XR Tools)، رخصة CC0.')}
+function freezeAim(e,aim){/* convert an aimed preset to editable state: keep aimed bones as they are via _aim of untouched fingers */const P=e.props.pose;const keep={};for(const bn in aim)keep[bn]=aim[bn];P._aimKeep=keep;
+  // keep aims of fingers other than the one being edited
+  const f=S.handFinger;const out={};for(const bn in keep){if(!bn.toLowerCase().startsWith(f))out[bn]=keep[bn]}if(Object.keys(out).length)P._aim=out;delete P._aimKeep}
+
+/* ================= results ================= */
+const graph=[];const gc=$('#graph'),gx=gc.getContext('2d');let gT=0;
+function refreshTargets(){const s=$('#resTarget');const cs=conductors();const cur=s.value;s.innerHTML=cs.length?cs.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join(''):'<option value="">لا يوجد موصل</option>';
+  const selC=selected().find(x=>x.type==='coil'||x.type==='rod');s.value=selC?selC.id:(cs.find(c=>c.id===cur)?cur:(cs[0]?cs[0].id:''))}
+$('#resTarget').addEventListener('change',()=>{graph.length=0});
+function activeConductor(){const id=$('#resTarget').value;return S.ents.get(id)||null}
+function drawGraph(){const w=gc.clientWidth,hh=gc.clientHeight;if(!w||S.tab!=='r')return;const d=Math.min(devicePixelRatio,2);if(gc.width!==Math.round(w*d)){gc.width=Math.round(w*d);gc.height=Math.round(hh*d)}
+  gx.setTransform(d,0,0,d,0,0);gx.clearRect(0,0,w,hh);gx.strokeStyle='#24304c';gx.beginPath();gx.moveTo(0,hh/2);gx.lineTo(w,hh/2);gx.stroke();if(graph.length<2)return;
+  const t1=graph[graph.length-1].t;const mp=Math.max(1e-4,...graph.map(g=>Math.abs(g.phi))),me=Math.max(1e-3,...graph.map(g=>Math.abs(g.emf)));
+  const line=(k,mx,col)=>{gx.strokeStyle=col;gx.lineWidth=2;gx.beginPath();graph.forEach((g,i)=>{const x=w-(t1-g.t)/10*w,y=hh/2-g[k]/mx*(hh/2-6);i?gx.lineTo(x,y):gx.moveTo(x,y)});gx.stroke()};
+  line('phi',mp,'#34d399');line('emf',me,'#fbbf24')}
+
+/* ================= per-frame visuals ================= */
+const _q=new THREE.Quaternion();
+function visuals(dt){
+  for(const e of S.ents.values()){if(!e.visible)continue;const r=e.res;
+    if(e.type==='magnet'&&e.lines&&e.lines.fg.visible){const L=e.lines;L.t=(L.t+dt*.35)%1;let i=0;const m4=new THREE.Matrix4();
+      for(const c of L.curves)for(let k=0;k<2;k++){m4.makeTranslation(c.getPointAt((L.t+k/2)%1));L.dots.setMatrixAt(i++,m4)}L.dots.instanceMatrix.needsUpdate=true}
+    if((e.type==='coil'||e.type==='rod')&&r){const on=Math.abs(r.I)>1e-5;const L=e.loop;L.beads.visible=on;
+      if(e.type==='coil'){L.area.material.opacity=.05+.3*r.cover;L.cones.forEach(c=>c.visible=on);
+        if(on){L.u+=dt*Math.sign(r.emf)*(.1+Math.min(Math.abs(r.I),.5)*1.2);const m4=new THREE.Matrix4();for(let k=0;k<18;k++){const t=(((L.u+k/18)%1)+1)%1;const pt=L.curve.getPointAt(t);pt.y=L.top;m4.makeTranslation(pt.x,pt.y,pt.z);L.beads.setMatrixAt(k,m4)}L.beads.instanceMatrix.needsUpdate=true;
+          const a=L.a,b=L.b,s=Math.sign(r.emf),mids=[[0,b,1,0],[a,0,0,-1],[0,-b,-1,0],[-a,0,0,1]];mids.forEach((d,i)=>{const c=L.cones[i];c.position.set(d[0],L.top+.1,d[1]);c.quaternion.setFromUnitVectors(Yv,V3(d[2]*s,0,d[3]*s))})}}
+      else if(on){L.u+=dt*Math.sign(r.emf)*(.15+Math.min(Math.abs(r.I),.5));const m4=new THREE.Matrix4();const Ln=e.props.len;for(let k=0;k<10;k++){const t=(((L.u+k/10)%1)+1)%1;m4.makeTranslation(-Ln/2+t*Ln,.11,0);L.beads.setMatrixAt(k,m4)}L.beads.instanceMatrix.needsUpdate=true}
+      // rule triad at the cutting segment
+      const T=e.tri;const show=e.props.triad&&r.inAny&&r.Bw.length()>.01;T.B.g.visible=T.V.g.visible=T.I.g.visible=show;
+      if(show){const o=r.mid.clone().add(V3(0,.25,0));const vdir=r.vrel.length()>1e-4?r.vrel.clone().normalize():moveVec(e);
+        T.B.set(o,r.Bw.clone().normalize(),1.3);T.V.set(o,vdir,1.3);T.V.op(r.vrel.length()>1e-4?1:.35);
+        const idir=r.Idir||V3().crossVectors(vdir,r.Bw);if(idir.length()>1e-9){T.I.g.visible=true;T.I.set(o,idir.clone().normalize(),1.3);T.I.op(r.Idir?1:.3);T.I.text(r.Idir?'I (الوسطى)':'I = 0 الآن')}else T.I.g.visible=false}}
+    if(e.type==='arrowB'){const a=e.arrow;if(e.props.link==='probe'){const B=Bat(e.root.getWorldPosition(V3()));const iq=e.root.getWorldQuaternion(_q).clone().invert();
+        if(B.length()>.002){a.g.visible=true;a.set(V3(),B.clone().applyQuaternion(iq).normalize(),e.props.len);a.op(1);a.text(`B = ${B.length().toFixed(2)} T ${dirName(B)}`)}
+        else{a.set(V3(),Yv,e.props.len*.6);a.op(.3);a.text('B ≈ 0 هنا')}}else{a.set(V3(),Yv,e.props.len);a.op(1);a.text('B (حر)')}}
+    if(e.type==='arrowV'||e.type==='arrowI'){const a=e.arrow;if(e.props.link==='free'){a.set(V3(),Yv,e.props.len);a.op(1);a.text(e.type==='arrowV'?'v (حر)':'I (حر)')}
+      else{const t=e.props.link==='auto'?resolveTarget(e,'link'):S.ents.get(e.props.link);
+        if(t&&t.res){const r=t.res;e.root.position.copy(r.mid).add(V3(0,e.type==='arrowV'?.9:1.6,0));e.root.quaternion.identity();
+          let d=e.type==='arrowV'?(r.vrel.length()>1e-4?r.vrel.clone():null):(r.Idir?r.Idir.clone():null);
+          if(d){a.set(V3(),d.normalize(),e.props.len);a.op(1);a.text(e.type==='arrowV'?`v ${dirName(d)} · ${t.name}`:`I ${dirName(d)} · ${t.name}`)}
+          else{a.set(V3(),e.type==='arrowV'?moveVec(t):Yv,e.props.len*.6);a.op(.3);a.text(e.type==='arrowV'?'v = 0':'I = 0')}}
+        else{a.op(.3);a.text('لا يوجد موصل')}}}
+    if(e.type==='field'){const z=e.viz;z.t+=dt;if(z.t>.12){z.t=0;e.root.updateMatrixWorld();const M=e.root.matrixWorld,iq=e.root.getWorldQuaternion(_q).clone().invert(),m4=new THREE.Matrix4(),q=new THREE.Quaternion();
+        z.pts.forEach((p,i)=>{const w=p.clone().applyMatrix4(M);const B=Bat(w);if(B.length()>.004){q.setFromUnitVectors(Yv,B.clone().applyQuaternion(iq).normalize());const s=.35+Math.min(1.6,B.length()*2);m4.compose(p,q,V3(s,s,s))}else m4.compose(p,q.identity(),V3(0,0,0));z.im.setMatrixAt(i,m4)});z.im.instanceMatrix.needsUpdate=true}}
+    if(e.meter){const t=resolveTarget(e);let txt='—',frac=0;
+      if(t&&t.res){const r=t.res;if(e.meter.kind==='A'){txt=(r.I*1000).toFixed(0)+' mA';frac=r.I/.5}else{txt=r.emf.toFixed(3)+' V';frac=r.emf/1}
+        const a=e.root.localToWorld(V3(-.55,.8,0)),b=e.root.localToWorld(V3(.55,.8,0));let tp=t.root.getWorldPosition(V3());
+        if(t.type==='coil'&&t.samples)tp=t.samples.corners[3].clone().applyMatrix4(t.root.matrixWorld);else if(t.type==='rod')tp=V3(-t.props.len/2,0,0).applyMatrix4(t.root.matrixWorld);
+        const pts=[];for(let i=0;i<13;i++){const u=i/12;const p=a.clone().lerp(tp,u);p.y+=Math.sin(u*Math.PI)*1.2;pts.push(p)}for(let i=0;i<13;i++){const u=i/12;const p=tp.clone().lerp(b,u);p.y+=Math.sin(u*Math.PI)*1.2;pts.push(p)}
+        e.meter.wire.geometry.setFromPoints(pts);e.meter.wire.visible=true}else e.meter.wire.visible=false;
+      if(txt!==e.meter.shown&&performance.now()-(e.meter.tt||0)>90){e.meter.shown=txt;e.meter.tt=performance.now();drawMeter(e,frac,txt)}}
+    if(e.type==='hand'&&e.rig){const rg=e.rig;const only=e.props.arrowOnly;[['index',rg.aI],['thumb',rg.aT],['middle',rg.aM]].forEach(([f,a])=>a.g.visible=e.props.arrows&&(!only||only.includes(f)));rg.labels.forEach(l=>l.userData.want=e.props.labels)}
+  }
+}
+function handCheck(){const e=selected()[0];const el=$('#handCheck');if(!el||!e||e.type!=='hand'||!e.rig)return;const t=resolveTarget(e);
+  if(!t||!t.res){el.textContent='أضف ملفاً أو موصلاً لمقارنة الكف به.';return}const r=t.res;const a=handAxesWorld(e);
+  const v=r.vrel.length()>1e-4?r.vrel.clone().normalize():moveVec(t);const B=r.Bw.length()>0?r.Bw.clone().normalize():(nearestMagnet(t.root.position)?magnetB(nearestMagnet(t.root.position)).dir:null);
+  if(!B){el.textContent='لا يوجد مجال.';return}const Bp=B.clone().sub(v.clone().multiplyScalar(B.dot(v)));if(Bp.length()<1e-4){el.textContent='الحركة موازية للمجال: لا تيار، ولا تنطبق القاعدة.';return}Bp.normalize();const I=V3().crossVectors(v,Bp);
+  const ang=(x,y)=>Math.acos(Math.max(-1,Math.min(1,x.dot(y))))*180/Math.PI;const at=ang(a.thumb,v),ai=ang(a.index,Bp),am=ang(a.middle,I);const ok=x=>x<15?`<span class="ok">✓ ${x.toFixed(0)}°</span>`:`<span class="bad">✗ ${x.toFixed(0)}°</span>`;
+  el.innerHTML=`مقارنة مع «${esc(t.name)}»: الإبهام ↔ الحركة ${ok(at)} · السبابة ↔ المجال ${ok(ai)} · الوسطى ↔ التيار ${ok(am)}`}
+
+/* ================= loop ================= */
+let last=performance.now(),uiT=0;
+function frame(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
+  FingerAnim.update(dt*S.animSpeed);Discover.tick(dt);Lesson.tick(dt);
+  const running=S.run==='running';const dtp=running?dt*S.ts:dt;
+  if(running){stepMotion(dtp);S.t+=dtp;if(S.dur>0&&S.t>=S.dur){S.t=S.dur;S.run='paused';updSim();toast('انتهى زمن التجربة')}}
+  scene.updateMatrixWorld();
+  updateMagnetRigs();for(const e of conductors()){if(e.visible)computeConductor(e,dtp);else{e.res=null;e.prevX=null}}
+  visuals(dt);syncBoxes();Focus.update(dt);Guides.update();
+  const ac=activeConductor();if(ac&&ac.res&&(running||dt>0)){gT+=dt;if(gT>.05){gT=0;graph.push({t:now/1000,phi:ac.res.phi,emf:ac.res.emf});while(graph.length&&graph[0].t<now/1000-10)graph.shift()}}
+  uiT+=dt;if(uiT>.1){uiT=0;updateResults();drawGraph();refreshValues();handCheck();renderStagebar();renderHelp();$('#clock').textContent=`t = ${S.t.toFixed(2)} s`}
+  scene.traverse(o=>{if(o.userData.isLabel){let vis=o.userData.want,p=o.parent;while(vis&&p){if(!p.visible)vis=false;p=p.parent}o.visible=vis}});
+  {const below=camera.position.y<-.05;if(below!==bench.userData.below){bench.userData.below=below;bench.material.transparent=below;bench.material.opacity=below?.22:1;bench.material.depthWrite=!below;bench.material.needsUpdate=true}}
+  orbit.update();camTween(dt);renderer.render(scene,camera);labelR.render(scene,camera);requestAnimationFrame(frame)}
+
+/* ================= camera ================= */
+let tw=null;function fly(pos,tg){tw={p0:camera.position.clone(),t0:orbit.target.clone(),p1:pos,t1:tg,k:0}}
+function camTween(dt){if(!tw)return;tw.k=Math.min(1,tw.k+dt/.6);const e=1-Math.pow(1-tw.k,3);camera.position.lerpVectors(tw.p0,tw.p1,e);orbit.target.lerpVectors(tw.t0,tw.t1,e);if(tw.k>=1)tw=null}
+function camView(k){const t=orbit.target.clone(),d=Math.max(8,camera.position.distanceTo(t));
+  if(k==='under')fly(t.clone().add(V3(0,-d,.01)),t);if(k==='front')fly(t.clone().add(V3(0,0,d)),t);if(k==='side')fly(t.clone().add(V3(d,0,0)),t);if(k==='top')fly(t.clone().add(V3(0,d,.01)),t);
+  if(k==='home')fly(homePos(),V3(0,2,0));
+  if(k==='focus'){const s=selected();if(!s.length)return;const b=new THREE.Box3();s.forEach(e=>b.expandByObject(e.root));const c=b.getCenter(V3()),r=Math.max(2,b.getSize(V3()).length());fly(c.clone().add(camera.position.clone().sub(orbit.target).normalize().multiplyScalar(r*1.6)),c)}}
+
+/* ================= events ================= */
+function setMode(m){S.mode=m;$$('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===m)));attachGizmo()}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-mode],[data-act],[data-sim],[data-cam],[data-tab],[data-x],[data-app],[data-d],[data-l],[data-c],[data-qa]');if(!b||b.disabled)return;
+  if(b.dataset.mode)setMode(b.dataset.mode);
+  if(b.dataset.cam)camView(b.dataset.cam);
+  if(b.dataset.tab)showTab(b.dataset.tab);
+  if(b.dataset.app){if(b.dataset.app!==S.appMode||S.session)setAppMode(b.dataset.app)}
+  if(b.dataset.sim)({play:simPlay,pause:simPause,resume:simResume,restart:simRestart,reset:simReset})[b.dataset.sim]();
+  if(b.dataset.x)expAction(b.dataset.x);
+  if(b.dataset.d&&b.tagName!=='INPUT')Discover.act(b.dataset.d);
+  if(b.dataset.l&&b.tagName!=='INPUT')Lesson.act(b.dataset.l);
+  if(b.dataset.c)Challenge.act(b.dataset.c);
+  if(b.dataset.qa){const [k,i]=b.dataset.qa.split('|');S.qAns[k]={i:+i};Lesson.render()}
+  const a=b.dataset.act;
+  if(a==='sheet')$('#dock').classList.toggle('open');
+  if(a==='dock'){if(matchMedia('(max-width:900px)').matches)$('#dock').classList.toggle('open');else{document.body.classList.toggle('dockoff');setTimeout(resize,30)}}
+  if(a==='exps')openExps();if(a==='undo')History.undo();if(a==='redo')History.redo();
+  if(a==='discover')Discover.start();if(a==='teach')setAppMode('guided');if(a==='tour')Tour.start();
+  if(a==='showhand')showHandAction();if(a==='explain')showTab('x');
+  if(a==='fs'){try{if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>document.body.classList.toggle('immersive'));else document.body.classList.toggle('immersive')}catch(_){document.body.classList.toggle('immersive')}}});
+document.addEventListener('change',ev=>{const t=ev.target;if(t.dataset&&t.dataset.d==='auto')Discover.act('auto')});
+document.addEventListener('input',ev=>{const t=ev.target;if(t.dataset&&t.dataset.l==='speed')Lesson.act('speed',t.value)});
+$('#multiBtn').addEventListener('click',()=>{S.multi=!S.multi;$('#multiBtn').setAttribute('aria-pressed',String(S.multi))});
+$('#tscale').addEventListener('input',e=>{S.ts=+e.target.value;$('#tsOut').textContent='×'+S.ts.toFixed(2)});
+$('#dur').addEventListener('change',e=>{S.dur=Math.max(0,+e.target.value||0)});
+window.addEventListener('keydown',ev=>{if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;const k=ev.key.toLowerCase();
+  if((ev.ctrlKey||ev.metaKey)&&k==='z'){ev.preventDefault();ev.shiftKey?History.redo():History.undo();return}
+  if((ev.ctrlKey||ev.metaKey)&&k==='y'){ev.preventDefault();History.redo();return}
+  if(ev.ctrlKey||ev.metaKey||ev.altKey)return;
+  if(Tour.active()){if(k==='escape')Tour.close();return}
+  if(k==='q')setMode('select');if(k==='w')setMode('translate');if(k==='e')setMode('rotate');if(k==='r')setMode('scale');
+  if((k==='delete'||k==='backspace')&&S.sel.length){if(S.appMode==='free'&&!S.session)userRemove(selected());ev.preventDefault()}
+  if(k==='escape')select(null);if(k==='h'&&S.sel.length)userVis(selected());if(k===' '){S.run==='running'?simPause():simResume();ev.preventDefault()}});
+document.addEventListener('fullscreenchange',()=>setTimeout(resize,60));
+let toastT=0;function toast(t){const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>el.style.display='none',2600)}
+function resize(){const w=stageEl.clientWidth,hh=stageEl.clientHeight;if(!w||!hh)return;renderer.setSize(w,hh);labelR.setSize(w,hh);camera.aspect=w/hh;camera.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(stageEl);resize();
+function homePos(){return stageEl.clientWidth<stageEl.clientHeight?V3(15,14,23):V3(11,9,15)}camera.position.copy(homePos());
+
+/* ================= saved experiments ================= */
+const store={kind:'local',db:null,uid:null,list:[]};
+const LS='rhr-lab-experiments-v1';
+function lsGet(){try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch(_){return {}}}
+function lsSet(o){try{localStorage.setItem(LS,JSON.stringify(o));return true}catch(_){return false}}
+(async()=>{try{if(!window.claude||!window.claude.use)return;const db=await window.claude.use('db');const user=await window.claude.use('user');const uid=user?await user.id():null;
+  if(db&&uid){store.kind='db';store.db=db;store.uid=uid;$('#storeNote').textContent='التخزين: حسابك (خاص بك)';if($('#expModal').classList.contains('open'))listExps()}}catch(_){}})();
+async function listExps(){let items=[];
+  if(store.kind==='db'){try{const snap=await store.db.collection('data/users/'+store.uid).get();items=snap.docs.filter(d=>d.id.startsWith('exp_')).map(d=>({id:d.id,...d.data()}))}catch(_){items=[]}}
+  else{const o=lsGet();items=Object.keys(o).map(id=>({id,...o[id]}))}
+  items.sort((a,b)=>(b.savedAt||0)-(a.savedAt||0));store.list=items;const L=$('#expList');
+  if(!items.length){L.innerHTML='<p class="note">لا توجد تجارب محفوظة بعد.</p>';return}
+  L.innerHTML=items.map(x=>`<div class="it${x.id===S.expId?' cur':''}"><div><b>${esc(x.name||'بدون اسم')}</b><small>${new Date(x.savedAt||0).toLocaleString('ar')}</small></div><button class="btn" data-open="${esc(x.id)}">فتح</button><button class="btn warn" data-del="${esc(x.id)}">حذف</button></div>`).join('')}
+$('#expList').addEventListener('click',async ev=>{const o=ev.target.closest('[data-open]'),d=ev.target.closest('[data-del]');
+  if(o){const x=store.list.find(i=>i.id===o.dataset.open);if(x){try{History.push();load(JSON.parse(x.scene));S.expId=x.id;$('#expName').value=x.name;closeExps();toast('فُتحت: '+x.name)}catch(_){toast('تعذّر فتح التجربة')}}}
+  if(d){const id=d.dataset.del;if(store.kind==='db'){try{await store.db.collection('data/users/'+store.uid).doc(id).delete()}catch(_){}}else{const m=lsGet();delete m[id];lsSet(m)}if(S.expId===id)S.expId=null;listExps()}});
+async function saveExp(asNew){const name=($('#expName').value||'').trim()||'تجربة بدون اسم';const id=(!asNew&&S.expId)||('exp_'+Date.now().toString(36));
+  const doc={name,savedAt:Date.now(),scene:JSON.stringify(serialize())};let ok=true;
+  if(store.kind==='db'){try{await store.db.collection('data/users/'+store.uid).doc(id).set(doc)}catch(err){ok=false;toast(err&&err.code==='quota_exceeded'?'المساحة ممتلئة: احذف تجارب قديمة':'تعذّر الحفظ في حسابك')}}
+  else{const m=lsGet();m[id]=doc;ok=lsSet(m);if(!ok)toast('تعذّر الحفظ في هذا المتصفح')}
+  if(ok){S.expId=id;toast('حُفظت: '+name);listExps()}}
+async function expAction(x){
+  if(x==='save')saveExp(false);if(x==='saveas')saveExp(true);if(x==='close')closeExps();
+  if(x==='new'){if(S.ents.size&&!S.confirmNew){S.confirmNew=true;toast('اضغط مرة أخرى: ستُفتح تجربة فارغة (المحفوظ لا يتأثر)');setTimeout(()=>S.confirmNew=false,3000);return}S.confirmNew=false;History.push();load({ents:[]},true);S.expId=null;$('#expName').value='تجربة بدون اسم';S.run='stopped';S.snap=null;S.t=0;updSim();closeExps()}
+  if(x==='revert'){const it=store.list.find(i=>i.id===S.expId);if(!it){toast('احفظ التجربة أولاً');return}History.push();load(JSON.parse(it.scene),true);toast('أُعيدت التجربة إلى حالتها المحفوظة');closeExps()}
+  if(x==='copy'){const t=JSON.stringify(serialize());$('#expJson').value=t;try{await navigator.clipboard.writeText(t);toast('نُسخت التجربة كنص')}catch(_){toast('حدّد النص في المربع وانسخه')}}
+  if(x==='paste'){try{const d=JSON.parse($('#expJson').value);if(!d||!Array.isArray(d.ents))throw 0;History.push();load(d);S.expId=null;closeExps();toast('فُتحت التجربة الملصقة')}catch(_){toast('النص الملصق ليس تجربة صالحة')}}}
+function openExps(){if(S.appMode!=='free'||S.session)setAppMode('free');$('#expModal').classList.add('open');listExps()}function closeExps(){$('#expModal').classList.remove('open')}
+$('#expModal').addEventListener('click',ev=>{if(ev.target.id==='expModal')closeExps()});
+
+/* =====================================================================
+   Modules added in v3 (all live inside start()):
+   UndoRedoManager · SceneHierarchy · FingerAnimationController · HandController (highlight, align)
+   CurrentVisualization (guide lines, focus) · TeachingEngine (Discover, Lesson, Assistant)
+   ExperimentManager (modes, Challenge, stage bar) · ResultsPanel · Tour
+   PhysicsEngine = plate/shape/Bloc/updateMagnetRigs/Bat/computeConductor/statusOf (above, no DOM access)
+   ===================================================================== */
+
+/* ================= UndoRedoManager ================= */
+const UndoRedoManager=(()=>{const UN=[],RE=[];let lastTouch=0,muted=0;
+  const snap=()=>{const s=serialize();return {s,sel:[...S.sel],j:JSON.stringify(s.ents)}};
+  function editable(){return S.appMode==='free'&&!S.session}
+  function push(){if(muted||!editable())return;const x=snap();lastTouch=performance.now();if(UN.length&&x.j===UN[UN.length-1].j)return;UN.push(x);if(UN.length>80)UN.shift();RE.length=0;upd()}
+  function touch(){if(performance.now()-lastTouch>800)push();lastTouch=performance.now()}
+  function restore(x){muted++;try{if(S.run==='running')simPause();load(x.s,true);S.sel=x.sel.filter(id=>S.ents.has(id));attachGizmo();renderPanel();refreshTargets()}finally{muted--}}
+  function undo(){if(!editable())return;if(!UN.length){toast('لا يوجد ما يمكن التراجع عنه');return}RE.push(snap());restore(UN.pop());upd();toast('تمّ التراجع')}
+  function redo(){if(!editable())return;if(!RE.length){toast('لا يوجد ما يمكن إعادته');return}UN.push(snap());restore(RE.pop());upd();toast('تمّت الإعادة')}
+  function upd(){const ok=editable();$('[data-act=undo]').disabled=!ok||!UN.length;$('[data-act=redo]').disabled=!ok||!RE.length}
+  function clear(){UN.length=0;RE.length=0;upd()}
+  return {push,touch,undo,redo,clear,upd,size:()=>[UN.length,RE.length]}})();
+const History=UndoRedoManager;
+
+/* ================= limits (keep the bench readable) ================= */
+const MAX={magnet:3,coil:3,rod:3,hand:2,arrowB:4,arrowV:4,arrowI:4,field:2,ammeter:3,voltmeter:3};
+function canAdd(t){const n=[...S.ents.values()].filter(e=>e.type===t).length;
+  if(n>=MAX[t]){toast(`الحد الأقصى ${MAX[t]} من «${DEF[t].name}» حتى تبقى التجربة واضحة. احذف عنصراً أو استخدم الموجود.`);return false}return true}
+
+/* ================= SceneHierarchy ================= */
+const SV=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${p}</svg>`;
+const ICON={eye:SV('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
+  eyeOff:SV('<path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6 0 10 7 10 7a17 17 0 0 1-3.2 3.9M6.6 6.6C3.8 8.3 2 12 2 12s4 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/>'),
+  lock:SV('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'),
+  copy:SV('<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>'),
+  reset:SV('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>'),
+  trash:SV('<path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15"/>')};
+function userRemove(list){History.push();for(const e of list)removeEntity(e.id)}
+function userVis(list,v){History.push();for(const e of list)setVis(e,v===undefined?!e.visible:v)}
+function resetEntity(e){History.push();const h=e.home;e.root.position.fromArray(h.pos);e.root.quaternion.fromArray(h.quat);e.root.scale.fromArray(h.scale);e.jump=true;toast('أُعيد «'+e.name+'» إلى موضعه الأصلي')}
+function toggleLock(e){History.push();e.locked=!e.locked;attachGizmo();renderPanel();toast(e.locked?'قُفل «'+e.name+'»: لا يتحرك حتى تفتح القفل':'فُتح قفل «'+e.name+'»')}
+function hierarchyPanel(body){
+  if(!S.ents.size){body.append(h('div',{class:'empty'},'لا عناصر في المختبر بعد.<br>اسحب أداة من «أدوات المختبر».'));return}
+  const l=h('div',{class:'hier'});
+  for(const e of S.ents.values()){const it=h('div',{class:'it'+(S.sel.includes(e.id)?' sel':'')+(e.visible?'':' off')});
+    const vb=h('button',{class:'btn ic','aria-label':e.visible?'إخفاء '+e.name:'إظهار '+e.name,title:e.visible?'إخفاء':'إظهار','aria-pressed':String(!e.visible)},e.visible?ICON.eye:ICON.eyeOff);
+    vb.addEventListener('click',()=>{userVis([e]);renderPanel()});
+    const nm=h('button',{class:'nm'});nm.innerHTML=`${esc(e.name)}<small>${esc(DEF[e.type].name)}${S.sel.includes(e.id)?' · محدد':''}${e.locked?' · مقفل':''}</small>`;
+    nm.addEventListener('click',ev=>{select(e.id,ev.shiftKey||S.multi);renderPanel()});
+    const acts=h('div',{class:'acts'});
+    const mk=(ic,label,fn,extra={})=>{const b=h('button',Object.assign({class:'btn ic','aria-label':label+' '+e.name,title:label},extra),ic);b.addEventListener('click',fn);acts.append(b)};
+    mk(ICON.lock,e.locked?'فتح القفل':'قفل',()=>toggleLock(e),{'aria-pressed':String(!!e.locked)});
+    mk(ICON.copy,'نسخ',()=>{dup([e]);renderPanel()});
+    mk(ICON.reset,'إعادة الضبط',()=>resetEntity(e));
+    mk(ICON.trash,'حذف',()=>{userRemove([e]);renderPanel()});
+    it.append(vb,nm,acts);l.append(it)}
+  body.append(l);
+  btns(body,[['حذف كل العناصر',()=>{if(S.confirmClear){userRemove([...S.ents.values()]);S.confirmClear=false;renderPanel()}else{S.confirmClear=true;setTimeout(()=>S.confirmClear=false,3000);toast('اضغط مرة أخرى خلال 3 ثوانٍ لحذف كل العناصر (يمكنك التراجع)')}},'warn']],true);
+  note(body,'إعادة الضبط تعيد العنصر إلى الموضع الذي أُضيف فيه. القفل يمنع تحريكه بالخطأ.')}
+
+/* ================= HandController: highlight, presets, alignment ================= */
+function installHighlight(e){const m=e.rig.mesh;if(!m)return;const mat=m.material;
+  const hl={uHL:{value:new Array(32).fill(0)},uHLCol:{value:new THREE.Color(0x38bdf8)}};
+  mat.onBeforeCompile=sh=>{sh.uniforms.uHL=hl.uHL;sh.uniforms.uHLCol=hl.uHLCol;
+    sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nuniform float uHL[32];\nvarying float vHL;')
+      .replace('#include <skinning_vertex>','#include <skinning_vertex>\nvHL=skinWeight.x*uHL[int(skinIndex.x)]+skinWeight.y*uHL[int(skinIndex.y)]+skinWeight.z*uHL[int(skinIndex.z)]+skinWeight.w*uHL[int(skinIndex.w)];');
+    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform vec3 uHLCol;\nvarying float vHL;')
+      .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ndiffuseColor.rgb=mix(diffuseColor.rgb,uHLCol,clamp(vHL,0.,1.)*0.35);\ntotalEmissiveRadiance+=uHLCol*clamp(vHL,0.,1.)*0.45;')};
+  mat.customProgramCacheKey=()=>'rhr-hl-1';mat.needsUpdate=true;
+  const idx={};m.skeleton.bones.forEach((b,i)=>idx[b.name]=i);e.rig.hl=hl;e.rig.boneIdx=idx}
+function highlightFinger(e,f,hex){if(!e||!e.rig||!e.rig.hl)return;const v=e.rig.hl.uHL.value;v.fill(0);
+  if(f){for(const bn of BN(f)){const i=e.rig.boneIdx[bn];if(i!==undefined)v[i]=/Metacarpal/.test(bn)?.5:1}e.rig.hl.uHLCol.value.set(hex)}}
+function presetProps(name){const P={};
+  if(name==='fist'){for(const f of ['index','middle','ring','little']){P[f+'.mcp']=85;P[f+'.pip']=100;P[f+'.dip']=65}P['thumb.cmcF']=35;P['thumb.mcp']=40;P['thumb.ip']=45}
+  if(name==='relaxed'){for(const f of ['index','middle','ring','little']){P[f+'.mcp']=18;P[f+'.pip']=25;P[f+'.dip']=12}P['thumb.mcp']=10}
+  return P}
+// staged rule pose: only the listed fingers take their exact rule direction, the others stay relaxed
+function rulePartial(e,keep){rulePose(e);const P=e.props.pose,rel=presetProps('relaxed');
+  for(const bn of Object.keys(P._aim)){const f=FINGERS.find(f=>bn.toLowerCase().startsWith(f));if(!keep.includes(f))delete P._aim[bn]}
+  for(const f of ['index','thumb','middle'])if(!keep.includes(f))for(const k in rel)if(k.startsWith(f+'.'))P[k]=rel[k];
+  if(!keep.includes('middle'))for(const f of ['ring','little'])for(const j of ['mcp','pip','dip'])P[f+'.'+j]=rel[f+'.'+j]||0;
+  applyPose(e)}
+// where the hand root must be so that index = B (component normal to v), thumb = v, middle = v x B: one world frame for all
+function computeAlign(e,target){const r=target.res;
+  let B=r&&r.Bw&&r.Bw.length()>.01?r.Bw.clone():null;if(!B){const m=nearestMagnet(target.root.position);if(!m)return {err:'لا يوجد مغناطيس في المختبر'};B=magnetB(m).dir.clone()}
+  const v=(r&&r.vrel&&r.vrel.length()>1e-4?r.vrel.clone():moveVec(target).clone()).normalize();B.normalize();
+  const Bp=B.clone().sub(v.clone().multiplyScalar(B.dot(v)));if(Bp.length()<1e-4)return {err:'الحركة موازية للمجال (v × B = 0): لا يتولد تيار، ولا تنطبق القاعدة'};
+  Bp.normalize();const I=V3().crossVectors(v,Bp);const i=HAND.info;
+  const Ms=new THREE.Matrix4().makeBasis(i.F,i.A,i.N),Mt=new THREE.Matrix4().makeBasis(Bp,v,I);
+  const q=new THREE.Quaternion().setFromRotationMatrix(Mt.multiply(Ms.transpose())).multiply(e.rig.model.quaternion.clone().invert());
+  const right=V3(1,0,0).applyQuaternion(camera.quaternion);right.y=0;if(right.lengthSq()<1e-6)right.set(1,0,0);right.normalize();
+  const want=target.root.getWorldPosition(V3()).add(right.multiplyScalar(5.5)).add(V3(0,1.2,0));
+  const pos=(e.root.position.distanceTo(target.root.position)>9||e.root.position.distanceTo(want)>4)?want:e.root.position.clone();
+  return {q,pos,B:Bp,v,I}}
+function showHandFor(h,t,opts={}){const a=computeAlign(h,t);if(a.err){toast(a.err);return false}
+  h.props.target=t.id;h.props.guides=true;h.props.arrows=true;h.props.arrowOnly=null;
+  FingerAnim.to(h,e=>rulePose(e),{dur:1,stagger:.08});FingerAnim.rootTo(h,a.q,opts.pos||a.pos,1.3);return true}
+function showHandAction(){
+  if(S.session==='challenge'&&Challenge.hidden()){toast('أجب أولاً، ثم استخدم الكف للتحقق من إجابتك');return}
+  const t=activeConductor()||conductors()[0];
+  if(!t||!magnets().length){toast('أضف مغناطيساً وموصلاً (أو ملفاً) أولاً ليحسب المحرك الاتجاهات');return}
+  let hnd=[...S.ents.values()].find(e=>e.type==='hand'&&e.rig&&e.visible);
+  if(!hnd){if(!HAND.ready){toast('نموذج اليد ما زال يُحمّل…');return}if(!canAdd('hand'))return;History.push();hnd=addEntity('hand',{pos:t.root.position.clone().add(V3(5.5,1.2,0)).toArray()})}
+  else History.push();
+  if(hnd.locked){toast('اليد مقفلة. افتح القفل من «العناصر» أولاً');return}
+  if(showHandFor(hnd,t)){select(hnd.id);toast('السبابة ← B · الإبهام ← v · الوسطى ← I، محسوبة من محرك الفيزياء')}}
+
+/* ================= FingerAnimationController ================= */
+const FingerAnim=(()=>{const jobs=new Map();
+  const cap=e=>{const o={};for(const bn in e.rig.bones)o[bn]=e.rig.bones[bn].quaternion.clone();return o};
+  const order=bn=>bn.startsWith('Index')?0:bn.startsWith('Middle')?1:bn.startsWith('Ring')?2:bn.startsWith('Little')?3:bn.startsWith('Thumb')?4:0;
+  const ease=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+  function to(e,makeTarget,{dur=1.2,stagger=.12,done}={}){if(!e||!e.rig)return;const from=cap(e);makeTarget(e);const target=cap(e);
+    for(const bn in from)e.rig.bones[bn].quaternion.copy(from[bn]);jobs.set(e.id,{e,from,target,t:0,dur,stagger,done})}
+  function rootTo(e,q,pos,dur=1.2){e.rootJob={q0:e.root.quaternion.clone(),q1:q.clone(),p0:e.root.position.clone(),p1:(pos||e.root.position).clone(),t:0,dur}}
+  function update(dt){
+    for(const [id,j] of jobs){if(!S.ents.has(id)||!j.e.rig){jobs.delete(id);continue}j.t+=dt;let all=true;
+      for(const bn in j.target){const k=order(bn);let u=(j.t-k*j.stagger)/j.dur;if(u<1)all=false;u=Math.max(0,Math.min(1,u));j.e.rig.bones[bn].quaternion.slerpQuaternions(j.from[bn],j.target[bn],ease(u))}
+      if(all){jobs.delete(id);applyPose(j.e);j.done&&j.done()}}
+    for(const e of S.ents.values()){const r=e.rootJob;if(!r)continue;r.t+=dt;const u=Math.min(1,r.t/r.dur),k=ease(u);
+      e.root.quaternion.slerpQuaternions(r.q0,r.q1,k);e.root.position.lerpVectors(r.p0,r.p1,k);e.jump=true;if(u>=1)e.rootJob=null}}
+  return {to,rootTo,update,busy:e=>jobs.has(e.id)||!!e.rootJob,cancel:e=>{jobs.delete(e.id);e.rootJob=null}}})();
+
+/* ================= CurrentVisualization helpers: focus box, guide lines ================= */
+const Focus=(()=>{let box=null,lab=null,target=null,t=0;
+  function set(e,text){clear();if(!e)return;target=e;box=new THREE.BoxHelper(e.root,0xfde047);box.material.depthTest=false;box.material.transparent=true;box.renderOrder=6;scene.add(box);
+    if(text){lab=mkLabel('◉ '+text,'focus');scene.add(lab)}}
+  function clear(){if(box){scene.remove(box);box.geometry.dispose()}if(lab)scene.remove(lab);box=lab=target=null}
+  function update(dt){if(!box)return;if(!target||!S.ents.has(target.id)){clear();return}t+=dt;box.setFromObject(target.root);box.material.opacity=.45+.45*Math.sin(t*5);box.visible=target.visible;
+    if(lab){const bb=new THREE.Box3().setFromObject(target.root);lab.position.set((bb.min.x+bb.max.x)/2,bb.max.y+.45,(bb.min.z+bb.max.z)/2);lab.userData.want=target.visible}}
+  return {set,clear,update,get:()=>target}})();
+const Guides=(()=>{const keys=['B','V','I'];const lines=keys.map(k=>{const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints([V3(),V3()]),new THREE.LineDashedMaterial({color:COL[k],dashSize:.22,gapSize:.14,depthTest:false,transparent:true}));
+    l.renderOrder=7;l.frustumCulled=false;l.visible=false;scene.add(l);return l});
+  function update(){const hd=[...S.ents.values()].find(e=>e.type==='hand'&&e.visible&&e.rig&&e.props.guides&&e.props.arrows);
+    const t=hd?resolveTarget(hd):null;if(!hd||!t||!t.res||!t.res.inAny||!t.visible){lines.forEach(l=>l.visible=false);return}
+    const r=t.res,o=r.mid.clone().add(V3(0,.25,0));const tri=t.tri;
+    const end=k=>tri&&tri[k].g.visible?tri[k].head.getWorldPosition(V3()):o;
+    const st={B:hd.rig.aI.head.getWorldPosition(V3()),V:hd.rig.aT.head.getWorldPosition(V3()),I:hd.rig.aM.head.getWorldPosition(V3())};
+    lines.forEach((l,i)=>{const k=keys[i];if(k==='I'&&!r.Idir){l.visible=false;return}l.geometry.setFromPoints([st[k],end(k)]);l.computeLineDistances();l.visible=true})}
+  return {update}})();
+
+/* ================= TeachingEngine: finger facts ================= */
+const FINFO={
+  index:{name:'السبابة',role:'اتجاه المجال المغناطيسي B',col:'#34d399',hex:0x34d399,
+    why:'تُمدّ السبابة باتجاه المجال، أي من القطب الشمالي N إلى القطب الجنوبي S بين قطبي المغناطيس.'},
+  thumb:{name:'الإبهام',role:'اتجاه حركة الموصل v',col:'#f472b6',hex:0xf472b6,
+    why:'يُوجَّه الإبهام باتجاه حركة الموصل بالنسبة إلى المغناطيس، عمودياً على السبابة.'},
+  middle:{name:'الإصبع الأوسط',role:'اتجاه التيار المستحث I',col:'#fbbf24',hex:0xfbbf24,
+    why:'يُثنى الأوسط عمودياً على راحة اليد، فيشير إلى اتجاه التيار الاصطلاحي في الموصل، وهو اتجاه v × B؛ لأن القوة على الشحنة الموجبة F = q(v × B).'}};
+function presentQuat(hd){const i=HAND.info;const R=V3(1,0,0).applyQuaternion(camera.quaternion),Up=V3(0,1,0).applyQuaternion(camera.quaternion),Z=V3(0,0,1).applyQuaternion(camera.quaternion);
+  // index -> screen left, thumb -> screen up, middle -> toward the viewer (a right hand seen as in the textbook figure)
+  const Mt=new THREE.Matrix4().makeBasis(R.clone().negate(),Up,Z),Ms=new THREE.Matrix4().makeBasis(i.F,i.A,i.N);
+  const q=new THREE.Quaternion().setFromRotationMatrix(Mt.multiply(Ms.transpose()));
+  q.premultiply(new THREE.Quaternion().setFromAxisAngle(Up,.45));return q.multiply(hd.rig.model.quaternion.clone().invert())}
+function flyToObj(e,distK=1.7){const b=new THREE.Box3().setFromObject(e.root);const c=b.getCenter(V3()),r=Math.max(2.5,b.getSize(V3()).length());
+  const dir=camera.position.clone().sub(orbit.target).normalize();fly(c.clone().add(dir.multiplyScalar(r*distK)),c)}
+function presentPos(hd){const t=bestTarget();if(!t)return hd.root.position.clone();const right=V3(1,0,0).applyQuaternion(camera.quaternion);right.y=0;if(right.lengthSq()<1e-6)right.set(1,0,0);right.normalize();return t.root.getWorldPosition(V3()).add(right.multiplyScalar(5.5)).add(V3(0,1.2,0))}
+function flyToPair(t,p){const b=new THREE.Box3().setFromObject(t.root).expandByPoint(p.clone().add(V3(0,1.5,0))).expandByPoint(p.clone().add(V3(0,-1.5,0)));const c=b.getCenter(V3()),r=Math.max(4,b.getSize(V3()).length());const dir=camera.position.clone().sub(orbit.target).normalize();fly(c.clone().add(dir.multiplyScalar(r*1.25)),c)}
+function bestTarget(){const t=activeConductor()||conductors()[0];return t&&magnets().length?t:null}
+
+/* ================= Lesson panel renderer (shared) ================= */
+function lessonUI(html){const L=$('#lesson');L.hidden=false;L.innerHTML=html;resize()}
+function hideLesson(){const L=$('#lesson');L.hidden=true;L.innerHTML='';resize()}
+function qBlock(q,key){if(!q)return '';const ans=S.qAns&&S.qAns[key];
+  return `<div class="q"><p>سؤال فهم: ${esc(q.p)}</p><div class="opts">${q.o.map((o,i)=>`<button class="btn" data-qa="${key}|${i}" aria-pressed="${ans&&ans.i===i}">${esc(o[0])}</button>`).join('')}</div>${ans?`<p class="fb ${q.o[ans.i][1]?'ok':'bad'}">${q.o[ans.i][1]?'✓ ':'✗ '}${esc(q.o[ans.i][2])}</p>`:''}</div>`}
+
+/* ================= TeachingEngine: «اكتشف قاعدة الكف اليمنى» ================= */
+const Discover=(()=>{let st=null;
+  const PH=[{id:'appear',t:'ظهور اليد',dur:2.6},{id:'open',t:'فتح الأصابع',dur:3},{id:'index',t:'السبابة',dur:7},{id:'thumb',t:'الإبهام',dur:7},{id:'middle',t:'الوسطى',dur:7},{id:'final',t:'الوضعية النهائية',dur:9}];
+  function start(){if(!HAND.ready){toast('نموذج اليد ما زال يُحمّل…');return}
+    if(S.appMode!=='free')setAppMode('free');endSessions();
+    let hd=selected().find(e=>e.type==='hand'&&e.rig)||[...S.ents.values()].find(e=>e.type==='hand'&&e.rig);
+    if(!hd){if(!canAdd('hand'))return;History.push();const t=bestTarget();const p=t?t.root.getWorldPosition(V3()).add(V3(5.5,1.2,0)):V3(0,3.4,3);hd=addEntity('hand',{pos:p.toArray()})}
+    if(!hd.visible)setVis(hd,true);hd.locked=false;
+    st={hd,i:0,t:0,paused:false,auto:true};S.session='discover';History.upd();select(hd.id);go(0)}
+  function stop(){if(!st)return;const hd=st.hd;highlightFinger(hd,null);hd.props.arrowOnly=null;Focus.clear();st=null;S.session=null;hideLesson();History.upd();renderStagebar(true)}
+  function go(i){if(!st)return;st.i=Math.max(0,Math.min(PH.length-1,i));st.t=0;enter(PH[st.i].id);render();renderStagebar(true)}
+  function linkFor(id){const m=magnets()[0],t=bestTarget();
+    if(id==='index'){if(m){m.props.lines=true;m.lines.fg.visible=true;Focus.set(m,'المجال B: من N إلى S');return 'انظر إلى المغناطيس المضاء: خطوطه الخضراء هي اتجاه السبابة.'}return 'أضف مغناطيساً إلى المختبر لترى المجال الذي تمثله السبابة.'}
+    if(!t)return 'أضف موصلاً أو ملفاً داخل مجال المغناطيس لترى ما يمثله هذا الإصبع.';
+    if(id==='thumb'){Focus.set(t,'الموصل: حركته v');return `انظر إلى «${t.name}» المضاء: اتجاه حركته هو اتجاه الإبهام.`}
+    Focus.set(t,'التيار المستحث I في الموصل');return `في «${t.name}» يسري التيار المستحث بالاتجاه الذي تشير إليه الوسطى.`}
+  function enter(id){const hd=st.hd;FingerAnim.cancel(hd);highlightFinger(hd,null);Focus.clear();hd.props.guides=false;hd.props.labels=false;st.link='';
+    if(id==='appear'){hd.props.arrows=false;hd.props.pose=presetProps('fist');applyPose(hd);const q=presentQuat(hd);const pp=presentPos(hd);hd.root.position.copy(pp);
+      hd.root.quaternion.copy(q.clone().premultiply(new THREE.Quaternion().setFromAxisAngle(V3(0,1,0),-.9)));FingerAnim.rootTo(hd,q,pp,2.2);setTimeout(()=>flyToObj(hd,1.6),50)}
+    if(id==='open'){hd.props.arrows=false;FingerAnim.to(hd,e=>{e.props.pose={};applyPose(e)},{dur:1.4,stagger:.22})}
+    if(id==='index'||id==='thumb'||id==='middle'){const keep=id==='index'?['index']:id==='thumb'?['index','thumb']:['index','thumb','middle'];
+      FingerAnim.to(hd,e=>rulePartial(e,keep),{dur:1.3,stagger:.1});highlightFinger(hd,id,FINFO[id].hex);
+      hd.props.arrows=true;hd.props.arrowOnly=keep;hd.props.labels=false;st.link=linkFor(id)}
+    if(id==='final'){hd.props.arrows=true;hd.props.arrowOnly=null;hd.props.labels=false;const t=bestTarget();
+      if(t){const a=computeAlign(hd,t);if(!a.err){hd.props.target=t.id;hd.props.guides=true;FingerAnim.to(hd,e=>rulePose(e),{dur:1});FingerAnim.rootTo(hd,a.q,a.pos,1.8);flyToPair(t,a.pos);st.link=`الخطوط المتقطعة تربط كل إصبع بالسهم المقابل له على «${t.name}»: الأخضر للمجال، والوردي للحركة، والأصفر للتيار. حرّك الموصل أو اعكس المغناطيس ثم اضغط «اعرض الكف» لترى اليد تتبع الحساب.`}
+        else{FingerAnim.to(hd,e=>rulePose(e),{dur:1});st.link=a.err}}
+      else{FingerAnim.to(hd,e=>rulePose(e),{dur:1});st.link='أضف مغناطيساً وموصلاً، ثم اضغط «اعرض الكف» لتنطبق هذه الوضعية على تجربتك.'}}}
+  function render(){if(!st)return;const p=PH[st.i];const f=FINFO[p.id];
+    const txt={appear:'هذه يد بشرية يمنى ثلاثية الأبعاد. سنفتح أصابعها ثم نتعرف على وظيفة ثلاثة منها في قاعدة الكف اليمنى.',
+      open:'تنفتح الأصابع تدريجياً، كل إصبع بمفاصله الثلاثة. لاحظ أن الإبهام يتحرك مستقلاً عن بقية الأصابع.',
+      final:'الوضعية النهائية: السبابة والإبهام والوسطى متعامدة مثنى مثنى. السبابة ← المجال B، والإبهام ← الحركة v، والوسطى ← التيار I.'}[p.id];
+    lessonUI(`<div class="lhead"><span class="k">اكتشف قاعدة الكف اليمنى · ${st.i+1} من ${PH.length}</span><b>${esc(p.t)}</b><button class="btn ic x" data-d="close" aria-label="إغلاق العرض">×</button></div>
+      ${f?`<div class="fcard"><span class="sw" style="background:${f.col}"></span><div><b>${esc(f.name)}</b> ← ${esc(f.role)}<br>${esc(f.why)}<br><span class="note">${esc(st.link||'')}</span></div></div>`:`<p class="ltext">${esc(txt)}</p>${st.link?`<p class="note">${esc(st.link)}</p>`:''}`}
+      <div class="lctl"><button class="btn" data-d="prev" ${st.i?'':'disabled'}>السابق</button><button class="btn pri" data-d="next" ${st.i<PH.length-1?'':'disabled'}>التالي</button>
+      <button class="btn" data-d="replay">إعادة الحركة</button><button class="btn" data-d="pause">${st.paused?'متابعة':'إيقاف الحركة'}</button>
+      <label><input type="checkbox" data-d="auto" ${st.auto?'checked':''}> تشغيل تلقائي</label>
+      <span class="note">اختر إصبعاً:</span><button class="btn" data-d="f:index">السبابة</button><button class="btn" data-d="f:thumb">الإبهام</button><button class="btn" data-d="f:middle">الوسطى</button>
+      <button class="btn" data-d="close">إنهاء العرض</button></div>`)}
+  function act(a){if(!st)return;
+    if(a==='close'){stop();return}if(a==='next')go(st.i+1);if(a==='prev')go(st.i-1);if(a==='replay')go(0);
+    if(a==='pause'){st.paused=!st.paused;S.animSpeed=st.paused?0:1;render()}
+    if(a==='auto'){st.auto=!st.auto;render()}
+    if(a.startsWith('f:'))go(PH.findIndex(p=>p.id===a.slice(2)))}
+  function tick(dt){if(!st||st.paused)return;if(!S.ents.has(st.hd.id)){stop();return}st.t+=dt;if(st.auto&&st.t>PH[st.i].dur&&st.i<PH.length-1)go(st.i+1)}
+  return {start,stop,act,tick,active:()=>!!st,phases:()=>PH.map((p,i)=>({t:p.t,on:st&&i===st.i,done:st&&i<st.i,go:()=>go(i)}))}})();
+
+/* ================= TeachingEngine: «علّمني من الصفر» ================= */
+const Lesson=(()=>{let st=null;
+  const base=()=>({ents:[
+    {id:'Lm',type:'magnet',name:'المغناطيس',pos:[0,2.6,0],props:{lines:false}},
+    {id:'Lr',type:'rod',name:'الموصل',pos:[-5.5,2.6,0],quat:[0,.7071068,0,.7071068],props:{len:3,motion:false,move:'+x',speed:.5,travel:11,mode:'loop',triad:false}},
+    {id:'Lv',type:'voltmeter',name:'جهاز القوة الدافعة',pos:[-3.5,.65,5.5],quat:[0,-.2588,0,.9659],props:{target:'Lr'},visible:false},
+    {id:'Lb',type:'arrowB',name:'سهم المجال',pos:[0,2.6,1.1],props:{link:'probe',len:1.1},visible:false},
+    {id:'Lh',type:'hand',name:'الكف اليمنى',pos:[5.5,3.6,3],visible:false},
+    {id:'Lc',type:'coil',name:'الملف',pos:[-6.5,2.6,0],props:{motion:false,move:'+x',speed:.5,travel:13,mode:'loop',N:10,triad:false},visible:false}],ts:.25,dur:0});
+  const E=id=>S.ents.get(id);
+  const show=(ids)=>{for(const e of S.ents.values())setVis(e,ids.includes(e.id))};
+  const run=()=>{S.run='stopped';simPlay()};
+  const camFront=(t=V3(0,2.4,0),d=V3(2.5,3.5,13))=>fly(t.clone().add(d),t);
+  const iName=()=>{const r=E('Lr').res;const d=r&&r.Idir?r.Idir:V3().crossVectors(moveVec(E('Lr')),magnetB(E('Lm')).dir);return dirName(d)};
+  const ST=[
+    {t:'المغناطيس وقطباه',g:'تتعرف على قطبي المغناطيس N وS.',x:'هذا مغناطيس على شكل حرف C. القطب الشمالي N (الأحمر) في الأعلى، والقطب الجنوبي S (الأزرق) في الأسفل، وبينهما فجوة سنضع فيها الموصل.',
+      enter(){show(['Lm']);Focus.set(E('Lm'),'القطبان N و S');camFront()}},
+    {t:'المجال المغناطيسي',g:'تعرف اتجاه المجال بين القطبين.',x:'خطوط المجال تخرج من القطب الشمالي وتدخل القطب الجنوبي. بين القطبين يكون المجال منتظماً تقريباً ويتجه من N إلى S، أي إلى الأسفل هنا. السهم الأخضر يقيس المجال في موضعه.',
+      enter(){show(['Lm','Lb']);const m=E('Lm');m.props.lines=true;m.lines.fg.visible=true;Focus.set(E('Lb'),'سهم المجال B');camFront()},
+      q:{p:'بين قطبي المغناطيس يتجه المجال من:',o:[['N إلى S',true,'صحيح: خارج المغناطيس تتجه خطوط المجال من الشمالي إلى الجنوبي.'],['S إلى N',false,'ليس صحيحاً: خارج المغناطيس تتجه الخطوط من N إلى S.']]}},
+    {t:'الموصل المستقيم',g:'تتعرف على الموصل الذي سنحركه.',x:'هذا موصل نحاسي مستقيم فيه شحنات حرة. وهو الآن ساكن وخارج الفجوة، فلا تؤثر فيه قوة مغناطيسية.',
+      enter(){show(['Lm','Lr']);const m=E('Lm');m.props.lines=true;m.lines.fg.visible=true;Focus.set(E('Lr'),'الموصل (ساكن)');camFront(V3(-2.5,2.4,0))}},
+    {t:'الحركة داخل المجال',g:'ترى متى تتولد قوة دافعة مستحثة.',x:'عندما يتحرك الموصل داخل المجال تتأثر شحناته بالقوة F = q(v × B)، فتتجمع على طرفيه وتظهر قوة دافعة مستحثة ε. راقب جهاز القياس: يتحرك مؤشره فقط عندما يقطع الموصل خطوط المجال.',
+      enter(){show(['Lm','Lr','Lv']);const m=E('Lm');m.props.lines=true;m.lines.fg.visible=true;E('Lr').props.motion=true;Focus.set(E('Lv'),'جهاز القياس');camFront(V3(-1,1.8,1.5));run()},
+      q:{p:'متى تظهر قراءة على جهاز القياس؟',o:[['عندما يتحرك الموصل قاطعاً خطوط المجال',true,'صحيح: الحث يحتاج حركة نسبية تقطع خطوط المجال.'],['عندما يكون الموصل ساكناً بين القطبين',false,'لا: الشحنات في الموصل الساكن لا تتأثر بقوة F = q(v × B) لأن v = 0.'],['في أي موضع حتى خارج المجال',false,'لا: خارج المجال B ≈ 0، فلا قوة دافعة تُذكر.']]}},
+    {t:'تعرّف على الكف اليمنى',g:'تعرف وظيفة السبابة والإبهام والوسطى.',x:'السبابة ← المجال B · الإبهام ← الحركة v · الوسطى ← التيار المستحث I. الأصابع الثلاثة متعامدة مثنى مثنى، ولكل إصبع لون سهمه.',
+      enter(){show(['Lm','Lr','Lh']);const hd=E('Lh');if(!hd.rig)return;hd.props.pose=presetProps('fist');applyPose(hd);hd.props.arrows=false;
+        hd.root.position.set(1,4.2,4.5);hd.root.quaternion.copy(presentQuat(hd));flyToObj(hd,1.8);st.ev=[[.3,()=>FingerAnim.to(hd,e=>{e.props.pose={};applyPose(e)},{dur:1.2,stagger:.18})],
+          ...['index','thumb','middle'].map((f,i)=>[2.6+i*2.8,()=>{FingerAnim.to(hd,e=>rulePartial(e,['index','thumb','middle'].slice(0,i+1)),{dur:1.1});highlightFinger(hd,f,FINFO[f].hex);hd.props.arrows=true;hd.props.arrowOnly=['index','thumb','middle'].slice(0,i+1);hd.props.labels=false}]),
+          [11.5,()=>{highlightFinger(hd,null);hd.props.arrowOnly=null;hd.props.labels=false}]]}},
+    {t:'تطبيق القاعدة',g:'تحدد اتجاه التيار المستحث بالقاعدة.',x:'',dyn:()=>`المجال ${dirName(magnetB(E('Lm')).dir)} (السبابة)، والموصل يتحرك ${dirName(moveVec(E('Lr')))} (الإبهام)، فتشير الوسطى إلى ${iName()}: هذا اتجاه التيار في الموصل، وهو اتجاه v × B.`,
+      enter(){show(['Lm','Lr','Lv','Lh']);const r=E('Lr'),hd=E('Lh');r.props.motion=true;r.props.triad=true;r.root.position.set(-1.2,2.6,0);
+        const m=E('Lm');m.props.lines=true;m.lines.fg.visible=true;run();camFront(V3(1.5,2.6,0),V3(2,4,14));
+        st.ev=[[.15,()=>{if(hd.rig)showHandFor(hd,r,{pos:V3(5.2,3.6,2.5)})}]]},
+      q:()=>{const c=iName(),opp=dirName(V3().crossVectors(moveVec(E('Lr')),magnetB(E('Lm')).dir).negate()),bd=dirName(magnetB(E('Lm')).dir);
+        return {p:'إلى أين يشير الإصبع الأوسط (التيار) في هذه الحالة؟',o:[[c,true,'صحيح: v × B يعطي هذا الاتجاه، وهو ما تشير إليه الوسطى.'],[opp,false,'هذا عكس الاتجاه الصحيح، وهو ما تعطيه اليد اليسرى.'],[bd,false,'هذا اتجاه المجال (السبابة)، والتيار عمودي عليه.']]}}},
+    {t:'عكس اتجاه الحركة',g:'ترى أثر عكس الحركة في التيار.',x:'',dyn:()=>`عكسنا اتجاه الحركة إلى ${dirName(moveVec(E('Lr')))}. أدارت اليد الإبهام معها، فصارت الوسطى تشير إلى ${iName()}: انعكس التيار.`,
+      enter(){show(['Lm','Lr','Lv','Lh']);const r=E('Lr'),hd=E('Lh');r.props.move='-x';r.props.motion=true;r.props.triad=true;r.root.position.set(1.2,2.6,0);
+        const m=E('Lm');m.props.lines=true;m.lines.fg.visible=true;run();camFront(V3(1.5,2.6,0),V3(2,4,14));
+        st.ev=[[.15,()=>{if(hd.rig)showHandFor(hd,r,{pos:V3(5.2,3.6,2.5)})}]]},
+      q:{p:'إذا عكسنا اتجاه الحركة فقط وبقي المجال كما هو، فإن التيار:',o:[['ينعكس',true,'صحيح: v تغيّرت إلى −v، فيصبح v × B معاكساً.'],['لا يتغير',false,'لا: اتجاه التيار يعتمد على v × B، وعكس v يعكسه.'],['يصبح صفراً',false,'لا: ما دام الموصل يقطع خطوط المجال يتولد تيار.']]}},
+    {t:'الملف وقانون فاراداي',g:'ترى أن تغيّر الفيض يولّد التيار في الملف.',x:'في الملف نستخدم ε = −N dΦ/dt. عندما يدخل الملف المجال يزداد الفيض، فيتولد تيار يعاكس الزيادة (قانون لنز). وعندما يصبح كله داخل المجال المنتظم يكاد الفيض لا يتغير، فلا يتولد تيار تقريباً. راقب الرسم في «النتائج».',
+      enter(){show(['Lm','Lc']);const c=E('Lc');c.props.motion=true;const m=E('Lm');m.props.lines=true;m.lines.fg.visible=true;run();camFront(V3(-1,2.6,0),V3(3,6,13));select(c.id);showTab('r')},
+      q:{p:'عندما يكون الملف كله داخل المجال المنتظم ويتحرك بسرعة ثابتة:',o:[['لا يتولد تيار تقريباً',true,'صحيح: الفيض شبه ثابت، و ε = −N dΦ/dt ≈ 0.'],['يتولد أكبر تيار',false,'لا: أكبر تيار عند دخول الملف أو خروجه، حين يتغير الفيض بسرعة.']]}}];
+  function start(){S.session='lesson';st={i:0,paused:false,speed:1,ev:[],t:0};S.qAns={};History.upd();go(0)}
+  function stop(){if(!st)return;st=null;S.session=null;Focus.clear();hideLesson();S.animSpeed=1;History.upd()}
+  function go(i){if(!st)return;st.i=Math.max(0,Math.min(ST.length-1,i));st.t=0;st.ev=[];st.paused=false;S.animSpeed=st.speed;Focus.clear();
+    S.run='stopped';updSim();load(base(),true);S.ts=.25*st.speed;$('#tscale').value=S.ts;$('#tsOut').textContent='×'+S.ts.toFixed(2);
+    S.sel=[];attachGizmo();ST[st.i].enter();render();renderStagebar(true)}
+  function render(){if(!st)return;const s=ST[st.i];const q=typeof s.q==='function'?s.q():s.q;
+    lessonUI(`<div class="lhead"><span class="k">علّمني من الصفر · المرحلة ${st.i+1} من ${ST.length}</span><b>${esc(s.t)}</b><button class="btn ic x" data-l="end" aria-label="إنهاء الدرس">×</button></div>
+      <p class="lgoal">الهدف: ${esc(s.g)}</p><p class="ltext" id="lText">${esc(s.dyn?s.dyn():s.x)}</p>${qBlock(q,'L'+st.i)}
+      <div class="lctl"><button class="btn" data-l="prev" ${st.i?'':'disabled'}>السابق</button><button class="btn pri" data-l="next">${st.i<ST.length-1?'التالي':'إنهاء والانتقال إلى التجربة الحرة'}</button>
+      <button class="btn" data-l="replay">إعادة المشهد</button><button class="btn" data-l="pause">${st.paused?'متابعة':'إيقاف مؤقت'}</button>
+      <label>سرعة الشرح <input type="range" min="0.5" max="1.5" step="0.25" value="${st.speed}" data-l="speed" aria-label="سرعة الشرح" style="width:90px"></label>
+      <button class="btn" data-l="end">إنهاء الدرس</button></div>`)}
+  function act(a,val){if(!st)return;
+    if(a==='next'){if(st.i<ST.length-1)go(st.i+1);else setAppMode('free')}
+    if(a==='prev')go(st.i-1);if(a==='replay')go(st.i);if(a==='end')setAppMode('free');
+    if(a==='pause'){st.paused=!st.paused;S.animSpeed=st.paused?0:st.speed;if(st.paused)simPause();else simResume();render()}
+    if(a==='speed'){st.speed=+val;if(!st.paused)S.animSpeed=st.speed;S.ts=.25*st.speed;$('#tscale').value=S.ts;$('#tsOut').textContent='×'+S.ts.toFixed(2)}}
+  function tick(dt){if(!st||st.paused)return;st.t+=dt*st.speed;for(const ev of st.ev)if(!ev.done&&st.t>=ev[0]){ev.done=true;ev[1]()}
+    const s=ST[st.i];if(s.dyn){const el=$('#lText');const t=s.dyn();if(el&&el.textContent!==t)el.textContent=t}}
+  return {start,stop,act,tick,render,active:()=>!!st,stages:()=>ST.map((s,i)=>({t:s.t,on:st&&i===st.i,done:st&&i<st.i,go:()=>go(i)}))}})();
+
+/* ================= ExperimentManager: challenge mode ================= */
+const Challenge=(()=>{let st=null;const DK=['+x','-x','+y','-y','+z','-z'];
+  const opp=k=>(k[0]==='+'?'-':'+')+k[1];const keyOf=v=>{for(const k of DK)if(v.dot(V3(...AX[k]))>.96)return k;return null};
+  const ARW={'+x':'→','-x':'←','+y':'↑','-y':'↓','+z':'⊙','-z':'⊗',none:'لا تيار'};
+  const rnd=a=>a[Math.floor(Math.random()*a.length)];
+  function start(){S.session='challenge';st={score:0,total:0};History.upd();newCase()}
+  function stop(){if(!st)return;st=null;S.session=null;hideLesson();Focus.clear();History.upd()}
+  function newCase(){const bk=rnd(DK),B=V3(...AX[bk]);const par=Math.random()<.15;
+    const perp=DK.filter(k=>Math.abs(V3(...AX[k]).dot(B))<.5);const vk=par?rnd([bk,opp(bk)]):rnd(perp);const v=V3(...AX[vk]);
+    let rod=V3().crossVectors(v,B);if(rod.length()<.5)rod=V3(...AX[rnd(perp)]);rod.normalize();
+    const ik=par?'none':keyOf(V3().crossVectors(v,B));
+    // magnet frame: local y = -B, local z = rod direction (keeps the C-yoke clear of the moving rod)
+    const ly=B.clone().negate(),lz=rod.clone(),lx=V3().crossVectors(ly,lz);const mq=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(lx,ly,lz));
+    const rq=new THREE.Quaternion().setFromUnitVectors(V3(1,0,0),rod);const c=V3(0,3,0);
+    const start=par?c.clone().addScaledVector(v,-.45):c.clone().addScaledVector(v,-4.4);
+    st.c={bk,vk,ik,start:start.toArray(),par};st.ans={B:null,v:null,I:null};st.phase='watch';st.res=null;
+    S.run='stopped';updSim();
+    load({ents:[{id:'Cm',type:'magnet',name:'مغناطيس الحالة',pos:c.toArray(),quat:mq.toArray(),props:{lines:false}},
+      {id:'Cr',type:'rod',name:'موصل الحالة',pos:start.toArray(),quat:rq.toArray(),props:{len:3,move:vk,speed:.5,travel:par?.9:8.8,mode:'once',motion:true,triad:false}}],ts:.3,dur:0},true);
+    S.ts=.3;$('#tscale').value=.3;$('#tsOut').textContent='×0.30';
+    fly(c.clone().add(V3(0,1.5,15)),c);S.sel=[];attachGizmo();simPlay();render();renderStagebar(true)}
+  function watch(){const r=S.ents.get('Cr');if(!r)return;r.root.position.fromArray(st.c.start);r.jump=true;r.props.motion=true;r.trav=0;r.dirSign=1;S.run='stopped';simPlay()}
+  function check(){const a=st.ans;if(!a.B||!a.v||!a.I){toast('حدّد اتجاه المجال والحركة والتيار أولاً');return}
+    st.phase='done';st.total++;const c=st.c;const ok={B:a.B===c.bk,v:a.v===c.vk,I:a.I===c.ik};if(ok.B&&ok.v&&ok.I)st.score++;
+    const why=[];
+    why.push(ok.B?'✓ المجال: صحيح، من N إلى S.':a.B===opp(c.bk)?'✗ المجال: عكستَ الاتجاه. خارج المغناطيس يتجه المجال من القطب الشمالي N (الأحمر) إلى الجنوبي S.':'✗ المجال: يكون بين القطبين على امتداد الخط الواصل بينهما، من N إلى S.');
+    why.push(ok.v?'✓ الحركة: صحيحة.':a.v===opp(c.vk)?'✗ الحركة: عكستَ الاتجاه. راقب الجهة التي انتقل إليها الموصل.':'✗ الحركة: هي الاتجاه الذي انتقل فيه الموصل فعلاً.');
+    if(ok.I)why.push('✓ التيار: صحيح.');
+    else if(c.ik==='none')why.push('✗ التيار: الحركة موازية للمجال، فـ v × B = 0 ولا يقطع الموصل خطوط المجال، لذا لا يتولد تيار.');
+    else if(a.I==='none')why.push('✗ التيار: الموصل يتحرك عمودياً على المجال فيقطع خطوطه، لذا يتولد تيار.');
+    else{const ub=V3(...AX[a.B]),uv=V3(...AX[a.v]);const own=keyOf(V3().crossVectors(uv,ub));
+      if((!ok.B||!ok.v)&&own===a.I)why.push('✗ التيار: طبّقتَ القاعدة صحيحاً على اختياراتك، لكن الخطأ في اتجاه المجال أو الحركة.');
+      else if(a.I===opp(c.ik))why.push('✗ التيار: النتيجة معاكسة. ربما استخدمتَ اليد اليسرى أو بدّلتَ دور السبابة والإبهام. في اليد اليمنى: السبابة مع B والإبهام مع v، فتشير الوسطى إلى v × B.');
+      else if(a.I===c.bk||a.I===opp(c.bk)||a.I===c.vk||a.I===opp(c.vk))why.push('✗ التيار: التيار المستحث عمودي على المجال وعلى الحركة معاً، فلا يكون باتجاه أيٍّ منهما.');
+      else why.push('✗ التيار: الاتجاه الصحيح هو v × B.')}
+    why.push(`الإجابة الصحيحة: B ${AXN[c.bk]} · v ${AXN[c.vk]} · I ${c.ik==='none'?'لا يتولد تيار':AXN[c.ik]+' (v × B)'}.`);
+    st.res={ok,why};const r=S.ents.get('Cr');r.props.triad=true;watch();showTab('r');select('Cr');render();renderStagebar(true)}
+  function render(){if(!st)return;const done=st.phase==='done';
+    const row=(k,lab,extra)=>`<div class="dirpick"><span>${lab}</span>${[...DK,...(extra?['none']:[])].map(d=>`<button class="btn" data-c="${k}:${d}" aria-pressed="${st.ans[k]===d}" title="${d==='none'?'لا يتولد تيار':esc(AXN[d])}" ${done?'disabled':''}>${ARW[d]}</button>`).join('')}</div>`;
+    lessonUI(`<div class="lhead"><span class="k">التحدي العلمي · النتيجة ${st.score} من ${st.total}</span><b>${done?'قارن وفسّر':'حدّد الاتجاهات الثلاثة'}</b><button class="btn ic x" data-c="end" aria-label="إنهاء التحدي">×</button></div>
+      <p class="ltext">شاهد حركة الموصل بين قطبي المغناطيس. الاتجاهات بالنسبة إلى المنظر الأمامي: → يمين، ↑ أعلى، ⊙ نحوك، ⊗ بعيداً عنك. القطب الأحمر هو N.</p>
+      ${row('B','المجال B (السبابة)')}${row('v','الحركة v (الإبهام)')}${row('I','التيار I (الوسطى)',true)}
+      ${done?`<div class="q">${st.res.why.map(w=>`<p class="fb ${w.startsWith('✓')?'ok':w.startsWith('✗')?'bad':''}">${esc(w)}</p>`).join('')}</div>`:''}
+      <div class="lctl"><button class="btn" data-c="watch">شاهد الحركة مجدداً</button>${done?'':'<button class="btn pri" data-c="check">تحقق بالمحاكاة</button>'}<button class="btn ${done?'pri':''}" data-c="new">حالة جديدة</button><button class="btn" data-c="end">إنهاء التحدي</button></div>`)}
+  function act(a){if(!st)return;if(a==='end'){setAppMode('free');return}if(a==='new')newCase();if(a==='watch')watch();if(a==='check')check();
+    if(a.includes(':')&&st.phase!=='done'){const [k,d]=a.split(':');st.ans[k]=d;if(st.phase==='watch')st.phase='answer';render();renderStagebar(true)}}
+  return {start,stop,act,active:()=>!!st,hidden:()=>!!st&&st.phase!=='done',phase:()=>st&&st.phase,state:()=>st}})();
+
+/* ================= ExperimentManager: modes & sessions ================= */
+function endSessions(){if(Discover.active())Discover.stop()}
+function setAppMode(m){
+  endSessions();Lesson.stop();Challenge.stop();
+  if(S.run!=='stopped'){S.run='stopped';updSim()}
+  if(S.appMode==='free'&&m!=='free')S.freeSnap=serialize();
+  S.appMode=m;$$('[data-app]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.app===m)));
+  $('#modeSub').textContent={free:'التجربة الحرة · Free Experiment',guided:'التعلم الموجّه',challenge:'التحدي العلمي'}[m];
+  $('#tools').classList.toggle('off',m!=='free');
+  if(m==='free'){hideLesson();if(S.freeSnap){load(S.freeSnap,true);S.freeSnap=null}S.ts=+$('#tscale').value;S.animSpeed=1}
+  if(m==='guided')Lesson.start();
+  if(m==='challenge')Challenge.start();
+  History.upd();renderStagebar(true);renderPanel()}
+
+/* ================= stage bar (شريط مراحل التجربة) ================= */
+let sbKey='';
+function renderStagebar(force){let items;
+  if(Discover.active())items=Discover.phases().map(p=>({...p,k:'d'}));
+  else if(S.session==='lesson')items=Lesson.stages().map(p=>({...p,k:'l'}));
+  else if(S.session==='challenge'){const ph=Challenge.phase();const idx={watch:0,answer:1,done:3}[ph]??0;
+    items=['اقرأ الحالة وشاهد الحركة','حدّد الاتجاهات','شغّل المحاكاة','قارن وفسّر'].map((t,i)=>({t,on:i===idx,done:i<idx,k:'c'}))}
+  else{const bref=Math.max(.01,...magnets().map(m=>m.props.B));
+    const ok=[magnets().length>0,conductors().length>0,conductors().some(c=>c.res&&c.res.maxB>.3*bref),S.run==='running'||conductors().some(c=>c.res&&c.res.vrel.length()>1e-3),!!S.analyzed];
+    const first=ok.indexOf(false);
+    items=['أضف مغناطيساً','أضف موصلاً أو ملفاً','ضعه داخل المجال','حدّد الحركة وشغّل','حلّل النتائج'].map((t,i)=>({t,done:ok[i],on:i===first,k:'f',i}))}
+  const key=JSON.stringify(items.map(x=>[x.t,!!x.on,!!x.done]));if(!force&&key===sbKey)return;sbKey=key;
+  const nav=$('#stagebar');nav.innerHTML='';
+  items.forEach((x,i)=>{const b=h('button',{class:(x.on?'on ':'')+(x.done?'done':''),'aria-current':x.on?'step':'false'},`<b>${x.done?'✓':i+1}</b>${esc(x.t)}`);
+    b.addEventListener('click',()=>{if(x.go)x.go();else if(x.k==='f')freeHint(x.i)});nav.append(b)})}
+function freeHint(i){const tips=['اسحب «مغناطيس» من أدوات المختبر إلى الطاولة.','اسحب «موصل مستقيم» أو «ملف نحاسي» إلى الطاولة.','حدّد الموصل ثم اضغط «ضعه بين قطبي أقرب مغناطيس» في خصائصه، أو اسحبه إلى الفجوة.','في خصائص الموصل: اختر اتجاه الحركة واضغط «تشغيل الحركة»، ثم «تشغيل» في الشريط السفلي. أو اسحبه بيدك.','افتح تبويب «النتائج» واضغط «فسّر النتيجة».'];toast(tips[i])}
+
+/* ================= TeachingEngine: contextual assistant («اشرح لي هذا العنصر») ================= */
+function helpHTML(){const s=selected();const e=s[0];const P=t=>`<p>${t}</p>`,H=t=>`<h5>${t}</h5>`,L=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  if(!e)return H('لم تحدد عنصراً')+P('انقر أي مجسم في المختبر ثم افتح هذا التبويب لترى شرحاً خاصاً به وقيمه الحالية.')+L(['المغناطيس يولّد المجال B.','الموصل أو الملف يتحرك فيه فيتولد تيار مستحث.','الكف اليمنى تربط الاتجاهات الثلاثة.']);
+  if(s.length>1)return H(`${s.length} عناصر محددة`)+P('حدّد عنصراً واحداً لعرض شرحه.');
+  const n=esc(e.name);
+  if(e.type==='magnet'){const d=magnetB(e).dir;return H('المغناطيس: '+n)+P(`يولّد مجالاً شدته عند منتصف الفجوة <b>${e.props.B.toFixed(2)} T</b>، ويتجه بين القطبين <b>${esc(dirName(d))}</b>.`)+
+    L(['القطب الشمالي N هو الأحمر، والجنوبي S هو الأزرق.','خارج المغناطيس تتجه خطوط المجال من N إلى S، والسبابة تشير إلى هذا الاتجاه.','المجال منتظم تقريباً بين القطبين، ويضعف وينحني عند الأطراف.','غيّر الاتجاه بتدوير المغناطيس، أو اعكس القطبية من خصائصه.'])}
+  if(e.type==='coil'){const r=e.res;return H('الملف النحاسي: '+n)+P(`عدد لفاته <b>${e.props.N}</b>، والفيض الحالي عبر لفة واحدة <b>${r?(r.phi*1000).toFixed(2):'—'} mWb</b>.`)+
+    L(['قانونه: ε = −N dΦ/dt (قانون فاراداي).','يتولد تيار فقط عندما يتغير الفيض: عند دخول الملف المجال أو خروجه منه، أو عند دورانه فيه.','الإشارة السالبة (قانون لنز): التيار يعاكس التغير الذي سبّبه.','الضلع الذي يقطع خطوط المجال تطبَّق عليه قاعدة الكف: الإبهام مع حركته والسبابة مع المجال.'])}
+  if(e.type==='rod'){const r=e.res;return H('الموصل المستقيم: '+n)+P(`طوله ${(e.props.len*U).toFixed(2)} m، والقوة الدافعة عليه الآن <b>${r?r.emf.toFixed(3):'—'} V</b>.`)+
+    L(['فيه شحنات حرة. عندما يتحرك بسرعة v في مجال B تؤثر فيها القوة F = q(v × B).','قانونه: ε = B L v sinθ، والحساب الدقيق يجمع (v × B)·Δl على طوله.','الإبهام يشير إلى حركته، والوسطى إلى اتجاه التيار فيه.','إذا تحرك موازياً للمجال أو كان ساكناً فلا تتولد قوة دافعة.'])}
+  if(e.type==='hand')return H('الكف اليمنى: '+n)+L(['<span style="color:var(--B)">السبابة</span> ← اتجاه المجال المغناطيسي B.','<span style="color:var(--V)">الإبهام</span> ← اتجاه حركة الموصل v.','<span style="color:var(--I)">الوسطى</span> ← اتجاه التيار المستحث I = اتجاه v × B.','الأصابع الثلاثة متعامدة مثنى مثنى.'])+
+    P('اضغط «اعرض الكف» لتضعها في الوضعية التي يحسبها المحرك للموصل المقاس، أو حرّك مفاصلها من «الخصائص» لتجرّب بنفسك. نتيجة المطابقة تظهر في أسفل خصائص الكف.');
+  if(e.type==='arrowB')return H('سهم المجال: '+n)+P('يقيس المجال الكلي في موضعه من كل المغانط. اسحبه بين القطبين أو حولهما لترى كيف يتغير اتجاه المجال ومقداره.');
+  if(e.type==='arrowV')return H('سهم الحركة: '+n)+P('يتبع الموصل المرتبط به، ويشير إلى اتجاه حركته بالنسبة للمغناطيس، وهو اتجاه الإبهام.');
+  if(e.type==='arrowI')return H('سهم التيار: '+n)+P('يتبع الموصل المرتبط به، ويشير إلى اتجاه التيار المستحث في الجزء الذي يقطع خطوط المجال، وهو اتجاه الوسطى. يختفي عندما لا يتولد تيار.');
+  if(e.type==='field')return H('عيّنة خطوط المجال: '+n)+P('كل مخروط أخضر يشير إلى اتجاه المجال في نقطته، وحجمه يتناسب مع شدته. لاحظ انتظام المجال بين القطبين وضعفه خارجهما.');
+  if(e.type==='ammeter')return H('جهاز قياس التيار: '+n)+L(['الصفر في المنتصف: يميل المؤشر يميناً (+) أو يساراً (−) حسب اتجاه التيار.','الرقم أسفل الجهاز هو التيار بالملي أمبير، ويساوي I = ε / R.','الإشارة + تعني تياراً بالاتجاه المرجعي للموصل: على امتداد محوره الموجب في الموصل المستقيم، وبترتيب أضلاع الملف في الملف.','اختر الموصل الذي يقيسه من خصائص الجهاز.']);
+  if(e.type==='voltmeter')return H('جهاز قياس القوة الدافعة: '+n)+L(['يقرأ القوة الدافعة المستحثة ε بالفولت.','يتحرك المؤشر فقط عندما يقطع الموصل خطوط المجال، أو يتغير الفيض عبر الملف.','الإشارة تدل على اتجاه القوة الدافعة بالنسبة للاتجاه المرجعي للموصل.']);
+  return ''}
+let helpKey='';function renderHelp(force){if(S.tab!=='x')return;const html=`<div class="help">${helpHTML()}</div>`;if(!force&&html===helpKey)return;helpKey=html;$('#pbody').innerHTML=html}
+
+/* ================= ResultsPanel ================= */
+function drawMini(vecs){const svg=$('#mini');const R=V3(1,0,0).applyQuaternion(camera.quaternion),Up=V3(0,1,0).applyQuaternion(camera.quaternion),Z=V3(0,0,1).applyQuaternion(camera.quaternion);
+  let out='<circle r="2" fill="#93a0ba"/>';const offs=[[-34,-38],[0,-38],[34,-38]];
+  vecs.forEach(([v,col,lab],i)=>{if(!v||v.length()<1e-9)return;const u=v.clone().normalize();const x=u.dot(R),y=u.dot(Up),z=u.dot(Z);
+    if(Math.hypot(x,y)<.3){const [ox,oy]=offs[i];out+=`<circle cx="${ox}" cy="${oy+76}" r="9" fill="none" stroke="${col}" stroke-width="2"/>`+(z>0?`<circle cx="${ox}" cy="${oy+76}" r="2.6" fill="${col}"/>`:`<path d="M${ox-5} ${oy+71}l10 10M${ox+5} ${oy+71}l-10 10" stroke="${col}" stroke-width="2"/>`)+`<text x="${ox}" y="${oy+97}" fill="${col}" font-size="11" text-anchor="middle">${lab}</text>`;return}
+    const L=44,ex=x*L,ey=-y*L,a=Math.atan2(ey,ex);
+    out+=`<line x1="0" y1="0" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="${col}" stroke-width="3" stroke-linecap="round"/><path d="M${ex} ${ey}l${(-9*Math.cos(a-.45)).toFixed(1)} ${(-9*Math.sin(a-.45)).toFixed(1)}M${ex} ${ey}l${(-9*Math.cos(a+.45)).toFixed(1)} ${(-9*Math.sin(a+.45)).toFixed(1)}" stroke="${col}" stroke-width="3" stroke-linecap="round"/><text x="${(ex*1.22).toFixed(1)}" y="${(ey*1.22+4).toFixed(1)}" fill="${col}" font-size="12" font-weight="700" text-anchor="middle">${lab}</text>`});
+  svg.innerHTML=out}
+function setRes(badgeCls,badge,rows,phi,emf,I,status,law){const b=$('#indState');b.className='badge '+badgeCls;b.textContent=badge;
+  $('#rr').innerHTML=rows.map(([a,v])=>`<dt>${esc(a)}</dt><dd>${esc(v)}</dd>`).join('');$('#rPhi').textContent=phi;$('#rEmf').textContent=emf;$('#rI').textContent=I;$('#status').textContent=status;$('#law').innerHTML=law}
+function updateResults(){const e=activeConductor();
+  if(S.session==='challenge'&&Challenge.hidden()){setRes('na','تظهر النتائج بعد إجابتك',[],'—','—','—','حدّد الاتجاهات الثلاثة ثم اضغط «تحقق بالمحاكاة».','—');drawMini([]);$('#steps').hidden=true;return}
+  if(!magnets().length||!e||!e.res){const why=!magnets().length&&!e?'أضف مغناطيساً وموصلاً لبدء التجربة':!magnets().length?'لا يوجد مغناطيس: لا مجال، فلا حث':'أضف موصلاً مستقيماً أو ملفاً';
+    setRes('na','لا يمكن الحساب',[['السبب',why]],'—','—','—','المعطيات غير كافية للحساب.','—');drawMini([]);$('#steps').hidden=true;$('#explainBtn').disabled=true;return}
+  $('#explainBtn').disabled=false;
+  const r=e.res,isC=e.type==='coil',Bm=r.Bw.length(),ind=Math.abs(r.emf)>1e-3;
+  const rows=[['اتجاه المجال B',Bm>.005?`${dirName(r.Bw)} · ${Bm.toFixed(2)} T`:'المجال ضعيف جداً هنا'],
+    ['اتجاه الحركة v',r.vrel.length()>1e-4?`${dirName(r.vrel)} · ${r.vrel.length().toFixed(2)} m/s`:'لا حركة نسبية'],
+    ['اتجاه التيار I',r.Idir?dirName(r.Idir)+(isC?' (في الضلع القاطع)':''):'لا يوجد'],
+    ['سرعة الحركة',`${r.vAbs.length().toFixed(2)} m/s`]];
+  if(isC){rows.push(['عدد اللفات N',`${e.props.N}`],['زاوية الملف مع B',r.angle===null?'—':`${(90-r.angle).toFixed(0)}° بين المستوى وB`]);
+    if(ind&&e.normalW&&Bm>0){const s=Math.sign(r.emf)*Math.sign(e.normalW.dot(r.Bw));rows.push(['حول الملف',(s>0?'مع عقارب الساعة':'عكس عقارب الساعة')+' (بالنظر باتجاه B)'])}}
+  const law=isC?'القانون: <code>ε = −N dΦ/dt</code> (فاراداي). الإشارة السالبة: التيار يعاكس تغيّر الفيض (لنز).':'القانون: <code>ε = B L v sinθ</code> من القوة على الشحنات <code>F = q(v × B)</code>.';
+  setRes(ind?'yes':'no',ind?'يوجد حث كهرومغناطيسي':'لا يوجد حث يُذكر',rows,isC?(r.phi*1000).toFixed(2)+' mWb':'لا ينطبق',r.emf.toFixed(3)+' V',(r.I*1000).toFixed(0)+' mA',statusOf(e),law);
+  drawMini([[Bm>.005?r.Bw:null,'#34d399','B'],[r.vrel.length()>1e-4?r.vrel:null,'#f472b6','v'],[r.Idir,'#fbbf24','I']]);
+  if(!$('#steps').hidden)$('#steps').innerHTML=explainSteps(e)}
+const deg=(a,b)=>a.length()<1e-9||b.length()<1e-9?0:Math.acos(Math.max(-1,Math.min(1,a.clone().normalize().dot(b.clone().normalize()))))*180/Math.PI;
+function explainSteps(e){const r=e.res;const f=(x,d=3)=>Number(x).toFixed(d);
+  if(e.type==='rod'){const v=r.vrel.length(),B=r.Bavg,L=r.Lin,th=deg(r.vrel,r.Bw),ph=deg(r.sideDir,r.vxB);const cosp=Math.abs(Math.cos(ph*Math.PI/180)),approx=B*L*v*Math.sin(th*Math.PI/180)*cosp;
+    if(v<1e-4)return `<ol><li>المعطيات: v = 0 m/s (لا حركة نسبية بين الموصل والمغناطيس).</li><li>القانون: ε = B L v sinθ.</li><li>التعويض: <span class="eq">ε = B × L × 0 = 0 V</span></li><li>التفسير: الشحنات لا تتحرك عبر المجال، فالقوة F = q(v × B) = 0 ولا يتولد حث.</li></ol>`;
+    if(B<.005)return `<ol><li>المعطيات: B ≈ 0 عند الموصل (بعيد عن المغناطيس).</li><li>التعويض: <span class="eq">ε = 0 × L × v ≈ 0 V</span></li><li>التفسير: لا خطوط مجال يقطعها الموصل هنا.</li></ol>`;
+    return `<ol><li>المعطيات: B = ${f(B,2)} T (متوسط المجال على الجزء الواقع فيه)، L = ${f(L,2)} m (طول الجزء داخل المجال)، v = ${f(v,2)} m/s، θ = ${th.toFixed(0)}° بين v وB${ph>8?`، وزاوية الموصل مع v × B = ${ph.toFixed(0)}°`:''}.</li>
+      <li>القانون: ε = B L v sinθ${ph>8?' × cos(زاوية الموصل)':''}.</li>
+      <li>التعويض: <span class="eq">ε = ${f(B,2)} × ${f(L,2)} × ${f(v,2)} × sin ${th.toFixed(0)}°${ph>8?` × ${f(cosp,2)}`:''} = ${f(approx)} V</span></li>
+      <li>الحساب الدقيق في المحرك: <span class="eq">ε = Σ (v × B)·Δl = ${f(r.emf)} V</span>الفرق الصغير سببه عدم انتظام المجال عند أطراف القطبين.</li>
+      <li>الوحدة: V (فولت) = T · m · m/s.</li>
+      <li>الاتجاه والإشارة: v × B يتجه ${esc(dirName(r.vxB))}. القوة F = q(v × B) تدفع الشحنات الموجبة بهذا الاتجاه، فيسري التيار الاصطلاحي داخل الموصل ${esc(r.Idir?dirName(r.Idir):'—')}. الإشارة ${r.emf>=0?'+':'−'} تعني أن التيار ${r.emf>=0?'مع':'عكس'} المحور الموجب للموصل.</li>
+      <li>التيار في الدائرة: <span class="eq">I = ε / R = ${f(r.emf)} / ${e.props.R} = ${(r.I*1000).toFixed(0)} mA</span></li></ol>`}
+  const N=e.props.N,dpdt=-r.far/N;const circ=Math.abs(r.emf)>1e-3&&e.normalW&&r.Bw.length()>0?((Math.sign(r.emf)*Math.sign(e.normalW.dot(r.Bw))>0)?'مع عقارب الساعة':'عكس عقارب الساعة'):null;
+  return `<ol><li>المعطيات: N = ${N} لفة، الفيض عبر اللفة Φ = ${f(r.phi*1000,2)} mWb، معدل تغيّره المقيس dΦ/dt = ${f(dpdt*1000,2)} mWb/s.</li>
+    <li>القانون: ε = −N dΦ/dt.</li>
+    <li>التعويض: <span class="eq">ε = −${N} × (${f(dpdt,5)} Wb/s) = ${f(-N*dpdt)} V</span></li>
+    <li>حساب المحرك بقطع الأضلاع لخطوط المجال: <span class="eq">ε = N Σ (v × B)·Δl = ${f(r.emf)} V</span>الطريقتان متطابقتان (الفرق الصغير من قياس dΦ/dt بين لقطتين).</li>
+    <li>الوحدة: V = Wb/s.</li>
+    <li>الإشارة: ${Math.abs(dpdt)<1e-5?'الفيض ثابت تقريباً ⇒ ε ≈ 0 ولا تيار.':dpdt>0?'الفيض يتزايد ⇒ ε سالبة بالنسبة لاتجاه العمودي على الملف ⇒ يسري تيار يولّد مجالاً يعاكس الزيادة (لنز).':'الفيض يتناقص ⇒ ε موجبة ⇒ يسري تيار يولّد مجالاً يعوّض النقص (لنز).'}${circ?` يدور التيار ${circ} بالنظر باتجاه B.`:''}</li>
+    <li>التيار: <span class="eq">I = ε / R = ${f(r.emf)} / ${e.props.R} = ${(r.I*1000).toFixed(0)} mA</span></li></ol>`}
+$('#explainBtn').addEventListener('click',()=>{const st=$('#steps');st.hidden=!st.hidden;$('#explainBtn').setAttribute('aria-expanded',String(!st.hidden));$('#explainBtn').textContent=st.hidden?'فسّر النتيجة':'إخفاء التفسير';S.analyzed=true;updateResults()});
+
+/* ================= dock tabs ================= */
+function showTab(t){S.tab=t;$('#pbody').hidden=t==='r';$('#resPane').hidden=t!=='r';if(t==='r'){S.analyzed=true;updateResults()}
+  if(matchMedia('(max-width:900px)').matches)$('#dock').classList.add('open');else document.body.classList.remove('dockoff');renderPanel()}
+
+/* ================= Tour (first-use guide) ================= */
+const Tour=(()=>{let i=-1;const mob=()=>matchMedia('(max-width:900px)').matches;
+  const ST=[{s:'#tools',t:'كيف أضيف عنصراً؟',x:'اسحب أي أداة من «أدوات المختبر» وأفلتها في المختبر، أو انقرها لتُضاف في الوسط.'},
+    {s:'#stage',t:'كيف أحدد عنصراً؟',x:'انقر المجسم في المختبر: يظهر حوله إطار أزرق وتظهر خصائصه. Shift + نقر أو «تحديد متعدد» يحدد أكثر من عنصر.'},
+    {s:'.toolbar .grp',t:'كيف أحركه؟',x:'في «تحديد» اسحب المجسم مباشرة. اختر «تحريك» أو «تدوير» أو «الحجم» لتظهر المقابض: أسهم المحاور وحلقات التدوير ومقابض الحجم.'},
+    {s:'[data-tab=l]',t:'كيف أحذفه؟',x:'في تبويب «العناصر» أزرار الإظهار والقفل والنسخ وإعادة الضبط والحذف لكل عنصر. ويمكنك ضغط Delete، ثم التراجع بـ Ctrl+Z أو زر التراجع.',pre:()=>showTab('l')},
+    {s:'[data-tab=p]',t:'كيف أغيّر خصائصه؟',x:'تبويب «الخصائص» يعرض إعدادات العنصر المحدد: شدة المجال وعدد اللفات والسرعة ومفاصل الأصابع.',pre:()=>showTab('p')},
+    {s:'#discBtn',t:'كيف أستخدم الكف؟',x:'«اكتشف قاعدة الكف اليمنى» يفتح الأصابع ويشرح كل إصبع. و«اعرض الكف» في شريط الأدوات يضع اليد في الوضعية الصحيحة للموصل المقاس.',pre:()=>{$('#dock').classList.remove('open')}},
+    {s:'#teachBtn',t:'كيف أبدأ الشرح؟',x:'«علّمني من الصفر» يبدأ درساً من ثماني مراحل داخل المشهد، مع أسئلة فهم قصيرة. ويمكنك اختيار وضع «التحدي العلمي» لاختبار نفسك.'},
+    {s:'[data-tab=r]',t:'كيف أقرأ النتائج؟',x:'تبويب «النتائج» يعرض حالة الحث والاتجاهات والقيم، و«فسّر النتيجة» يعرض القانون وخطوات التعويض والوحدة والإشارة.',pre:()=>showTab('r')}];
+  function open(k){i=k;const s=ST[i];if(s.pre)s.pre();const el=$(s.s);const tour=$('#tour');tour.classList.add('open');
+    requestAnimationFrame(()=>{const r=el&&el.offsetParent!==null?el.getBoundingClientRect():null;const hole=$('#tourHole'),card=$('#tourCard');
+      if(r&&r.width){Object.assign(hole.style,{display:'block',left:r.left-6+'px',top:r.top-6+'px',width:r.width+12+'px',height:r.height+12+'px'})}else hole.style.display='none';
+      card.innerHTML=`<span class="k">الدليل · ${i+1} من ${ST.length}</span><b>${esc(s.t)}</b><p>${esc(s.x)}</p><div class="row"><button class="btn" data-t="prev" ${i?'':'disabled'}>السابق</button><button class="btn pri" data-t="next">${i<ST.length-1?'التالي':'ابدأ'}</button><button class="btn" data-t="skip">تخطي الدليل</button></div>`;
+      const W=innerWidth,Hh=innerHeight,cw=Math.min(340,W-24);let x=r?Math.min(Math.max(12,r.left+r.width/2-cw/2),W-cw-12):(W-cw)/2,y=r?(r.bottom+170<Hh?r.bottom+14:Math.max(12,r.top-200)):Hh/3;
+      if(r&&r.height>Hh*.5)y=Math.max(12,r.top+r.height/2-80);Object.assign(card.style,{left:x+'px',top:y+'px'})})}
+  function close(){$('#tour').classList.remove('open');i=-1;try{localStorage.setItem('rhr-tour-v1','1')}catch(_){}}
+  $('#tourCard').addEventListener('click',ev=>{const b=ev.target.closest('[data-t]');if(!b)return;const a=b.dataset.t;if(a==='skip')close();if(a==='prev')open(i-1);if(a==='next'){if(i<ST.length-1)open(i+1);else close()}});
+  return {start:()=>open(0),close,active:()=>i>=0}})();
+
+/* ================= go ================= */
+renderPanel();refreshTargets();updSim();History.upd();renderStagebar(true);try{if(!localStorage.getItem('rhr-tour-v1'))setTimeout(()=>Tour.start(),900)}catch(_){}
+window.__lab={History,Discover,Lesson,Challenge,setAppMode,showTab,FingerAnim,computeAlign,showHandFor,showHandAction,Tour,explainSteps,updateResults,highlightFinger,canAdd,userRemove,resetEntity,toggleLock,dup,setVis,userVis,Focus,renderStagebar,updateMagnetRigs,computeConductor,scene,S,addEntity,removeEntity,select,simPlay,simPause,simResume,simReset,simRestart,setMode,placeBetween,presetPose,alignHand,handAxesWorld,serialize,load,dropTool,HAND,camera,orbit,THREE,magnetB,tc,camView,resolveTarget};
+window.__labReady=true;$('#loader').style.display='none';requestAnimationFrame(frame);
+}
+})();
+</script>
+</body>
+</html>
