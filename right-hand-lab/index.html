@@ -54,6 +54,7 @@ body{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100dvh}
     <button class="btn ic" data-act="undo" title="تراجع (Ctrl+Z)" aria-label="تراجع" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
     <button class="btn ic" data-act="redo" title="إعادة (Ctrl+Y)" aria-label="إعادة" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
   </div>
+  <button class="btn" id="voBtn" data-act="vo" aria-pressed="true" aria-label="التعليق الصوتي" title="إيقاف التعليق الصوتي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span class="lbl">الصوت</span></button>
   <button class="btn" data-act="tour" title="دليل الاستخدام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01"/></svg><span class="lbl">الدليل</span></button>
   <button class="btn" data-act="exps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg><span class="lbl">التجارب</span></button>
   <button class="btn ic" data-act="fs" title="ملء الشاشة" aria-label="ملء الشاشة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -1051,7 +1052,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-mode],[d
   if(a==='sheet')$('#dock').classList.toggle('open');
   if(a==='dock'){if(matchMedia('(max-width:900px)').matches)$('#dock').classList.toggle('open');else{document.body.classList.toggle('dockoff');setTimeout(resize,30)}}
   if(a==='exps')openExps();if(a==='undo')History.undo();if(a==='redo')History.redo();
-  if(a==='discover')Discover.start();if(a==='teach')setAppMode('guided');if(a==='tour')Tour.start();
+  if(a==='discover')Discover.start();if(a==='teach')setAppMode('guided');if(a==='tour')Tour.start();if(a==='vo')VO.toggle();
   if(a==='showhand')showHandAction();if(a==='explain')showTab('x');
   if(a==='fs'){try{if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>document.body.classList.toggle('immersive'));else document.body.classList.toggle('immersive')}catch(_){document.body.classList.toggle('immersive')}}});
 document.addEventListener('change',ev=>{const t=ev.target;if(t.dataset&&t.dataset.d==='auto')Discover.act('auto')});
@@ -1276,8 +1277,8 @@ const Discover=(()=>{let st=null;
     if(!hd){if(!canAdd('hand'))return;History.push();const t=bestTarget();const p=t?t.root.getWorldPosition(V3()).add(V3(5.5,1.2,0)):V3(0,3.4,3);hd=addEntity('hand',{pos:p.toArray()})}
     if(!hd.visible)setVis(hd,true);hd.locked=false;
     st={hd,i:0,t:0,paused:false,auto:true};S.session='discover';History.upd();select(hd.id);go(0)}
-  function stop(){if(!st)return;const hd=st.hd;highlightFinger(hd,null);hd.props.arrowOnly=null;Focus.clear();st=null;S.session=null;hideLesson();History.upd();renderStagebar(true)}
-  function go(i){if(!st)return;st.i=Math.max(0,Math.min(PH.length-1,i));st.t=0;enter(PH[st.i].id);render();renderStagebar(true)}
+  function stop(){if(!st)return;const hd=st.hd;highlightFinger(hd,null);hd.props.arrowOnly=null;Focus.clear();st=null;S.session=null;VO.stop();hideLesson();History.upd();renderStagebar(true)}
+  function go(i){if(!st)return;st.i=Math.max(0,Math.min(PH.length-1,i));st.t=0;enter(PH[st.i].id);VO.play('d'+(st.i+1));render();renderStagebar(true)}
   function linkFor(id){const m=magnets()[0],t=bestTarget();
     if(id==='index'){if(m){m.props.lines=true;m.lines.fg.visible=true;Focus.set(m,'المجال B: من N إلى S');return 'انظر إلى المغناطيس المضاء: خطوطه الخضراء هي اتجاه السبابة.'}return 'أضف مغناطيساً إلى المختبر لترى المجال الذي تمثله السبابة.'}
     if(!t)return 'أضف موصلاً أو ملفاً داخل مجال المغناطيس لترى ما يمثله هذا الإصبع.';
@@ -1307,11 +1308,26 @@ const Discover=(()=>{let st=null;
       <button class="btn" data-d="close">إنهاء العرض</button></div>`)}
   function act(a){if(!st)return;
     if(a==='close'){stop();return}if(a==='next')go(st.i+1);if(a==='prev')go(st.i-1);if(a==='replay')go(0);
-    if(a==='pause'){st.paused=!st.paused;S.animSpeed=st.paused?0:1;render()}
+    if(a==='pause'){st.paused=!st.paused;S.animSpeed=st.paused?0:1;if(st.paused)VO.pause();else VO.resume();render()}
     if(a==='auto'){st.auto=!st.auto;render()}
     if(a.startsWith('f:'))go(PH.findIndex(p=>p.id===a.slice(2)))}
-  function tick(dt){if(!st||st.paused)return;if(!S.ents.has(st.hd.id)){stop();return}st.t+=dt;if(st.auto&&st.t>PH[st.i].dur&&st.i<PH.length-1)go(st.i+1)}
+  function tick(dt){if(!st||st.paused)return;if(!S.ents.has(st.hd.id)){stop();return}st.t+=dt;if(st.auto&&st.t>PH[st.i].dur&&!VO.busy()&&st.i<PH.length-1)go(st.i+1)}
   return {start,stop,act,tick,active:()=>!!st,phases:()=>PH.map((p,i)=>({t:p.t,on:st&&i===st.i,done:st&&i<st.i,go:()=>go(i)}))}})();
+
+/* ================= Narrator: تعليق صوتي باللهجة العراقية ================= */
+const VO=(()=>{const AV=new Set(['d1','d2','d3','d4','l2','l3','l4','l6']);
+  let on=true;try{on=localStorage.getItem('rhr-vo-v1')!=='0'}catch(e){}
+  const au=new Audio();au.preload='none';let busy=false;
+  au.addEventListener('ended',()=>{busy=false});au.addEventListener('error',()=>{busy=false});
+  function btn(){const b=$('#voBtn');if(b){b.setAttribute('aria-pressed',String(on));b.title=on?'إيقاف التعليق الصوتي':'تشغيل التعليق الصوتي'}}
+  function play(k,rate=1){au.pause();busy=false;if(!on||!AV.has(k))return;au.src='audio/'+k+'.mp3';au.playbackRate=rate;
+    busy=true;const p=au.play();if(p&&p.catch)p.catch(()=>{busy=false})}
+  function stop(){au.pause();busy=false}
+  function pause(){if(busy)au.pause()}
+  function resume(){if(busy&&on)au.play().catch(()=>{busy=false})}
+  function toggle(){on=!on;try{localStorage.setItem('rhr-vo-v1',on?'1':'0')}catch(e){}btn();if(!on)stop();toast(on?'التعليق الصوتي مفعّل':'التعليق الصوتي متوقف')}
+  setTimeout(btn,0);
+  return {play,stop,pause,resume,toggle,rate:r=>{au.playbackRate=r},busy:()=>busy&&!au.paused,on:()=>on,el:au}})();
 
 /* ================= TeachingEngine: «علّمني من الصفر» ================= */
 const Lesson=(()=>{let st=null;
@@ -1358,10 +1374,10 @@ const Lesson=(()=>{let st=null;
       enter(){show(['Lm','Lc']);const c=E('Lc');c.props.motion=true;const m=E('Lm');m.props.lines=true;m.lines.fg.visible=true;run();camFront(V3(-1,2.6,0),V3(3,6,13));select(c.id);showTab('r')},
       q:{p:'عندما يكون الملف كله داخل المجال المنتظم ويتحرك بسرعة ثابتة:',o:[['لا يتولد تيار تقريباً',true,'صحيح: الفيض شبه ثابت، و ε = −N dΦ/dt ≈ 0.'],['يتولد أكبر تيار',false,'لا: أكبر تيار عند دخول الملف أو خروجه، حين يتغير الفيض بسرعة.']]}}];
   function start(){S.session='lesson';st={i:0,paused:false,speed:1,ev:[],t:0};S.qAns={};History.upd();go(0)}
-  function stop(){if(!st)return;st=null;S.session=null;Focus.clear();hideLesson();S.animSpeed=1;History.upd()}
+  function stop(){if(!st)return;st=null;S.session=null;VO.stop();Focus.clear();hideLesson();S.animSpeed=1;History.upd()}
   function go(i){if(!st)return;st.i=Math.max(0,Math.min(ST.length-1,i));st.t=0;st.ev=[];st.paused=false;S.animSpeed=st.speed;Focus.clear();
     S.run='stopped';updSim();load(base(),true);S.ts=.25*st.speed;$('#tscale').value=S.ts;$('#tsOut').textContent='×'+S.ts.toFixed(2);
-    S.sel=[];attachGizmo();ST[st.i].enter();render();renderStagebar(true)}
+    S.sel=[];attachGizmo();ST[st.i].enter();VO.play('l'+(st.i+1),st.speed);render();renderStagebar(true)}
   function render(){if(!st)return;const s=ST[st.i];const q=typeof s.q==='function'?s.q():s.q;
     lessonUI(`<div class="lhead"><span class="k">علّمني من الصفر · المرحلة ${st.i+1} من ${ST.length}</span><b>${esc(s.t)}</b><button class="btn ic x" data-l="end" aria-label="إنهاء الدرس">×</button></div>
       <p class="lgoal">الهدف: ${esc(s.g)}</p><p class="ltext" id="lText">${esc(s.dyn?s.dyn():s.x)}</p>${qBlock(q,'L'+st.i)}
@@ -1372,8 +1388,8 @@ const Lesson=(()=>{let st=null;
   function act(a,val){if(!st)return;
     if(a==='next'){if(st.i<ST.length-1)go(st.i+1);else setAppMode('free')}
     if(a==='prev')go(st.i-1);if(a==='replay')go(st.i);if(a==='end')setAppMode('free');
-    if(a==='pause'){st.paused=!st.paused;S.animSpeed=st.paused?0:st.speed;if(st.paused)simPause();else simResume();render()}
-    if(a==='speed'){st.speed=+val;if(!st.paused)S.animSpeed=st.speed;S.ts=.25*st.speed;$('#tscale').value=S.ts;$('#tsOut').textContent='×'+S.ts.toFixed(2)}}
+    if(a==='pause'){st.paused=!st.paused;S.animSpeed=st.paused?0:st.speed;if(st.paused){simPause();VO.pause()}else{simResume();VO.resume()}render()}
+    if(a==='speed'){st.speed=+val;VO.rate(st.speed);if(!st.paused)S.animSpeed=st.speed;S.ts=.25*st.speed;$('#tscale').value=S.ts;$('#tsOut').textContent='×'+S.ts.toFixed(2)}}
   function tick(dt){if(!st||st.paused)return;st.t+=dt*st.speed;for(const ev of st.ev)if(!ev.done&&st.t>=ev[0]){ev.done=true;ev[1]()}
     const s=ST[st.i];if(s.dyn){const el=$('#lText');const t=s.dyn();if(el&&el.textContent!==t)el.textContent=t}}
   return {start,stop,act,tick,render,active:()=>!!st,stages:()=>ST.map((s,i)=>({t:s.t,on:st&&i===st.i,done:st&&i<st.i,go:()=>go(i)}))}})();
@@ -1553,7 +1569,7 @@ const Tour=(()=>{let i=-1;const mob=()=>matchMedia('(max-width:900px)').matches;
 
 /* ================= go ================= */
 renderPanel();refreshTargets();updSim();History.upd();renderStagebar(true);try{if(!localStorage.getItem('rhr-tour-v1'))setTimeout(()=>Tour.start(),900)}catch(_){}
-window.__lab={History,Discover,Lesson,Challenge,setAppMode,showTab,FingerAnim,computeAlign,showHandFor,showHandAction,Tour,explainSteps,updateResults,highlightFinger,canAdd,userRemove,resetEntity,toggleLock,dup,setVis,userVis,Focus,renderStagebar,updateMagnetRigs,computeConductor,scene,S,addEntity,removeEntity,select,simPlay,simPause,simResume,simReset,simRestart,setMode,placeBetween,presetPose,alignHand,handAxesWorld,serialize,load,dropTool,HAND,camera,orbit,THREE,magnetB,tc,camView,resolveTarget};
+window.__lab={VO,History,Discover,Lesson,Challenge,setAppMode,showTab,FingerAnim,computeAlign,showHandFor,showHandAction,Tour,explainSteps,updateResults,highlightFinger,canAdd,userRemove,resetEntity,toggleLock,dup,setVis,userVis,Focus,renderStagebar,updateMagnetRigs,computeConductor,scene,S,addEntity,removeEntity,select,simPlay,simPause,simResume,simReset,simRestart,setMode,placeBetween,presetPose,alignHand,handAxesWorld,serialize,load,dropTool,HAND,camera,orbit,THREE,magnetB,tc,camView,resolveTarget};
 window.__labReady=true;$('#loader').style.display='none';requestAnimationFrame(frame);
 }
 })();
